@@ -77,7 +77,7 @@ from the project root; set them in `config/.env` or the shell.
 | `GET /maps`, `GET /api/maps` | Map packs on disk + known UK packs |
 | `GET /tiles/<pack>/<z>/<x>/<y>[.ext]` | One XYZ tile from `<pack>.mbtiles`; 204 when absent |
 | `GET /maps/files/<pack>.pmtiles` | Whole PMTiles file with HTTP Range |
-| `GET /videos`, `GET /api/videos?q=&topic=&tag=` | List and search videos; Download library button |
+| `GET /videos`, `GET /api/videos?q=&topic=&tag=` | List and search videos; Download library button. `?view=tree` is the placeholder tree (see docs/VIDEO_TREE_PREVIEW.md) |
 | `GET /videos/watch/<path>` | Bare player page |
 | `GET /videos/file/<path>` | Stream a video already on disk, with HTTP Range (206) |
 | `GET /videos/stream/<path>` | Stream a remote episode while online (Range is passed through). Not used once the file is downloaded |

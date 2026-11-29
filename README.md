@@ -366,7 +366,7 @@ Gated repos need `HF_TOKEN` in the environment or in `config/.env`. Public repos
 
 ## Video branches
 
-The originals are grouped into lanes on the Videos page. Fundamentals is the trunk (episodes 001 to 004). Later topics hang off the episode they grow from: micro-hydro from 001, batteries and inverters from 003, fire from 004. Water treatment waits for a fundamentals episode that is not filmed yet, so that lane stays on the trunk and says so. A card shows the episode number, whether it is downloaded, and (in the browser) whether you have watched it.
+The originals are grouped into lanes on the Videos page. Fundamentals is the trunk (episodes 001 to 004). Later topics hang off the episode they grow from: micro-hydro from 001, batteries and inverters from 003, fire from 004. Water treatment waits for a fundamentals episode that is not filmed yet, so that lane stays on the trunk and says so. A card shows the episode number, whether it is downloaded, and (in the browser) whether you have watched it. A Tree (preview) on the same page (`/videos?view=tree`) draws those lanes bottom-up, with placeholder episodes for projects that are not filmed yet. See [docs/VIDEO_TREE_PREVIEW.md](docs/VIDEO_TREE_PREVIEW.md).
 
 Each branch has a short theme, eight seconds, made from the same synthesised music bed as the episodes (a soft pad and a bell, no samples). The only changes are key, speed, and tone. Sound is off until you turn it on, and then it plays quietly when you open a lane. The settings for each theme are in `config/branch_themes.json`, which is what a future episode render should use. Regenerate the audio with:
 
@@ -398,10 +398,11 @@ modelwidget/adapters/       image and text adapters
 templates/index.html        upload or text form
 static/                     page styles and the fetch client
 weights/                    local snapshots, not committed
-firstbook/                  The First Book: library paths, maps, videos, remote library, guides, routes
+firstbook/                  The First Book: library paths, maps, videos, video tree preview, remote library, guides, routes
 config/maps_catalog.json    known UK map packs, sources and licences
 config/videos_catalog.json  Creative Commons videos with credits (yt-dlp fallback)
 config/branches.json        branch lanes and which episode each one grows from
+config/video_tree_preview.json  placeholder tree for /videos?view=tree
 config/branch_themes.json   per-branch music-bed settings for future episodes
 config/library_manifest.json  shipped copy of the episodes-v1 manifest
 modelwidget/gguf.py         llama.cpp backend for GGUF models (optional)

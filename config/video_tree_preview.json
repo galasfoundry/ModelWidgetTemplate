@@ -1,0 +1,591 @@
+{
+  "version": 1,
+  "description": "Placeholder bottom-up tree for /videos?view=tree. Fundamentals 001–004 are the live library episodes; everything else is a preview and is not filmed. Twigs are salvage parts at the branch tips. The Source it locally branch groups those parts by the device they come from.",
+  "skills": [
+    {"id": "soldering", "label": "Soldering"},
+    {"id": "measuring-voltage", "label": "Measuring voltage"},
+    {"id": "safe-mains", "label": "Safe mains"},
+    {"id": "coil-winding", "label": "Coil winding"},
+    {"id": "knots-woodcraft", "label": "Knots & woodcraft"},
+    {"id": "datasheet", "label": "Reading a datasheet"},
+    {"id": "fire-safety", "label": "Fire safety"}
+  ],
+  "roots": [
+    {
+      "id": "001",
+      "episode": "001",
+      "title": "Head and flow: how much power is in your stream?",
+      "short": "Head and flow",
+      "summary": "Hydro power comes from head and flow. This is a live library episode.",
+      "live": true,
+      "file": "originals/001-head-and-flow.mp4",
+      "skills": ["measuring-voltage"],
+      "motif": "stream"
+    },
+    {
+      "id": "002",
+      "episode": "002",
+      "title": "Watts vs watt-hours: power, energy and your daily budget",
+      "short": "Watts",
+      "summary": "Watts are a rate. Watt-hours are the energy you have to spend in a day.",
+      "live": true,
+      "file": "originals/002-watts-vs-watt-hours.mp4",
+      "skills": [],
+      "motif": "watts"
+    },
+    {
+      "id": "003",
+      "episode": "003",
+      "title": "Volts, amps and ohms",
+      "short": "Volts",
+      "summary": "Volts, amps and ohms, and why low voltage is not the same thing as safe.",
+      "live": true,
+      "file": "originals/003-volts-amps-ohms.mp4",
+      "skills": ["safe-mains"],
+      "motif": "ohms"
+    },
+    {
+      "id": "004",
+      "episode": "004",
+      "title": "The fire triangle",
+      "short": "Fire triangle",
+      "summary": "Heat, fuel and oxygen. Take one away and the fire goes out.",
+      "live": true,
+      "file": "originals/004-fire-triangle.mp4",
+      "skills": ["fire-safety"],
+      "motif": "fire"
+    },
+    {
+      "id": "005",
+      "episode": "005",
+      "title": "Heat: how a room loses it",
+      "short": "Heat",
+      "summary": "How much heat a small room loses, and what a stove has to put back.",
+      "live": false,
+      "skills": ["fire-safety"],
+      "motif": "heat"
+    },
+    {
+      "id": "006",
+      "episode": "006",
+      "title": "Water: how much you need",
+      "short": "Water",
+      "summary": "Litres a day for drinking, washing and cooking. Water treatment grows from here.",
+      "live": false,
+      "skills": [],
+      "motif": "water"
+    },
+    {
+      "id": "007",
+      "episode": "007",
+      "title": "Power: a small system end to end",
+      "short": "Power",
+      "summary": "From the source to the loads: one picture of a small off-grid system.",
+      "live": false,
+      "skills": ["measuring-voltage"],
+      "motif": "power"
+    },
+    {
+      "id": "008",
+      "episode": "008",
+      "title": "Food and light",
+      "short": "Food and light",
+      "summary": "What to store, and how to see after dark without bringing mains indoors.",
+      "live": false,
+      "skills": [],
+      "motif": "food"
+    }
+  ],
+  "branches": [
+    {
+      "id": "micro-hydro",
+      "title": "Micro-hydro",
+      "summary": "Pipe friction, the intake, turbines and dump loads.",
+      "parent": "001",
+      "episodes": [
+        {
+          "id": "micro-hydro-1",
+          "title": "Measure the head you can use",
+          "short": "Measure the head",
+          "summary": "A hose and a tape: the metres of drop between the intake and the turbine.",
+          "skills": ["measuring-voltage", "knots-woodcraft"],
+          "motif": "pipe"
+        },
+        {
+          "id": "micro-hydro-2",
+          "title": "Size the pipe for the flow",
+          "short": "Size the pipe",
+          "summary": "Too narrow and the friction eats the head. A first pass at the pipe diameter.",
+          "skills": ["datasheet"],
+          "motif": "pipe"
+        },
+        {
+          "id": "micro-hydro-3",
+          "title": "Screen the intake",
+          "short": "Screen the intake",
+          "summary": "Keep leaves and grit out of the pipe without blocking the flow.",
+          "skills": ["knots-woodcraft"],
+          "motif": "filter"
+        },
+        {
+          "id": "micro-hydro-4",
+          "title": "Fit a dump load",
+          "short": "Fit a dump load",
+          "summary": "A hydro generator never runs without a load. The spare watts need somewhere to go.",
+          "skills": ["safe-mains", "measuring-voltage"],
+          "motif": "battery"
+        }
+      ]
+    },
+    {
+      "id": "batteries-inverters",
+      "title": "Batteries and inverters",
+      "summary": "How a battery stores the watts, fuses and cables, and when to stay on DC.",
+      "parent": "003",
+      "episodes": [
+        {
+          "id": "batteries-inverters-1",
+          "title": "Choose 12 V or 48 V",
+          "short": "12 V or 48 V",
+          "summary": "The same watts are a quarter of the current at 48 V, and the cable stays cooler.",
+          "skills": ["datasheet", "measuring-voltage"],
+          "motif": "battery"
+        },
+        {
+          "id": "batteries-inverters-2",
+          "title": "Fuse before the battery",
+          "short": "Fuse the cable",
+          "summary": "The fuse sits at the battery end of the cable, close enough to protect the run.",
+          "skills": ["measuring-voltage", "safe-mains"],
+          "motif": "battery"
+        },
+        {
+          "id": "batteries-inverters-3",
+          "title": "Sort salvaged cells",
+          "short": "Sort the cells",
+          "summary": "Test each salvaged cell, then join the fuse wire. Solder the link, not the cell can.",
+          "skills": ["soldering", "measuring-voltage"],
+          "motif": "cells"
+        },
+        {
+          "id": "batteries-inverters-4",
+          "title": "Stay on DC when you can",
+          "short": "Stay on DC",
+          "summary": "An inverter is for the loads that insist on mains. Everything else can stay at 12 V or 48 V.",
+          "skills": ["safe-mains", "datasheet"],
+          "motif": "inverter"
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "title": "Fire",
+      "summary": "Fire steel, finding dry tinder, stoves and safe indoor heat.",
+      "parent": "004",
+      "episodes": [
+        {
+          "id": "fire-1",
+          "title": "Fire steel and a tinder bundle",
+          "short": "Fire steel",
+          "summary": "A spark only works if the tinder is finer than you think and actually dry.",
+          "skills": ["fire-safety", "knots-woodcraft"],
+          "motif": "fire"
+        },
+        {
+          "id": "fire-2",
+          "title": "Dry wood in wet weather",
+          "short": "Dry wood",
+          "summary": "Standing dead wood, the inside of a split log, and what to leave when everything is soaked.",
+          "skills": ["knots-woodcraft", "fire-safety"],
+          "motif": "stove"
+        },
+        {
+          "id": "fire-3",
+          "title": "A stove, not an open fire indoors",
+          "short": "A small stove",
+          "summary": "Indoor heat needs a stove, a flue, and air you can still breathe. Never a fire in a tent.",
+          "skills": ["fire-safety"],
+          "motif": "stove"
+        },
+        {
+          "id": "fire-4",
+          "title": "Drown, stir, and drown again",
+          "short": "Put it out",
+          "summary": "Drown it, stir it, drown it again, and check it is cold before you leave.",
+          "skills": ["fire-safety"],
+          "motif": "fire"
+        }
+      ]
+    },
+    {
+      "id": "water-treatment",
+      "title": "Water treatment",
+      "summary": "Settling, filtration, and making water safe to drink.",
+      "parent": "006",
+      "episodes": [
+        {
+          "id": "water-treatment-1",
+          "title": "Let the grit settle",
+          "short": "Let it settle",
+          "summary": "A bucket and an hour. Most of the dirt drops out before you filter.",
+          "skills": [],
+          "motif": "water"
+        },
+        {
+          "id": "water-treatment-2",
+          "title": "Cloth, sand and charcoal",
+          "short": "A simple filter",
+          "summary": "A cloth, then sand, then charcoal. This clears the water. It does not make it safe on its own.",
+          "skills": ["knots-woodcraft"],
+          "motif": "filter"
+        },
+        {
+          "id": "water-treatment-3",
+          "title": "Boil it or dose it",
+          "short": "Make it safe",
+          "summary": "After it is clear, boil it or use a dose you can measure. Clear is not the same as safe.",
+          "skills": ["fire-safety", "datasheet"],
+          "motif": "water"
+        },
+        {
+          "id": "water-treatment-4",
+          "title": "Store it clean",
+          "short": "Store it clean",
+          "summary": "A covered container, off the floor, and a way to pour without dipping a dirty cup.",
+          "skills": [],
+          "motif": "water"
+        }
+      ]
+    },
+    {
+      "id": "pico-mppt",
+      "title": "Pico MPPT",
+      "summary": "Charge a battery from a small permanent-magnet alternator with a little MPPT board.",
+      "parent": "001",
+      "episodes": [
+        {
+          "id": "pico-mppt-1",
+          "title": "What the stator gives you",
+          "short": "The stator",
+          "summary": "A motorbike permanent-magnet stator makes wild AC. The battery wants DC at the right voltage.",
+          "skills": ["measuring-voltage"],
+          "motif": "stator"
+        },
+        {
+          "id": "pico-mppt-2",
+          "title": "Rectify the three phases",
+          "short": "Rectify",
+          "summary": "Three phases into a rectifier, then a look at the DC with a meter before anything else is connected.",
+          "skills": ["measuring-voltage", "datasheet"],
+          "motif": "stator"
+        },
+        {
+          "id": "pico-mppt-3",
+          "title": "A small MPPT into the battery",
+          "short": "The MPPT board",
+          "summary": "A small MPPT board between the rectifier and the battery. Solder the leads, and read the board's limits first.",
+          "skills": ["soldering", "datasheet", "measuring-voltage"],
+          "motif": "buck"
+        },
+        {
+          "id": "pico-mppt-4",
+          "title": "Stop when the battery is full",
+          "short": "Stop charging",
+          "summary": "Full is a voltage, not a guess. The charge has to stop, or the spare power has to go to a dump.",
+          "skills": ["measuring-voltage", "datasheet"],
+          "motif": "battery"
+        }
+      ]
+    },
+    {
+      "id": "starlink-off-grid",
+      "title": "Starlink off-grid",
+      "label": "Starlink",
+      "summary": "Run a dish from a 48 V pack and a 12 V house, and count the watt-hours.",
+      "parent": "002",
+      "episodes": [
+        {
+          "id": "starlink-off-grid-1",
+          "title": "What the dish draws",
+          "short": "What it draws",
+          "summary": "The dish is a load you can write down in watts, then in watt-hours for the hours you actually use it.",
+          "skills": ["measuring-voltage"],
+          "motif": "dish"
+        },
+        {
+          "id": "starlink-off-grid-2",
+          "title": "A 48 V pack and 12 V loads",
+          "short": "48 V and 12 V",
+          "summary": "Keep the pack at 48 V. Step down only the loads that want 12 V.",
+          "skills": ["measuring-voltage", "datasheet"],
+          "motif": "power"
+        },
+        {
+          "id": "starlink-off-grid-3",
+          "title": "Fit the buck converter",
+          "short": "Fit the buck",
+          "summary": "A 48 V to 12 V buck, fused on the input, with leads soldered so they cannot pull out.",
+          "skills": ["soldering", "datasheet", "measuring-voltage"],
+          "motif": "buck"
+        },
+        {
+          "id": "starlink-off-grid-4",
+          "title": "A day of watt-hours",
+          "short": "A day's budget",
+          "summary": "Add the dish to the rest of the day. If the total is larger than the stream or the pack, something has to wait.",
+          "skills": [],
+          "motif": "watts"
+        }
+      ]
+    },
+    {
+      "id": "coil-winding",
+      "title": "Coil winding",
+      "summary": "Salvage magnets and heavy wire, then wind a coil you can measure.",
+      "parent": "003",
+      "episodes": [
+        {
+          "id": "coil-winding-1",
+          "title": "Magnets from a dead drive",
+          "short": "Drive magnets",
+          "summary": "A dead 3.5 inch drive holds strong neodymium magnets. They are brittle, and they pinch.",
+          "skills": ["coil-winding"],
+          "motif": "magnet"
+        },
+        {
+          "id": "coil-winding-2",
+          "title": "Heavy wire from a microwave",
+          "short": "Heavy wire",
+          "summary": "The transformer in a scrap microwave is a donor of heavy wire. Do not power the transformer.",
+          "skills": ["coil-winding", "safe-mains"],
+          "motif": "wire"
+        },
+        {
+          "id": "coil-winding-3",
+          "title": "Wind a coil on a toroid",
+          "short": "Wind a toroid",
+          "summary": "A toroid from a scrap supply, wound by hand. Count as you go.",
+          "skills": ["coil-winding"],
+          "motif": "coil"
+        },
+        {
+          "id": "coil-winding-4",
+          "title": "Count the turns",
+          "short": "Count the turns",
+          "summary": "Write the turns down. A coil you cannot describe is a coil you cannot repeat.",
+          "skills": ["coil-winding", "datasheet"],
+          "motif": "coil"
+        },
+        {
+          "id": "coil-winding-5",
+          "title": "Solder the ends and find the field",
+          "short": "Ends and a Hall sensor",
+          "summary": "Solder the coil ends, then a Hall sensor shows which way the field points.",
+          "skills": ["soldering", "coil-winding", "measuring-voltage"],
+          "motif": "coil"
+        }
+      ]
+    },
+    {
+      "id": "lighting-12v",
+      "title": "12 V lighting",
+      "summary": "Light a room from 12 V without bringing mains inside.",
+      "parent": "008",
+      "episodes": [
+        {
+          "id": "lighting-12v-1",
+          "title": "12 V lamps, not mains bulbs",
+          "short": "12 V lamps",
+          "summary": "Choose lamps that are already 12 V. A mains bulb on a battery is the wrong tool.",
+          "skills": ["datasheet"],
+          "motif": "lamp"
+        },
+        {
+          "id": "lighting-12v-2",
+          "title": "Fuse and solder the run",
+          "short": "Fuse and solder",
+          "summary": "A fuse at the supply, then soldered joints on the run so a tug does not go dark.",
+          "skills": ["soldering"],
+          "motif": "lamp"
+        },
+        {
+          "id": "lighting-12v-3",
+          "title": "Put the light where you work",
+          "short": "Where you work",
+          "summary": "One lamp on the job is worth more than a bright room you do not need.",
+          "skills": ["knots-woodcraft"],
+          "motif": "lamp"
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "id": "scrap-motorbike",
+      "title": "Scrap motorbike",
+      "summary": "What to pull from a motorbike that is going for scrap: the permanent-magnet stator.",
+      "skills": ["measuring-voltage"],
+      "motif": "stator"
+    },
+    {
+      "id": "scrap-microwave",
+      "title": "Scrap microwave",
+      "summary": "The transformer is a donor of heavy wire. Unplug the oven, and do not power the transformer.",
+      "skills": ["safe-mains", "coil-winding"],
+      "motif": "wire"
+    },
+    {
+      "id": "ebike",
+      "title": "E-bike",
+      "summary": "A used 48 V pack. Read the voltage before you trust the label.",
+      "skills": ["measuring-voltage"],
+      "motif": "battery"
+    },
+    {
+      "id": "hard-drive",
+      "title": "3.5 inch hard drive",
+      "summary": "Dead desktop drives are a free source of neodymium magnets. They are brittle.",
+      "skills": ["coil-winding"],
+      "motif": "magnet"
+    },
+    {
+      "id": "atx-supply",
+      "title": "Scrap ATX supply",
+      "summary": "A dead desktop supply: toroids, large capacitors, the fan, and often a Hall sensor. Discharge it before you open it.",
+      "skills": ["safe-mains"],
+      "motif": "salvage"
+    },
+    {
+      "id": "grundfos",
+      "title": "Grundfos circulator",
+      "summary": "A used heating circulator, run backwards as a pump-as-turbine.",
+      "skills": ["knots-woodcraft"],
+      "motif": "pump"
+    },
+    {
+      "id": "buck-module",
+      "title": "48 V to 12 V buck",
+      "summary": "A small buck module, bought new, for loads that want 12 V from a 48 V pack.",
+      "skills": ["soldering", "datasheet"],
+      "motif": "buck"
+    },
+    {
+      "id": "inverter",
+      "title": "48 V pure sine inverter",
+      "summary": "A pure sine inverter for the few loads that cannot stay on DC. Mains rules still apply on the output.",
+      "skills": ["safe-mains", "datasheet"],
+      "motif": "inverter"
+    },
+    {
+      "id": "scrap-laptop",
+      "title": "Scrap laptop",
+      "summary": "18650 cells from a dead laptop. Test every cell before it joins a pack.",
+      "skills": ["measuring-voltage"],
+      "motif": "cells"
+    },
+    {
+      "id": "scrap-vacuum",
+      "title": "Scrap vacuum cleaner",
+      "summary": "The motor from a scrap vacuum, as a small generator experiment.",
+      "skills": ["measuring-voltage"],
+      "motif": "pump"
+    },
+    {
+      "id": "scrap-boiler",
+      "title": "Scrap boiler",
+      "summary": "Relays and thermistors from boiler controls. Isolate the boiler before you take anything.",
+      "skills": ["fire-safety", "safe-mains"],
+      "motif": "stove"
+    }
+  ],
+  "parts": [
+    {
+      "id": "pm-stator",
+      "part": "Motorbike PM stator",
+      "device": "scrap-motorbike",
+      "price": "£40–90 used",
+      "detail": "A permanent-magnet stator from a scrap motorbike, £40–90 used.",
+      "branches": ["micro-hydro", "pico-mppt"]
+    },
+    {
+      "id": "mot-wire",
+      "part": "Microwave-transformer heavy wire",
+      "device": "scrap-microwave",
+      "price": "Free",
+      "detail": "Heavy wire from a microwave oven transformer, free from a scrap microwave. Do not power the transformer.",
+      "branches": ["coil-winding"]
+    },
+    {
+      "id": "ebike-pack",
+      "part": "48 V e-bike pack",
+      "device": "ebike",
+      "price": "£80–180 used",
+      "detail": "A 48 V e-bike pack, £80–180 used.",
+      "branches": ["batteries-inverters", "starlink-off-grid"]
+    },
+    {
+      "id": "hdd-magnets",
+      "part": "Neodymium magnets",
+      "device": "hard-drive",
+      "price": "Free (~£5 listed)",
+      "detail": "Neodymium magnets, free from dead 3.5 inch drives (about £5 if the magnets are listed on their own).",
+      "branches": ["coil-winding"]
+    },
+    {
+      "id": "atx-parts",
+      "part": "Toroids, capacitors, fan and a Hall sensor",
+      "device": "atx-supply",
+      "price": "Free",
+      "detail": "An ATX computer supply yields toroids, large capacitors, the fan, and often a Hall sensor.",
+      "branches": ["coil-winding", "pico-mppt", "lighting-12v"]
+    },
+    {
+      "id": "grundfos",
+      "part": "Grundfos circulator",
+      "device": "grundfos",
+      "price": "£21–65 used",
+      "detail": "A Grundfos circulator used as a pump-as-turbine, £21–65 used.",
+      "branches": ["micro-hydro"]
+    },
+    {
+      "id": "buck",
+      "part": "48 V to 12 V buck",
+      "device": "buck-module",
+      "price": "~£20 new",
+      "detail": "A 48→12 V buck converter, about £20 new.",
+      "branches": ["starlink-off-grid", "lighting-12v"]
+    },
+    {
+      "id": "inverter",
+      "part": "48 V pure sine inverter",
+      "device": "inverter",
+      "price": "£112–141 new",
+      "detail": "A 48 V pure sine inverter, £112–141 new.",
+      "branches": ["batteries-inverters"]
+    },
+    {
+      "id": "cells-18650",
+      "part": "Laptop 18650 cells",
+      "device": "scrap-laptop",
+      "price": "Free",
+      "detail": "18650 cells from a scrap laptop. Test every cell before it goes in a pack.",
+      "branches": ["batteries-inverters"]
+    },
+    {
+      "id": "vacuum-motor",
+      "part": "Vacuum-cleaner motor",
+      "device": "scrap-vacuum",
+      "price": "Free",
+      "detail": "A vacuum-cleaner motor from a scrap vacuum.",
+      "branches": ["micro-hydro"]
+    },
+    {
+      "id": "boiler-controls",
+      "part": "Boiler relays and thermistors",
+      "device": "scrap-boiler",
+      "price": "Free",
+      "detail": "Relays and thermistors from scrap boiler controls.",
+      "branches": ["fire"]
+    }
+  ]
+}
