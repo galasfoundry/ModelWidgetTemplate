@@ -1,6 +1,6 @@
 {% extends "fb_base.html" %}
 {% block title %}Videos · The First Book{% endblock %}
-{% block body_class %}page-videos{% endblock %}
+{% block body_class %}page-videos{% if view == 'tree' %} view-tree{% endif %}{% endblock %}
 {% block content %}
 <h1>Videos</h1>
 <section id="remote-library" class="remote-library" data-placeholder="{{ '1' if library.placeholder else '0' }}">
@@ -70,7 +70,191 @@
   </details>
 </li>
 {% endmacro %}
-{% if branches %}
+<nav id="view-toggle" class="view-toggle" aria-label="Video layout">
+  <a href="{{ view_links.lanes }}" {% if view != 'tree' %}aria-current="page"{% endif %}>Lanes</a>
+  <a href="{{ view_links.tree }}" {% if view == 'tree' %}aria-current="page"{% endif %}>Tree (preview)</a>
+</nav>
+{% if view == 'tree' and video_tree %}
+{% macro vt_node(node, skills_on) %}
+<a class="{{ node.classes }}" href="{{ node.href }}" data-id="{{ node.id }}" data-watch-id="{{ node.watch_id }}" data-downloaded="{{ '1' if node.downloaded else '0' }}" data-locked="{{ '1' if node.locked else '0' }}" data-skills="{{ node.skill_ids }}" title="{{ node.title }}" {% if node.id == video_tree.open_id %}aria-current="true"{% endif %}>
+  <span class="vt-num">{{ node.number }}</span>
+  <span class="vt-name">{{ node.short }}</span>
+  {% if skills_on and node.skill_labels %}<span class="vt-chips">{% for label in node.skill_labels %}<span class="vt-chip">{{ label }}</span>{% endfor %}</span>{% endif %}
+  {% if node.state_label %}<span class="vt-state">{{ node.state_label }}</span>{% endif %}
+</a>
+{% endmacro %}
+<section id="video-tree" class="video-tree{% if video_tree.is_filtered %} is-filtered{% endif %}" data-sourcing="{{ video_tree.sourcing }}" data-skills="{{ '1' if video_tree.skills_on else '0' }}" data-skill="{{ video_tree.skill }}" data-open="{{ video_tree.open_id }}" data-close="{{ video_tree.close_href }}">
+  <div class="branch-toolbar">
+    <h2>Tree</h2>
+    <div class="vt-controls">
+      <a href="{{ video_tree.twigs_href }}" aria-pressed="{{ 'true' if video_tree.sourcing != 'branch' else 'false' }}">Twigs</a>
+      <a href="{{ video_tree.source_href }}" aria-pressed="{{ 'true' if video_tree.sourcing == 'branch' else 'false' }}">Source it locally</a>
+      <a href="{{ video_tree.skills_toggle_href }}" aria-pressed="{{ 'true' if video_tree.skills_on else 'false' }}">{% if video_tree.skills_on %}Skills on{% else %}Skills{% endif %}</a>
+    </div>
+  </div>
+  <p class="meta">Fundamentals sit on the trunk at the bottom. Project branches grow upward, and each step is about two minutes. Episodes 001–004 are the live library. Planned episodes, including Fundamentals 005–008 (heat, water, power, food and light), are marked {{ video_tree.planned_label }}.</p>
+  {% if video_tree.skills_on %}
+  <ul class="vt-legend">
+    <li><a href="{{ video_tree.skill_clear_href }}" {% if not video_tree.skill %}aria-current="true"{% endif %}>All episodes</a></li>
+    {% for s in video_tree.skills %}
+    <li><a href="{{ s.href }}" {% if s.current %}aria-current="true"{% endif %}>{{ s.label }}</a></li>
+    {% endfor %}
+  </ul>
+  <p class="meta vt-filter-note">Choose a skill to dim every episode that does not use it. The shape of the tree stays.</p>
+  {% endif %}
+  <div id="vt-layout" class="vt-layout{% if video_tree.open %} has-panel{% endif %}">
+    <aside id="vt-panel" class="vt-panel" {% if video_tree.open %}data-watch-id="{{ video_tree.open.watch_id }}"{% else %}hidden{% endif %} aria-labelledby="vt-panel-title">
+      {% if video_tree.open %}
+      {% set ep = video_tree.open %}
+      <div class="vt-panel-top">
+        <p class="vt-kicker">{{ ep.kicker }}</p>
+        <a class="vt-close" href="{{ video_tree.close_href }}">Close</a>
+      </div>
+      <div class="vt-thumb">{{ video_tree.client.motifs[ep.motif]|safe }}</div>
+      <h3 id="vt-panel-title">{{ ep.title }}</h3>
+      {% if ep.duration_label %}<p class="vt-panel-meta">{{ ep.duration_label }}</p>{% endif %}
+      <p class="vt-panel-state">
+        <span class="ep-badge{% if not ep.downloaded %} off{% endif %}">{{ ep.state_label }}</span>
+        <span class="ep-badge watched vt-watched" {% if not ep.watched %}hidden{% endif %}>Watched</span>
+      </p>
+      {% if ep.summary %}<p class="vt-panel-summary">{{ ep.summary }}</p>{% endif %}
+      <div class="vt-panel-parts">
+        <h4>Sourcing</h4>
+        {% if ep.parts %}
+        <ul>
+          {% for part in ep.parts %}
+          <li title="{{ part.detail }}">{{ part.line }}</li>
+          {% endfor %}
+        </ul>
+        {% elif ep.sourcing_blurb %}
+        <p>{{ ep.sourcing_blurb }}</p>
+        {% else %}
+        <p>No salvage list on this episode.</p>
+        {% endif %}
+      </div>
+      {% if video_tree.skills_on and ep.skill_labels %}
+      <p class="vt-panel-chips">{% for label in ep.skill_labels %}<span class="vt-chip">{{ label }}</span>{% endfor %}</p>
+      {% endif %}
+      <p class="vt-steps">
+        {% if ep.prev_id %}
+        <a class="vt-step" data-id="{{ ep.prev_id }}" href="{{ video_tree.nodes[ep.prev_id].href }}">Previous · {{ video_tree.nodes[ep.prev_id].short }}</a>
+        {% else %}
+        <span class="vt-step is-disabled">Previous</span>
+        {% endif %}
+        {% if ep.next_id %}
+        <a class="vt-step" data-id="{{ ep.next_id }}" href="{{ video_tree.nodes[ep.next_id].href }}">Next · {{ video_tree.nodes[ep.next_id].short }}</a>
+        {% else %}
+        <span class="vt-step is-disabled">Next</span>
+        {% endif %}
+      </p>
+      {% if ep.watch_url and not ep.locked %}
+      <a class="vt-watch" href="{{ ep.watch_url }}">Watch</a>
+      {% endif %}
+      {% endif %}
+    </aside>
+    <div class="vt-stage">
+      <p class="vt-narrow-note meta">Narrow layout: the tree is stacked into lanes, and Fundamentals stay at the bottom.</p>
+      <div class="vt-graphic">
+        <div class="vt-columns">
+          {% for column in video_tree.columns %}
+          <div class="vt-column">
+            <div class="vt-up">
+              {% for branch in column.branches %}
+              <div class="vt-branch{% if branch.dim %} is-dim{% endif %}" data-branch="{{ branch.id }}">
+                <p class="vt-branch-name" title="{{ branch.title }}. {{ branch.from_label }}">{{ branch.label }}</p>
+                {% if video_tree.sourcing != 'branch' and branch.twigs %}
+                <ul class="vt-twigs">
+                  {% for twig in branch.twigs %}
+                  <li class="vt-twig{% if branch.dim %} is-dim{% endif %}" title="{{ twig.detail }}">
+                    <span class="vt-twig-part">{{ twig.part }}</span>
+                    <span class="vt-twig-meta">{{ twig.device }} · {{ twig.price }}</span>
+                  </li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+                <ol class="vt-stem">
+                  {% for ep in branch.episodes|reverse %}
+                  <li>{{ vt_node(ep, video_tree.skills_on) }}</li>
+                  {% endfor %}
+                </ol>
+              </div>
+              {% endfor %}
+            </div>
+            <div class="vt-root-wrap">{{ vt_node(column.root, video_tree.skills_on) }}</div>
+          </div>
+          {% endfor %}
+          {% if video_tree.source_column %}
+          <div class="vt-column vt-column-source">
+            <div class="vt-up">
+              <div class="vt-branch{% if video_tree.source_column.dim %} is-dim{% endif %}" data-branch="source-it-locally">
+                <p class="vt-branch-name">Source it locally</p>
+                <ol class="vt-stem">
+                  {% for ep in video_tree.source_column.episodes|reverse %}
+                  <li>
+                    {{ vt_node(ep, video_tree.skills_on) }}
+                    {% if ep.parts %}
+                    <ul class="vt-parts">
+                      {% for part in ep.parts %}
+                      <li title="{{ part.detail }}">{{ part.part }} · {{ part.price }}</li>
+                      {% endfor %}
+                    </ul>
+                    {% endif %}
+                  </li>
+                  {% endfor %}
+                </ol>
+              </div>
+            </div>
+            <div class="vt-root-wrap"><div class="vt-ground-tag">Salvage</div></div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="vt-lanes">
+        {% for lane in video_tree.lanes %}
+        <section class="vt-lane" data-branch="{{ lane.id }}">
+          <h3>{{ lane.title }}</h3>
+          <p class="vt-lane-from">{{ lane.from_label }}</p>
+          <ol class="vt-lane-eps">
+            {% for ep in lane.episodes %}
+            <li>
+              {{ vt_node(ep, video_tree.skills_on) }}
+              {% if lane.kind == 'source' and ep.parts %}
+              <ul class="vt-parts">
+                {% for part in ep.parts %}
+                <li title="{{ part.detail }}">{{ part.part }} · {{ part.price }}</li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ol>
+          {% if lane.twigs %}
+          <ul class="vt-twigs vt-twigs-lane">
+            {% for twig in lane.twigs %}
+            <li class="vt-twig" title="{{ twig.detail }}">
+              <span class="vt-twig-part">{{ twig.part }}</span>
+              <span class="vt-twig-meta">{{ twig.device }} · {{ twig.price }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </section>
+        {% endfor %}
+        <section class="vt-lane vt-lane-roots" data-branch="fundamentals">
+          <h3>Fundamentals</h3>
+          <p class="vt-lane-from">The trunk. 001–004 are filmed. 005–008 are not.</p>
+          <ol class="vt-lane-eps">
+            {% for ep in video_tree.roots %}
+            <li>{{ vt_node(ep, video_tree.skills_on) }}</li>
+            {% endfor %}
+          </ol>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="video-tree-data">{{ video_tree.client|tojson }}</script>
+</section>
+{% elif branches %}
 <section id="branch-tree" class="branch-tree">
   <div class="branch-toolbar">
     <h2>Branches</h2>
@@ -85,6 +269,12 @@
 </section>
 {% endif %}
 <form method="get">
+  {% if view == 'tree' and video_tree %}
+  <input type="hidden" name="view" value="tree">
+  {% if video_tree.skills_on %}<input type="hidden" name="skills" value="1">{% endif %}
+  {% if video_tree.skill %}<input type="hidden" name="skill" value="{{ video_tree.skill }}">{% endif %}
+  {% if video_tree.sourcing == 'branch' %}<input type="hidden" name="sourcing" value="branch">{% endif %}
+  {% endif %}
   <input name="q" value="{{ q }}" placeholder="Search videos">
   <select name="topic">
     <option value="">All topics</option>
@@ -109,4 +299,7 @@
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/videos.js') }}"></script>
+{% if view == 'tree' %}
+<script src="{{ url_for('static', filename='js/video_tree.js') }}"></script>
+{% endif %}
 {% endblock %}

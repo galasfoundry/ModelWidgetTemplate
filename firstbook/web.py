@@ -17,7 +17,7 @@ from typing import Callable
 
 from flask import Blueprint, Response, abort, current_app, jsonify, render_template, request, send_file, stream_with_context
 
-from firstbook import branches, chat as chatlib, guides, maps, remote_library, videos
+from firstbook import branches, chat as chatlib, guides, maps, remote_library, video_tree, videos
 from firstbook.library import Library, safe_child
 from modelwidget import catalog, hosted
 from modelwidget.capabilities import detect_capabilities
@@ -47,6 +47,18 @@ def create_blueprint(library: Library, model_status: Callable[[dict], dict]) -> 
         tree = branches.for_page(library.videos_dir, q=q, topic=topic)
         shown = branches.files_in_tree(tree)
         others = [v for v in results if v["file"] not in shown]
+        view = "tree" if request.args.get("view", "").strip().lower() == "tree" else "lanes"
+        preview = None
+        if view == "tree":
+            preview = video_tree.for_page(
+                library.videos_dir,
+                q=q,
+                topic=topic,
+                skills=video_tree.flag(request.args.get("skills")),
+                skill=request.args.get("skill", ""),
+                sourcing=request.args.get("sourcing", ""),
+                open_id=request.args.get("open", ""),
+            )
         return render_template(
             "videos.html",
             videos=others,
@@ -56,6 +68,9 @@ def create_blueprint(library: Library, model_status: Callable[[dict], dict]) -> 
             q=q,
             topic=topic,
             library=_library_status(),
+            view=view,
+            view_links=video_tree.view_links(q, topic),
+            video_tree=preview,
         )
 
     @bp.get("/videos/watch/<path:rel>")
