@@ -1,5 +1,7 @@
 # Model widget template
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/winter_book_sandbox.ipynb)
+
 > **The First Book.** This repo is also the base of *The First Book*, a
 > UK maps, how-to video, guides and local-model library for a 4 GB
 > laptop. After setup, maps, videos, guides and the small local models stay
@@ -26,6 +28,22 @@ A small Flask app that loads one Hugging Face model and serves it as a local web
 Paths are resolved from the project root (the folder that contains `app.py`), not from the working directory and not from any one computer. The layout follows the same rules as [woodsapp](https://github.com/galasfoundry/woodsapp): a project-relative `.env`, `hf_hub_download` into `weights/` at a pinned revision, and `install_weights.py` for the first download.
 
 The shipped default is `timm/mobilenetv3_small_100.lamb_in1k` (MobileNetV3-Small, 2.5M parameters, about 10 MB). It classifies ImageNet images on CPU.
+
+## Try a model
+
+You can try a Hugging Face model in this app without installing anything on your own computer. Colab lends you a free GPU for the session.
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/winter_book_sandbox.ipynb)
+
+1. Open the link above.
+2. Choose **Runtime > Change runtime type > T4 GPU**.
+3. Fill in the model box. The notebook lists models that fit that GPU. The box already contains a small one.
+4. Choose **Runtime > Run all**.
+5. Click the app link the notebook prints.
+
+That link opens The First Book. The chat page runs a GGUF chat model (one packed file). Other Hugging Face models, such as an ordinary text model, a picture model, or a classifier, open on the model page instead. The same notebook runs on Kaggle: turn on a T4 GPU, run all cells, and open the link it prints. On Kaggle that link is public until you stop the app.
+
+Leave the last cell's "stop the app" box unticked while you use the link. When you are finished, tick it and run that cell. Tick "delete the downloaded model" in the same cell if you also want the file removed.
 
 ## Setup
 
@@ -223,12 +241,13 @@ talk to one through [OpenRouter](https://openrouter.ai). The conversation is
 sent to their servers. Maps, videos, guides and the small local models stay
 on this machine.
 
-Kaggle and Colab were not used. They give a free GPU, but only inside a
-notebook you run by hand. They do not give this app an address it can send
-a chat message to. Hugging Face's own router needs paid credits on a free
-account (a PRO plan is about $9 a month and includes about $2 of credits).
-OpenRouter gives you a key with no credit card, and a free router that picks
-a model that is free to call.
+The laptop does not send a chat to Kaggle or Colab. Those sites give a free
+GPU only inside a notebook you run by hand, and they do not give this app an
+address it can send a chat message to. To run the app itself on that free
+GPU, use [Try a model](#try-a-model). Hugging Face's own router needs paid
+credits on a free account (a PRO plan is about $9 a month and includes about
+$2 of credits). OpenRouter gives you a key with no credit card, and a free
+router that picks a model that is free to call.
 
 ### Set it up
 
@@ -410,4 +429,6 @@ modelwidget/hosted.py       optional OpenRouter chat for models that will not fi
 scripts/                    download_models.py, fetch_demo_map.py, fetch_videos.py, build_video_manifest.py (--remote), render_branch_stingers.py
 library/                    offline content: maps/, videos/, guides/
 docs/ARCHITECTURE.md        The First Book structure and roadmap
+notebooks/winter_book_sandbox.ipynb  Colab/Kaggle notebook: try any model on a free GPU
+notebooks/launch_winter_book.py      starts the app and sets llama.cpp GPU layers
 ```
