@@ -38,7 +38,23 @@ def test_home_and_nav_on_every_page(tmp_path):
         page = client.get(url)
         assert page.status_code == 200, url
         assert 'class="fb-nav"' in page.get_data(as_text=True), url
-    assert "The First Book" in client.get("/home").get_data(as_text=True)
+    home = client.get("/home").get_data(as_text=True)
+    assert "The First Book" in home
+    assert 'id="sessions"' in home
+    assert "3D map from video" in home
+    assert "Try a model" in home
+    kaggle = (
+        "https://kaggle.com/kernels/welcome?src="
+        "https://github.com/galasfoundry/ModelWidgetTemplate/blob/main/"
+        "notebooks/lingbot_map_session.ipynb"
+    )
+    colab = (
+        "https://colab.research.google.com/github/galasfoundry/"
+        "ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb"
+    )
+    assert kaggle in home and colab in home
+    assert "Open in Kaggle" in home and "GPU T4 x2" in home
+    assert "verify a phone number" in home
 
 
 def test_library_env_overrides(tmp_path, monkeypatch):

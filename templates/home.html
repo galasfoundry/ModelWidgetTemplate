@@ -21,4 +21,30 @@
   </p>
   <p class="meta">Library folder: <code>{{ status.library.root }}</code></p>
 </section>
+<section id="sessions" class="sessions" aria-labelledby="sessions-title">
+  <h2 id="sessions-title">Sessions</h2>
+  <p>The pages above stay on this computer. A session opens somewhere else, on a free GPU, when you want to try something this laptop cannot run.</p>
+  <article class="session-card">
+    <h3>Try a model</h3>
+    <p>Open The First Book on a free GPU and try a Hugging Face model. On Colab, choose a T4. On Kaggle, turn on a T4, run all cells, and open the link the notebook prints.</p>
+    <p class="session-badges">
+      <a href="https://colab.research.google.com/github/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/winter_book_sandbox.ipynb">
+        <img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg">
+      </a>
+    </p>
+  </article>
+  <article class="session-card">
+    <h3>3D map from video</h3>
+    <p>Turn a short walk-through video into a 3D point cloud with LingBot-Map. Kaggle with <strong>GPU T4 x2</strong> is the one to open. A free Colab T4 also works. A P100 will not. Kaggle asks you to verify a phone number before the GPU and the internet switch turn on. Internet has to be on, because the notebook downloads the model.</p>
+    <p class="session-badges">
+      <a href="https://kaggle.com/kernels/welcome?src=https://github.com/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb">
+        <img alt="Open in Kaggle" src="https://kaggle.com/static/images/open-in-kaggle.svg">
+      </a>
+      <a href="https://colab.research.google.com/github/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb">
+        <img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg">
+      </a>
+    </p>
+    <p class="meta">If the Kaggle badge does not open the notebook, use File, Import Notebook, and paste <code>https://github.com/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb</code></p>
+  </article>
+</section>
 {% endblock %}
