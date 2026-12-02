@@ -121,7 +121,8 @@ def test_nest_branches_groups_fundamentals_and_planned_forks():
     assert micro["parent_episode"] == "001" and "001" in micro["parent_label"]
     assert micro["episodes"] == []
     water = by_id["water-treatment"]
-    assert water["episodes"] == [] and "F6" in water["parent_label"]
+    assert water["episodes"] == [] and "F7" in water["parent_label"]
+    assert "F6" not in water["parent_label"]
     # A search drops empty planned lanes.
     narrowed = branches.nest_branches(
         [ep for ep in episodes if ep["episode"] == "004"],

@@ -45,6 +45,28 @@ That link opens The First Book. The chat page runs a GGUF chat model (one packed
 
 Leave the last cell's "stop the app" box unticked while you use the link. When you are finished, tick it and run that cell. Tick "delete the downloaded model" in the same cell if you also want the file removed.
 
+To turn a walk-through video into a 3D map, see [Make a 3D map from a video](#make-a-3d-map-from-a-video).
+
+## Make a 3D map from a video
+
+This session turns a short walk you film into a 3D point cloud. It uses LingBot-Map version 1 (Apache-2.0). It does not run on the 4 GB laptop. Kaggle is the place to open it. Set the accelerator to **GPU T4 x2**. A P100 will not run this notebook. A free Colab T4 is the fallback.
+
+Kaggle asks you to verify a phone number before it will give you a GPU, and before the Internet switch will stay on. Internet has to be on, because the notebook downloads the model (about 4.6 GB).
+
+[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb)
+
+1. Open the Kaggle badge. If that badge does not open the notebook, use **File > Import Notebook** and paste this address: `https://github.com/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb`
+2. On Kaggle, set Accelerator to **GPU T4 x2** and turn **Internet** on. On Colab, choose **Runtime > Change runtime type > T4 GPU**.
+3. Choose **Run all**.
+4. Wait for the 3D view in the page, then use the download link if you want the file.
+
+The notebook includes three short example walks (a loop, a courthouse, and a university). The loop is the shortest, and it is the default. You can also give it your own video. The map stays in that session. It is not copied into the maps on the laptop.
+
+The same idea, later, is to map a patch of woodland from a walk-through video, and then let a picture classifier name what the camera saw. This session only builds the 3D map.
+
+The first time someone runs it on a Kaggle T4 is when the memory use and the seconds per frame get measured. The notebook prints both numbers at the end of the build.
+
 ## Setup
 
 Python 3.10 or newer.
@@ -430,5 +452,6 @@ scripts/                    download_models.py, fetch_demo_map.py, fetch_videos.
 library/                    offline content: maps/, videos/, guides/
 docs/ARCHITECTURE.md        The First Book structure and roadmap
 notebooks/winter_book_sandbox.ipynb  Colab/Kaggle notebook: try any model on a free GPU
+notebooks/lingbot_map_session.ipynb  Kaggle T4 / Colab notebook: 3D map from a walk-through video
 notebooks/launch_winter_book.py      starts the app and sets llama.cpp GPU layers
 ```

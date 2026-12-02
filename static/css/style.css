@@ -294,6 +294,54 @@ ol.scores li:first-child {
   margin: 0 0 0.4rem;
   font-size: 1.15rem;
 }
+
+/* GPU notebooks linked from the home page. The pages themselves stay offline. */
+.sessions {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1rem 1.1rem;
+  margin: 1.25rem 0 0;
+}
+.sessions h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+.sessions > p {
+  margin: 0.35rem 0 0.2rem;
+}
+.session-card {
+  border-top: 1px solid var(--line);
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+}
+.session-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+.session-card p {
+  margin: 0.35rem 0;
+}
+.sessions .meta {
+  margin: 0.4rem 0 0;
+}
+.sessions code {
+  overflow-wrap: anywhere;
+}
+.session-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+.session-badges a {
+  line-height: 0;
+}
+.session-badges img {
+  height: 20px;
+  width: auto;
+}
 .remote-library button {
   margin-top: 0.6rem;
   margin-right: 0.5rem;
