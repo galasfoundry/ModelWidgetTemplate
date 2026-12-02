@@ -54,7 +54,8 @@ def test_home_and_nav_on_every_page(tmp_path):
     )
     assert kaggle in home and colab in home
     assert "Open in Kaggle" in home and "GPU T4 x2" in home
-    assert "verify a phone number" in home
+    assert "Internet" in home
+    assert "P100" not in home
 
 
 def test_library_env_overrides(tmp_path, monkeypatch):

@@ -110,6 +110,9 @@ def test_notebook_stays_on_v1_and_inside_the_page():
         assert "import flashinfer" not in lowered
         if "pip" in lowered and "install" in lowered:
             assert "flashinfer" not in lowered
+            assert "flash-attn" not in lowered
+            assert "flash_attn" not in lowered
+        assert "import flash_attn" not in lowered
     assert "use_sdpa=True" in code
     assert "torch.float16" in code
     assert "num_scale_frames=NUM_SCALE_FRAMES" in code or "num_scale_frames=2" in code
@@ -120,9 +123,23 @@ def test_notebook_stays_on_v1_and_inside_the_page():
     assert "robbyant/lingbot-map" in code and "lingbot-map.pt" in code
     assert "JianyuanWang/skyseg" in code and "skyseg.onnx" in code
     assert "run_viser = False" in code
-    assert "GPU T4 x2" in code and "P100" in code
+    assert "GPU T4 x2" in code
+    assert "p100" not in text
+    assert "sm_75" in code and "torch.cuda.get_arch_list" in code
+    assert 'map_location="cpu"' in code
+    assert "NUM_FRAMES = 20" in code
+    assert "KV_CACHE_SLIDING_WINDOW = 32" in code
+    assert "STREAMING = True" in code
+    assert "mode=streaming" in code
+    assert "inference_windowed" not in code
     assert "/kaggle/working" in code and "/content" in code
     assert "woodland" in text
+    data = _notebook()
+    code_cells = ["".join(cell["source"]) for cell in data["cells"] if cell["cell_type"] == "code"]
+    assert "NUM_FRAMES = 20" in code_cells[0]
+    assert "SCENE = \"loop\"" in code_cells[0]
+    assert "def runtime_paths" in code_cells[1]
+    assert code_cells[0].index("STREAMING = True") < code_cells[0].index("NUM_FRAMES = 20")
 
 
 def test_calls_use_v1_argument_names():
@@ -217,8 +234,8 @@ def test_frame_cap_keyframe_rule_and_preview_thinning(tmp_path):
 
     reason = ns["gpu_block_reason"]([])
     assert "GPU T4 x2" in reason and "T4 GPU" in reason
-    p100 = ns["gpu_block_reason"](["Tesla P100-PCIE-16GB"])
-    assert "P100" in p100 and "GPU T4 x2" in p100
+    assert "Kaggle" in reason
+    assert ns["gpu_block_reason"](["Tesla P100-PCIE-16GB"]) is None
     assert ns["gpu_block_reason"](["Tesla T4"]) is None
     kind, work = ns["runtime_paths"]("/kaggle/working", "/content", "/tmp")
     assert kind == "kaggle" and str(work) == "/kaggle/working"
@@ -226,3 +243,23 @@ def test_frame_cap_keyframe_rule_and_preview_thinning(tmp_path):
     assert kind == "colab" and str(work) == "/content"
     kind, work = ns["runtime_paths"](None, None, "/tmp")
     assert kind == "local" and str(work) == "/tmp"
+
+
+def test_memory_window_plan_and_result_line():
+    functions = _functions(_notebook())
+    ns = _load(functions, "window_plan", "is_cuda_oom", "format_result", "keyframe_interval_for")
+    assert ns["window_plan"](64) == [64, 32, 16]
+    assert ns["window_plan"](32) == [32, 16]
+    assert ns["window_plan"](16) == [16]
+    assert ns["window_plan"](48) == [48, 32, 16]
+    assert ns["window_plan"](8) == [8]
+    assert ns["keyframe_interval_for"](20) == 1
+
+    class OutOfMemoryError(RuntimeError):
+        pass
+
+    assert ns["is_cuda_oom"](OutOfMemoryError("allocator")) is True
+    assert ns["is_cuda_oom"](RuntimeError("CUDA out of memory. Tried to allocate 2.00 GiB")) is True
+    assert ns["is_cuda_oom"](RuntimeError("out of memory")) is False
+    line = ns["format_result"]("Tesla T4", 20, 32, 8.1, 0.5)
+    assert line == "RESULT: GPU=Tesla T4 mode=streaming frames=20 window=32 peak_GB=8.10 s_per_frame=0.50"
