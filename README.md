@@ -49,23 +49,27 @@ To turn a walk-through video into a 3D map, see [Make a 3D map from a video](#ma
 
 ## Make a 3D map from a video
 
-This session turns a short walk you film into a 3D point cloud. It uses LingBot-Map version 1 (Apache-2.0). It does not run on the 4 GB laptop. Kaggle is the place to open it. Set the accelerator to **GPU T4 x2**. A P100 will not run this notebook. A free Colab T4 is the fallback.
+This session turns a short walk you film into a 3D point cloud. It uses LingBot-Map version 1 (Apache-2.0). It does not run on the 4 GB laptop. Open it on Kaggle. Choose **Settings > Accelerator > GPU T4 x2** and turn **Internet** on. The map uses one of the two T4s. A free Colab T4 is the other route.
 
-Kaggle asks you to verify a phone number before it will give you a GPU, and before the Internet switch will stay on. Internet has to be on, because the notebook downloads the model (about 4.6 GB).
+Internet has to be on, because the notebook downloads the model (about 4.6 GB).
 
 [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb)
 
 1. Open the Kaggle badge. If that badge does not open the notebook, use **File > Import Notebook** and paste this address: `https://github.com/galasfoundry/ModelWidgetTemplate/blob/main/notebooks/lingbot_map_session.ipynb`
-2. On Kaggle, set Accelerator to **GPU T4 x2** and turn **Internet** on. On Colab, choose **Runtime > Change runtime type > T4 GPU**.
+2. Choose **Settings > Accelerator > GPU T4 x2** and turn **Internet** on.
 3. Choose **Run all**.
-4. Wait for the 3D view in the page, then use the download link if you want the file.
+4. Wait for the 3D view. A boxed line that starts with `RESULT:` is printed at the end of the build and again at the bottom of the notebook. Copy that line and send it back.
+
+The first cell is the only one to change. It shows streaming mode on (that is the mode the notebook already ran), 20 pictures, and a memory window of 32. For a longer walk, change **NUM_FRAMES** there and choose **Run all** again.
+
+On Colab, if you are not on Kaggle: choose **Runtime > Change runtime type > T4 GPU**, then **Run all**.
 
 The notebook includes three short example walks (a loop, a courthouse, and a university). The loop is the shortest, and it is the default. You can also give it your own video. The map stays in that session. It is not copied into the maps on the laptop.
 
 The same idea, later, is to map a patch of woodland from a walk-through video, and then let a picture classifier name what the camera saw. This session only builds the 3D map.
 
-The first time someone runs it on a Kaggle T4 is when the memory use and the seconds per frame get measured. The notebook prints both numbers at the end of the build.
+Peak GPU memory and seconds per frame are not known until the notebook runs on a T4. The `RESULT:` line is that measurement. Any memory or speed figure written before it is an estimate.
 
 ## Setup
 
@@ -452,6 +456,6 @@ scripts/                    download_models.py, fetch_demo_map.py, fetch_videos.
 library/                    offline content: maps/, videos/, guides/
 docs/ARCHITECTURE.md        The First Book structure and roadmap
 notebooks/winter_book_sandbox.ipynb  Colab/Kaggle notebook: try any model on a free GPU
-notebooks/lingbot_map_session.ipynb  Kaggle T4 / Colab notebook: 3D map from a walk-through video
+notebooks/lingbot_map_session.ipynb  Kaggle T4 x2 notebook: 3D map from a walk-through video
 notebooks/launch_winter_book.py      starts the app and sets llama.cpp GPU layers
 ```
