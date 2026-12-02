@@ -61,7 +61,7 @@ Internet has to be on, because the notebook downloads the model (about 4.6 GB).
 3. Choose **Run all**.
 4. Wait for the 3D view. A boxed line that starts with `RESULT:` is printed at the end of the build and again at the bottom of the notebook. Copy that line and send it back.
 
-The first cell is the only one to change. It shows streaming mode on (that is the mode the notebook already ran), 20 pictures, and a memory window of 32. For a longer walk, change **NUM_FRAMES** there and choose **Run all** again.
+The Settings cell is the only one to change. It shows streaming mode on (that is the mode the notebook already ran), 100 pictures, and a memory window of 64. For a different length, change **NUM_FRAMES** there and choose **Run all** again. One measured Kaggle T4 run, with 20 pictures and a window of 32, peaked at 5.14 GB and took 0.43 seconds per picture. The new run's `RESULT:` line, and the checklist of 9 steps at the bottom, are the numbers to send back.
 
 On Colab, if you are not on Kaggle: choose **Runtime > Change runtime type > T4 GPU**, then **Run all**.
 
@@ -69,7 +69,7 @@ The notebook includes three short example walks (a loop, a courthouse, and a uni
 
 The same idea, later, is to map a patch of woodland from a walk-through video, and then let a picture classifier name what the camera saw. This session only builds the 3D map.
 
-Peak GPU memory and seconds per frame are not known until the notebook runs on a T4. The `RESULT:` line is that measurement. Any memory or speed figure written before it is an estimate.
+One Kaggle T4 run has been measured: 20 pictures, memory window 32, peak 5.14 GB, 0.43 seconds per picture. The notebook now uses 100 pictures and a memory window of 64. Times written for that longer run are estimates from the 0.43 second figure. The next `RESULT:` line is the measurement.
 
 ## Setup
 
