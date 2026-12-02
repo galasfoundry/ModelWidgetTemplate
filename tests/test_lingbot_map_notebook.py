@@ -127,8 +127,12 @@ def test_notebook_stays_on_v1_and_inside_the_page():
     assert "p100" not in text
     assert "sm_75" in code and "torch.cuda.get_arch_list" in code
     assert 'map_location="cpu"' in code
-    assert "NUM_FRAMES = 20" in code
-    assert "KV_CACHE_SLIDING_WINDOW = 32" in code
+    assert "NUM_FRAMES = 100" in code
+    assert "KV_CACHE_SLIDING_WINDOW = 64" in code
+    assert "SystemExit" not in code
+    assert "raise RuntimeError" in code
+    for number in range(1, 10):
+        assert f"step {number} of 9" in text
     assert "STREAMING = True" in code
     assert "mode=streaming" in code
     assert "inference_windowed" not in code
@@ -136,10 +140,12 @@ def test_notebook_stays_on_v1_and_inside_the_page():
     assert "woodland" in text
     data = _notebook()
     code_cells = ["".join(cell["source"]) for cell in data["cells"] if cell["cell_type"] == "code"]
-    assert "NUM_FRAMES = 20" in code_cells[0]
+    assert "NUM_FRAMES = 100" in code_cells[0]
+    assert "KV_CACHE_SLIDING_WINDOW = 64" in code_cells[0]
+    assert "mark_step(1, 'Settings')" in code_cells[0]
     assert "SCENE = \"loop\"" in code_cells[0]
     assert "def runtime_paths" in code_cells[1]
-    assert code_cells[0].index("STREAMING = True") < code_cells[0].index("NUM_FRAMES = 20")
+    assert code_cells[0].index("STREAMING = True") < code_cells[0].index("NUM_FRAMES = 100")
 
 
 def test_calls_use_v1_argument_names():
@@ -263,3 +269,44 @@ def test_memory_window_plan_and_result_line():
     assert ns["is_cuda_oom"](RuntimeError("out of memory")) is False
     line = ns["format_result"]("Tesla T4", 20, 32, 8.1, 0.5)
     assert line == "RESULT: GPU=Tesla T4 mode=streaming frames=20 window=32 peak_GB=8.10 s_per_frame=0.50"
+    measured = ns["format_result"]("Tesla T4", 20, 32, 5.14, 0.43)
+    assert measured == "RESULT: GPU=Tesla T4 mode=streaming frames=20 window=32 peak_GB=5.14 s_per_frame=0.43"
+    retried = ns["format_result"]("Tesla T4", 100, 32, 6, 0.5)
+    assert "window=32" in retried and "frames=100" in retried
+
+
+def test_step_checklist_ram_and_settings_bounds():
+    functions = _functions(_notebook())
+    ns = _load(
+        functions,
+        "mark_step",
+        "steps_checklist",
+        "cpu_ram_gb_for_frames",
+        "_as_int",
+        "stop",
+    )
+    ns["STEPS_DONE"] = []
+    ns["mark_step"](1, "Settings", echo=False)
+    ns["mark_step"](1, "Settings", echo=False)
+    assert ns["STEPS_DONE"] == ["STEP 1 of 9 done: Settings"]
+    ns["mark_step"](6, "Build the map", echo=False)
+    lines, missing = ns["steps_checklist"](ns["STEPS_DONE"])
+    assert lines[0] == "Step 1 of 9, Settings: done"
+    assert lines[5] == "Step 6 of 9, Build the map: done"
+    assert lines[1] == "Step 2 of 9, Check the GPU: not done"
+    assert "Step 2 (Check the GPU)" in missing
+    assert "Step 1 (Settings)" not in missing
+    assert len(lines) == 9
+
+    one = 12 * 518 * 518 * 4 / (1024 ** 3)
+    assert abs(ns["cpu_ram_gb_for_frames"](1) - one) < 1e-12
+    assert ns["cpu_ram_gb_for_frames"](100) < 2
+    assert ns["cpu_ram_gb_for_frames"](1200) > 12
+    assert ns["_as_int"]("NUM_FRAMES", 100, 4, 2000) == 100
+    assert ns["_as_int"]("KV_CACHE_SLIDING_WINDOW", "64", 1, 1024) == 64
+    try:
+        ns["_as_int"]("NUM_FRAMES", 2, 4, 2000)
+    except RuntimeError as exc:
+        assert "between 4 and 2000" in str(exc)
+    else:
+        raise AssertionError("a picture cap of 2 should stop the settings cell")
