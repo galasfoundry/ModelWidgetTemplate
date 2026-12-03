@@ -22,7 +22,7 @@ def test_shipped_preview_covers_lanes_skills_and_salvage_parts():
     defs = {row["id"]: row for row in branches.load_branch_defs()}
     preview = {row["id"]: row for row in data["branches"]}
     assert "fundamentals" not in preview
-    for bid in ("micro-hydro", "batteries-inverters", "fire"):
+    for bid in ("micro-hydro", "batteries", "fire"):
         assert preview[bid]["parent"] == defs[bid]["parent_episode"]
     assert preview["water-treatment"]["parent"] == "006"
     for bid in ("pico-mppt", "starlink-off-grid", "coil-winding", "lighting-12v"):

@@ -9,9 +9,9 @@
 > model over the internet when you give it an API key. Open http://127.0.0.1:5000/home after `python app.py`. For a map to
 > look at, run `python scripts/fetch_demo_map.py` once while online, then open
 > http://127.0.0.1:5000/maps . For videos, open
-> http://127.0.0.1:5000/videos . The four original explainers (head and flow,
-> watts and watt-hours, volts amps and ohms, and the fire triangle) are listed
-> there in branches. Online, they stream from the GitHub release `episodes-v1`.
+> http://127.0.0.1:5000/videos . The twelve original explainers (001 to 012)
+> are listed there in branches. Online, they stream from the GitHub release
+> `episodes-v1`.
 > Download an episode, or use Download library, to keep a copy on the computer.
 > That copy keeps playing with no network. The video files are not in git.
 > See [docs/REMOTE_VIDEO_LIBRARY.md](docs/REMOTE_VIDEO_LIBRARY.md).
@@ -411,7 +411,7 @@ Gated repos need `HF_TOKEN` in the environment or in `config/.env`. Public repos
 
 ## Video branches
 
-The originals are grouped into lanes on the Videos page. Fundamentals is the trunk (episodes 001 to 004). Later topics hang off the episode they grow from: micro-hydro from 001, batteries and inverters from 003, fire from 004. Water treatment waits for a fundamentals episode that is not filmed yet, so that lane stays on the trunk and says so. A card shows the episode number, whether it is downloaded, and (in the browser) whether you have watched it. A Tree (preview) on the same page (`/videos?view=tree`) draws those lanes bottom-up, with placeholder episodes for projects that are not filmed yet. See [docs/VIDEO_TREE_PREVIEW.md](docs/VIDEO_TREE_PREVIEW.md).
+The originals are grouped into lanes on the Videos page. Fundamentals is the trunk: 001 head and flow, 002 watts vs watt-hours, 003 volts, amps and ohms, 004 the fire triangle, 005 how your body loses heat, 006 heat loss from a room, 008 water and keeping it liquid, and 010 food energy for winter work. Micro-hydro hangs off 001 and holds 007 (why your pipe eats your head), 009 (the intake) and 012 (choosing a turbine, which builds on 009). Batteries and inverters hangs off 003; episode 011 (how a battery stores energy) opens that lane and builds on 010. Fire hangs off 004 and has no episode yet. Water treatment hangs off 008. A card shows the episode number, the duration, whether it is downloaded, and which episode it builds on. A Tree (preview) on the same page (`/videos?view=tree`) is still an older sketch, with placeholder steps that are not these filmed episodes. See [docs/VIDEO_TREE_PREVIEW.md](docs/VIDEO_TREE_PREVIEW.md).
 
 Each branch has a short theme, eight seconds, made from the same synthesised music bed as the episodes (a soft pad and a bell, no samples). The only changes are key, speed, and tone. Sound is off until you turn it on, and then it plays quietly when you open a lane. The settings for each theme are in `config/branch_themes.json`, which is what a future episode render should use. Regenerate the audio with:
 

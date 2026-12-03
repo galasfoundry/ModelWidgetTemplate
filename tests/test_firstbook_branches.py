@@ -114,15 +114,15 @@ def test_nest_branches_groups_fundamentals_and_planned_forks():
     assert [ep["episode"] for ep in fund["episodes"]] == ["001", "002", "003", "004"]
     forks = {ep["episode"]: [fork["id"] for fork in ep["forks"]] for ep in fund["episodes"]}
     assert forks["001"] == ["micro-hydro"]
-    assert forks["003"] == ["batteries-inverters"]
+    assert forks["003"] == ["batteries"]
     assert forks["004"] == ["fire"]
     assert forks["002"] == []
     micro = fund["episodes"][0]["forks"][0]
     assert micro["parent_episode"] == "001" and "001" in micro["parent_label"]
     assert micro["episodes"] == []
     water = by_id["water-treatment"]
-    assert water["episodes"] == [] and "F7" in water["parent_label"]
-    assert "F6" not in water["parent_label"]
+    assert water["episodes"] == [] and water["parent_episode"] == "008"
+    assert "008" in water["parent_label"] and "F6" not in water["parent_label"]
     # A search drops empty planned lanes.
     narrowed = branches.nest_branches(
         [ep for ep in episodes if ep["episode"] == "004"],
@@ -168,36 +168,70 @@ def test_active_manifest_follows_the_configured_host(tmp_path, monkeypatch):
     assert remote_library.active_manifest(cache_dir)["videos"][0]["title"] == "From cache"
 
 
-def test_shipped_manifest_lists_four_episodes_with_hashes():
+# episode -> (branch, parent). Titles and durations come from the sidecars.
+SHIPPED_EPISODES = {
+    "001": ("fundamentals", None),
+    "002": ("fundamentals", "001"),
+    "003": ("fundamentals", "002"),
+    "004": ("fundamentals", "002"),
+    "005": ("fundamentals", "004"),
+    "006": ("fundamentals", "005"),
+    "007": ("micro-hydro", "001"),
+    "008": ("fundamentals", "006"),
+    "009": ("micro-hydro", "007"),
+    "010": ("fundamentals", "005"),
+    "011": ("batteries", "010"),
+    "012": ("micro-hydro", "009"),
+}
+
+
+def test_shipped_manifest_lists_twelve_episodes_with_hashes():
     path = PROJECT_ROOT / "config" / "library_manifest.json"
     parsed = remote_library.parse_manifest(json.loads(path.read_text(encoding="utf-8")))
     assert parsed["base_url"].rstrip("/") + "/" == EPISODES_URL
-    assert len(parsed["videos"]) == 4
+    assert len(parsed["videos"]) == 12
     episodes = []
+    seen_urls = set()
     for entry in parsed["videos"]:
-        assert entry["branch"] == "fundamentals"
+        branch, parent = SHIPPED_EPISODES[entry["episode"]]
+        assert entry["branch"] == branch
+        assert entry["parent"] == parent
+        assert entry["title"]
         assert entry["sha256"] and len(entry["sha256"]) == 64
         assert entry["size"] > 1000
         assert entry["duration_s"] and entry["duration_s"] > 60
         assert entry["url"].startswith(EPISODES_URL) and entry["url"].endswith(".mp4")
         assert entry["subtitles_url"].startswith(EPISODES_URL) and entry["subtitles_url"].endswith(".srt")
         assert "github.com" in entry["url"] and "/originals/" not in entry["url"]
+        assert entry["url"] not in seen_urls
+        seen_urls.add(entry["url"])
         episodes.append({
             "episode": entry["episode"],
             "branch": entry["branch"],
             "parent": entry["parent"],
             "title": entry["title"],
             "file": entry["file"],
+            "duration_s": entry["duration_s"],
         })
     by_ep = {ep["episode"]: ep for ep in episodes}
-    assert set(by_ep) == {"001", "002", "003", "004"}
-    assert by_ep["001"]["parent"] is None
-    assert by_ep["002"]["parent"] == "001"
-    assert by_ep["003"]["parent"] == "002"
-    assert by_ep["004"]["parent"] == "002"
+    assert set(by_ep) == set(SHIPPED_EPISODES)
+    assert by_ep["011"]["title"] == "How a battery stores energy"
+    assert by_ep["012"]["title"] == "Choosing a turbine, by head and flow"
+    assert by_ep["011"]["duration_s"] == 130.5
+    assert by_ep["012"]["duration_s"] == 125.3
     tree = branches.nest_branches(episodes, branches.load_branch_defs(), keep_empty=True)
-    fund = next(lane for lane in tree if lane["id"] == "fundamentals")
-    assert [ep["episode"] for ep in fund["episodes"]] == ["001", "002", "003", "004"]
+    assert [lane["id"] for lane in tree] == ["fundamentals"]
+    fund = tree[0]
+    assert [ep["episode"] for ep in fund["episodes"]] == ["001", "002", "003", "004", "005", "006", "008", "010"]
+    forks = {ep["episode"]: ep["forks"] for ep in fund["episodes"]}
+    assert [ep["episode"] for ep in forks["001"][0]["episodes"]] == ["007", "009", "012"]
+    assert forks["001"][0]["id"] == "micro-hydro"
+    assert [ep["episode"] for ep in forks["003"][0]["episodes"]] == ["011"]
+    assert forks["003"][0]["id"] == "batteries"
+    assert forks["003"][0]["episodes"][0]["parent"] == "010"
+    assert forks["004"][0]["id"] == "fire" and forks["004"][0]["episodes"] == []
+    assert forks["008"][0]["id"] == "water-treatment" and forks["008"][0]["episodes"] == []
+    assert all(ep["duration_s"] > 60 and ep["title"] for ep in episodes)
 
 
 def test_branch_themes_cover_every_lane_and_differ():

@@ -1,0 +1,140 @@
+1
+00:00:00,500 --> 00:00:02,181
+Food energy for winter work.
+
+2
+00:00:02,981 --> 00:00:07,821
+Building on episode five's hundred-watt
+heater: now, the fuel bill.
+
+3
+00:00:08,101 --> 00:00:13,115
+It runs all day: 100 watts for 24 hours is
+2.4 kilowatt-hours.
+
+4
+00:00:13,395 --> 00:00:19,013
+A hard winter day, hauling wood or walking
+hills, runs near 500 watts.
+
+5
+00:00:19,013 --> 00:00:21,662
+Six hours of it adds another 2.4.
+
+6
+00:00:22,862 --> 00:00:29,786
+Total: 4.8 kilowatt-hours. At 860
+kilocalories to the kilowatt-hour,
+
+7
+00:00:29,786 --> 00:00:31,721
+that's about 4,100.
+
+8
+00:00:32,001 --> 00:00:35,617
+The everyday reference for a man is 2,500.
+
+9
+00:00:35,617 --> 00:00:39,836
+American cold-weather rations supply about
+4,500.
+
+10
+00:00:41,036 --> 00:00:46,403
+Fat holds 37 kilojoules a gram: 100 grams
+is about one kilowatt-hour.
+
+11
+00:00:46,403 --> 00:00:49,125
+Carbohydrate holds under half that.
+
+12
+00:00:49,405 --> 00:00:54,902
+A 12-volt, 100 amp-hour lithium iron
+phosphate battery holds about 1.3,
+
+13
+00:00:54,902 --> 00:00:58,077
+and weighs about 13 kilos. Kilo for kilo,
+
+14
+00:00:58,077 --> 00:01:01,638
+cooking oil stores about a hundred times
+more.
+
+15
+00:01:02,838 --> 00:01:05,298
+But muscle can't run on fat alone.
+
+16
+00:01:05,298 --> 00:01:10,290
+Most people top out at about half a gram a
+minute: roughly 300 watts.
+
+17
+00:01:10,570 --> 00:01:16,275
+The rest is carbohydrate, and your
+glycogen store holds under three
+kilowatt-hours.
+
+18
+00:01:16,275 --> 00:01:21,292
+So graze on carbohydrate while you work;
+fat covers the long, slow hours.
+
+19
+00:01:21,572 --> 00:01:26,604
+Muscle turns at most a quarter of what you
+burn into work. The rest is heat:
+
+20
+00:01:26,604 --> 00:01:30,510
+vent before you sweat, or episode five's
+wet layers return.
+
+21
+00:01:31,710 --> 00:01:36,786
+On dry oats, rice and pasta, that day is
+just over a kilo of food.
+
+22
+00:01:37,066 --> 00:01:40,843
+A month of hard days is about thirty five
+kilos per worker.
+
+23
+00:01:40,843 --> 00:01:42,572
+Adding oil cuts the weight.
+
+24
+00:01:43,772 --> 00:01:49,637
+Eat before you get cold: an underfed body
+makes less heat. Drink, too;
+
+25
+00:01:49,637 --> 00:01:51,228
+cold blunts thirst.
+
+26
+00:01:51,508 --> 00:01:55,847
+And never cook on a fuel stove inside a
+tent or a sealed room.
+
+27
+00:01:55,847 --> 00:01:58,856
+Carbon monoxide has no smell, and it
+kills.
+
+28
+00:02:00,656 --> 00:02:04,908
+Remember: a hard winter day burns about
+five kilowatt-hours.
+
+29
+00:02:04,908 --> 00:02:08,451
+Carbohydrate for the work, fat for the
+long hours.
+
+30
+00:02:09,551 --> 00:02:12,488
+Next: how a battery stores energy.

@@ -222,8 +222,10 @@ Animated explainers made for The First Book go in `library/videos/originals/`.
 They are CC BY 4.0, credited to The First Book / galasfoundry. Episodes 001
 to 003 were fact-checked by Murder; episode 004 by Blackbird. The
 `<video>.json` sidecar and `.srt` subtitles are committed; the `.mp4` is not.
-The four episodes (about 6.7 MB, 6.5 MB, 5.4 MB and 4.8 MB at 720p) are on
-the `episodes-v1` release. `/videos` lists them in branch lanes. If the file is not on disk and the machine is online, the watch page plays it
+Episodes 001 to 012 (about 5 to 9 MB each at 720p) are on the `episodes-v1`
+release. `/videos` lists them in branch lanes: fundamentals holds 001 to 006,
+008 and 010; micro-hydro (007, 009, 012) hangs off 001; batteries (011) hangs
+off 003 and builds on 010; fire still hangs off 004; water treatment hangs off 008. If the file is not on disk and the machine is online, the watch page plays it
 through `/videos/stream/...`, which reads the release (including Range
 requests) and sends the bytes to the player. Download library, or the button
 on the card, saves a copy, and that copy is what plays with no network. The watch page shows the credit line (without

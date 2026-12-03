@@ -1,0 +1,153 @@
+1
+00:00:00,500 --> 00:00:03,415
+Choosing a turbine, by head and flow.
+
+2
+00:00:04,215 --> 00:00:07,872
+Building on episode nine. What does the
+clean water spin?
+
+3
+00:00:08,152 --> 00:00:12,769
+Take episode one's stream, with nine
+metres of net head after the pipe.
+
+4
+00:00:12,769 --> 00:00:15,045
+About two hundred and twenty watts.
+
+5
+00:00:15,325 --> 00:00:18,212
+The same watts from a one metre weir, a
+low dam,
+
+6
+00:00:18,212 --> 00:00:20,497
+need about forty five litres a second.
+
+7
+00:00:20,777 --> 00:00:22,155
+Opposite machines.
+
+8
+00:00:23,255 --> 00:00:25,398
+Head becomes speed. At the nozzle,
+
+9
+00:00:25,398 --> 00:00:29,053
+nine metres makes a jet of about thirteen
+metres a second.
+
+10
+00:00:29,333 --> 00:00:33,434
+One metre gives just over four. That gap
+decides the machine.
+
+11
+00:00:33,714 --> 00:00:38,498
+High head suits an impulse turbine. A jet
+strikes it in open air.
+
+12
+00:00:38,778 --> 00:00:42,401
+Low head suits a reaction turbine, running
+full of water.
+
+13
+00:00:43,501 --> 00:00:48,482
+A Pelton bucket works best at about half
+the jet's speed. The water falls away,
+
+14
+00:00:48,482 --> 00:00:49,554
+its energy spent.
+
+15
+00:00:49,834 --> 00:00:52,707
+Our jet is about twenty two millimetres
+across.
+
+16
+00:00:52,707 --> 00:00:55,336
+The wheel should be at least ten jets
+wide.
+
+17
+00:00:55,616 --> 00:01:00,360
+So, about twenty two centimetres, turning
+near five hundred revs a minute.
+
+18
+00:01:00,640 --> 00:01:02,558
+Too slow for most alternators.
+
+19
+00:01:02,558 --> 00:01:06,011
+Four jets let a wheel half the size run
+twice as fast.
+
+20
+00:01:07,111 --> 00:01:10,515
+Plot head against flow, and the families
+sort themselves.
+
+21
+00:01:10,795 --> 00:01:13,479
+Pelton at the top. Turgo just below.
+
+22
+00:01:13,479 --> 00:01:17,506
+Its angled jet lets a smaller wheel take a
+fatter jet.
+
+23
+00:01:17,786 --> 00:01:22,830
+Crossflow in the middle. Water crosses the
+drum twice. It's simple to weld,
+
+24
+00:01:22,830 --> 00:01:24,578
+and copes when flow drops.
+
+25
+00:01:24,858 --> 00:01:28,545
+Propellers at the bottom, for big flow and
+little head.
+
+26
+00:01:28,545 --> 00:01:30,757
+Fixed blades suffer at part flow.
+
+27
+00:01:31,857 --> 00:01:35,523
+Unloaded, the wheel races to about twice
+its working speed.
+
+28
+00:01:35,803 --> 00:01:40,013
+So a hydro generator never runs without a
+load. Without one,
+
+29
+00:01:40,013 --> 00:01:42,610
+it overspeeds and the voltage spikes.
+
+30
+00:01:42,890 --> 00:01:47,795
+Before touching any wiring, shut the water
+off and isolate the power.
+
+31
+00:01:47,795 --> 00:01:49,786
+Use a qualified electrician.
+
+32
+00:01:51,586 --> 00:01:56,620
+Remember. Head picks the family, flow
+picks the size, and the jets set the
+speed.
+
+33
+00:01:57,720 --> 00:02:03,657
+Next: salvage turbines. A pump run
+backwards, and scrap alternators.

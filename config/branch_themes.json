@@ -59,7 +59,7 @@
       "duration_s": 8.0,
       "level": 0.9
     },
-    "batteries-inverters": {
+    "batteries": {
       "label": "Batteries and inverters",
       "character": "Up a tone, a bit quicker, triangle pad for a drier electric tone.",
       "transpose": 2,

@@ -1,0 +1,148 @@
+1
+00:00:00,500 --> 00:00:04,145
+The intake: leaves, grit and fish.
+
+2
+00:00:04,945 --> 00:00:09,077
+Building on episode seven: now, what goes
+into the pipe.
+
+3
+00:00:09,357 --> 00:00:12,923
+Leaves, sand, and on hard-frost nights,
+ice.
+
+4
+00:00:12,923 --> 00:00:17,218
+Whatever gets past the intake ends up in
+your nozzle.
+
+5
+00:00:18,418 --> 00:00:24,125
+The neat answer is a Coanda screen: a
+curved steel screen below a weir, the low
+dam,
+
+6
+00:00:24,125 --> 00:00:26,231
+with slots one millimetre wide.
+
+7
+00:00:26,511 --> 00:00:30,459
+Tilted wires shear a thin sheet off the
+flow, and it drops through.
+
+8
+00:00:30,459 --> 00:00:32,403
+Leaves and grit ride off the end.
+
+9
+00:00:32,683 --> 00:00:37,323
+On paper it passes up to about 140 litres
+a second per metre of width,
+
+10
+00:00:37,323 --> 00:00:40,240
+so 5 litres a second needs only
+centimetres.
+
+11
+00:00:41,340 --> 00:00:45,783
+Fine sand still gets through. A settling
+basin catches it;
+
+12
+00:00:45,783 --> 00:00:48,771
+what counts is surface area, not depth.
+
+13
+00:00:49,051 --> 00:00:53,631
+A fifth of a millimetre quartz grain sinks
+about 2 centimetres a second.
+
+14
+00:00:53,631 --> 00:00:58,148
+Catching 90 percent at 5 litres a second
+takes about 0.6 square metres.
+
+15
+00:00:58,428 --> 00:01:03,292
+Near freezing, grains fall a sixth slower.
+Size it for winter.
+
+16
+00:01:04,592 --> 00:01:08,158
+Winter's quieter trap is frazil ice, the
+loose crystals.
+
+17
+00:01:08,438 --> 00:01:13,737
+On clear, hard-frost nights, fast water
+can supercool by hundredths of a degree.
+
+18
+00:01:14,017 --> 00:01:18,562
+Ice crystals form, stick to the screen
+bars, even Coanda wires,
+
+19
+00:01:18,562 --> 00:01:22,529
+and bridge between them. An intake can
+choke overnight.
+
+20
+00:01:22,809 --> 00:01:26,211
+A deep, slow pool ahead helps: crystals
+float up,
+
+21
+00:01:26,211 --> 00:01:29,752
+and under a stable ice skin it makes no
+new frazil.
+
+22
+00:01:31,052 --> 00:01:34,063
+Leave water in the stream. In England,
+
+23
+00:01:34,063 --> 00:01:39,848
+taking over 20 cubic metres a day
+generally needs an abstraction licence.
+
+24
+00:01:39,848 --> 00:01:42,304
+5 litres a second is 432 a day.
+
+25
+00:01:42,584 --> 00:01:47,324
+Expect a hands-off flow, below which you
+take nothing, and fish screening.
+
+26
+00:01:48,624 --> 00:01:53,473
+Clear screens from the bank. Cold water
+shock can take your breath away in
+seconds.
+
+27
+00:01:53,753 --> 00:01:57,914
+And a hydro generator never runs without a
+load. Without one,
+
+28
+00:01:57,914 --> 00:02:00,438
+it overspeeds and the voltage spikes.
+
+29
+00:02:02,238 --> 00:02:06,832
+Remember: screens stop what's big, area
+settles what's small,
+
+30
+00:02:06,832 --> 00:02:08,715
+and slow water beats ice.
+
+31
+00:02:09,815 --> 00:02:14,002
+Next: choosing a turbine, by head and
+flow.

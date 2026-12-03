@@ -1,0 +1,137 @@
+1
+00:00:00,500 --> 00:00:01,964
+How your body loses heat.
+
+2
+00:00:02,684 --> 00:00:05,573
+Building on episode four, count heat in
+watts.
+
+3
+00:00:05,753 --> 00:00:09,757
+At rest, you're a 100-watt heater: 58
+watts per square metre of skin.
+
+4
+00:00:09,937 --> 00:00:12,554
+Walking uphill with a pack, 500 to 600.
+
+5
+00:00:13,674 --> 00:00:18,387
+Heat leaves through two resistances in
+series: clothing, then a film of still
+air.
+
+6
+00:00:18,567 --> 00:00:21,315
+Skin at 33 degrees, air at 3.
+
+7
+00:00:21,495 --> 00:00:27,312
+Winter layers give 0.31 square metre
+kelvins per watt, the air film about 0.13.
+
+8
+00:00:27,492 --> 00:00:32,726
+30 over 0.44, times 1.8 square metres:
+about 120 watts of dry heat,
+
+9
+00:00:32,726 --> 00:00:35,695
+close to what you make standing still.
+
+10
+00:00:36,915 --> 00:00:39,874
+Wind strips that film. At 4 metres a
+second,
+
+11
+00:00:39,874 --> 00:00:42,632
+it carries heat about three times faster.
+
+12
+00:00:42,812 --> 00:00:46,637
+Even behind a windproof shell, that's a
+quarter more heat lost.
+
+13
+00:00:46,817 --> 00:00:51,833
+Water conducts heat over twenty times
+better than air, so wet insulation
+collapses.
+
+14
+00:00:52,013 --> 00:00:54,706
+Drying it on you can cost up to that
+latent heat:
+
+15
+00:00:54,706 --> 00:00:57,730
+half a litre in a fleece is a third of a
+kilowatt-hour,
+
+16
+00:00:57,730 --> 00:00:59,379
+three hours of resting output.
+
+17
+00:01:00,599 --> 00:01:05,592
+A clear night sky radiates like a surface
+about twenty degrees colder than the air.
+
+18
+00:01:05,772 --> 00:01:08,936
+That's why grass frosts while the air's
+above freezing,
+
+19
+00:01:08,936 --> 00:01:11,294
+and why a tarp overhead keeps you warmer.
+
+20
+00:01:11,474 --> 00:01:16,526
+Below you, the ground conducts heat
+through insulation your weight has crushed
+flat.
+
+21
+00:01:16,526 --> 00:01:18,150
+Use a mat rated R4 or more.
+
+22
+00:01:19,370 --> 00:01:24,689
+Hypothermia means a core temperature below
+35 degrees. Watch for shivering,
+
+23
+00:01:24,689 --> 00:01:26,745
+slurred speech and confusion.
+
+24
+00:01:26,925 --> 00:01:33,409
+Get them into shelter, swap wet clothes
+for dry, cover their head, and call 999.
+
+25
+00:01:33,409 --> 00:01:37,542
+In the hills, ask for police, then
+mountain rescue.
+
+26
+00:01:37,722 --> 00:01:40,768
+Don't rub their limbs, and don't use a hot
+bath.
+
+27
+00:01:42,488 --> 00:01:46,699
+Remember: heat out is temperature
+difference, divided by resistance.
+
+28
+00:01:46,879 --> 00:01:50,191
+Keep it high: dry, windproof, and
+insulated underneath.
+
+29
+00:01:50,911 --> 00:01:53,467
+Next: the same sum, for a whole room.

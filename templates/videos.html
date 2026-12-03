@@ -92,7 +92,7 @@
       <a href="{{ video_tree.skills_toggle_href }}" aria-pressed="{{ 'true' if video_tree.skills_on else 'false' }}">{% if video_tree.skills_on %}Skills on{% else %}Skills{% endif %}</a>
     </div>
   </div>
-  <p class="meta">Fundamentals sit on the trunk at the bottom. Project branches grow upward, and each step is about two minutes. Episodes 001–004 are the live library. Planned episodes, including Fundamentals 005–008 (heat, water, power, food and light), are marked {{ video_tree.planned_label }}.</p>
+  <p class="meta">Fundamentals sit on the trunk at the bottom. Project branches grow upward, and each step is about two minutes. This drawing is a sketch: 001–004 match the filmed episodes, and its 005–008 are still placeholders, not the filmed episodes on the lanes. Placeholders are marked {{ video_tree.planned_label }}.</p>
   {% if video_tree.skills_on %}
   <ul class="vt-legend">
     <li><a href="{{ video_tree.skill_clear_href }}" {% if not video_tree.skill %}aria-current="true"{% endif %}>All episodes</a></li>
@@ -242,7 +242,7 @@
         {% endfor %}
         <section class="vt-lane vt-lane-roots" data-branch="fundamentals">
           <h3>Fundamentals</h3>
-          <p class="vt-lane-from">The trunk. 001–004 are filmed. 005–008 are not.</p>
+          <p class="vt-lane-from">The trunk on this sketch. 001–004 match filmed episodes. 005–008 here are placeholders.</p>
           <ol class="vt-lane-eps">
             {% for ep in video_tree.roots %}
             <li>{{ vt_node(ep, video_tree.skills_on) }}</li>

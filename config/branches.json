@@ -20,9 +20,9 @@
       "order": 1
     },
     {
-      "id": "batteries-inverters",
+      "id": "batteries",
       "title": "Batteries and inverters",
-      "summary": "How a battery stores the watts, fuses and cables, and when to stay on DC. It also uses the energy budget from 002.",
+      "summary": "How a battery stores the watts, fuses and cables, and when to stay on DC. Episode 011 opens this lane. It also uses the energy budget from 002.",
       "parent_episode": "003",
       "parent_label": "Branches from 003 (and 002)",
       "order": 2
@@ -39,8 +39,8 @@
       "id": "water-treatment",
       "title": "Water treatment",
       "summary": "Settling, filtration, and making water safe to drink.",
-      "parent_episode": null,
-      "parent_label": "Branches from F7 (how much water you need), which is not filmed yet",
+      "parent_episode": "008",
+      "parent_label": "Branches from 008",
       "order": 4
     }
   ]
