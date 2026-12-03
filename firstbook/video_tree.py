@@ -2,7 +2,7 @@
 
 The lanes view stays the default. ``/videos?view=tree`` reads
 ``config/video_tree_preview.json`` and overlays the real downloaded state
-for Fundamentals 001–004 from the same episode cards the lanes use
+for the live roots (Fundamentals 001–004) from the same episode cards the lanes use
 (:func:`firstbook.branches.list_episodes`). Watched state uses the same
 ids the lanes store in the browser (``watch_id``). Pass those ids into
 :func:`build_tree` when you have them; the page itself learns them from

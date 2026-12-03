@@ -7,7 +7,7 @@ fetch a versioned manifest and then selected files, each streamed to a
 
 The library base URL is ``FIRSTBOOK_LIBRARY_URL`` (and the same key in
 ``config/.env``). The default is the published GitHub Release
-``episodes-v1`` under galasfoundry (the four First Book originals, with
+``episodes-v1`` under galasfoundry (First Book originals 001 to 012, with
 branch and parent fields). ``library-v1`` was the earlier release of
 episodes 001 and 002. ``FIRSTBOOK_LIBRARY_MANIFEST`` overrides the URL
 with a local file or a direct manifest URL, which is how tests and a

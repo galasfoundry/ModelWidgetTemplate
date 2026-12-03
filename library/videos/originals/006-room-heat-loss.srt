@@ -1,0 +1,115 @@
+1
+00:00:00,500 --> 00:00:01,940
+Heat loss from a room.
+
+2
+00:00:02,740 --> 00:00:07,934
+Building on episode five: heat out is
+temperature difference over resistance.
+
+3
+00:00:07,934 --> 00:00:13,196
+Flip the resistance and you get a U-value:
+watts per square metre, per degree.
+
+4
+00:00:13,476 --> 00:00:18,818
+Take a corner room, four metres square,
+with two outside walls of old solid brick.
+
+5
+00:00:19,098 --> 00:00:25,619
+18 square metres of wall, at a U-value of
+about 1.7: about 31 watts per degree.
+
+6
+00:00:25,899 --> 00:00:31,135
+A 2 square metre single-glazed window, at
+4.8: nearly 10 more.
+
+7
+00:00:31,415 --> 00:00:38,120
+Then air. Every air change must be warmed
+again: a third of a watt per cubic metre,
+
+8
+00:00:38,120 --> 00:00:44,260
+per degree. 40 cubic metres, in an old
+draughty room about once an hour: 13.
+
+9
+00:00:45,460 --> 00:00:48,635
+Total: about 53 watts per degree.
+
+10
+00:00:48,915 --> 00:00:55,426
+18 degrees inside, freezing outside: at
+least a kilowatt, around the clock.
+
+11
+00:00:55,706 --> 00:01:00,129
+That's 23 kilowatt-hours a day: about 8
+kilos of dry wood,
+
+12
+00:01:00,129 --> 00:01:02,417
+through a stove at 75 percent.
+
+13
+00:01:03,717 --> 00:01:09,113
+Now rank the terms. The wall is over half,
+and you can't fix it mid-blackout.
+
+14
+00:01:09,393 --> 00:01:12,702
+Draughts are a quarter, and you can. Halve
+them,
+
+15
+00:01:12,702 --> 00:01:15,183
+and save about a kilo of wood a day.
+
+16
+00:01:15,463 --> 00:01:20,269
+People count too. Each 100-watt body is
+worth nearly 2 degrees.
+
+17
+00:01:20,549 --> 00:01:22,721
+So heat the smallest room you can live in.
+
+18
+00:01:24,021 --> 00:01:28,390
+Draught-proof the gaps, but never block a
+stove's air vent or its flue,
+
+19
+00:01:28,390 --> 00:01:30,483
+the chimney pipe, to keep heat in.
+
+20
+00:01:30,763 --> 00:01:35,708
+Fit a carbon monoxide alarm, and never run
+a generator or barbecue indoors.
+
+21
+00:01:37,508 --> 00:01:42,363
+Remember: U times area, plus air, times
+temperature difference.
+
+22
+00:01:42,643 --> 00:01:44,688
+Shrink the biggest term first.
+
+23
+00:01:45,488 --> 00:01:49,749
+A cold house is just a list of terms.
+Strike one off each week,
+
+24
+00:01:49,749 --> 00:01:51,710
+and winter becomes a project.
+
+25
+00:01:51,990 --> 00:01:55,032
+Next: water, and keeping it liquid.

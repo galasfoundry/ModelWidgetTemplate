@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Placeholder bottom-up tree for /videos?view=tree. Fundamentals 001–004 are the live library episodes; everything else is a preview and is not filmed. Twigs are salvage parts at the branch tips. The Source it locally branch groups those parts by the device they come from.",
+  "description": "Placeholder bottom-up tree for /videos?view=tree. The lanes list filmed episodes 001–012. This sketch still treats Fundamentals 001–004 as the live roots and keeps everything else, including its own 005–008, as a preview that is not those filmed episodes. Twigs are salvage parts at the branch tips. The Source it locally branch groups those parts by the device they come from.",
   "skills": [
     {"id": "soldering", "label": "Soldering"},
     {"id": "measuring-voltage", "label": "Measuring voltage"},
@@ -138,13 +138,13 @@
       ]
     },
     {
-      "id": "batteries-inverters",
+      "id": "batteries",
       "title": "Batteries and inverters",
       "summary": "How a battery stores the watts, fuses and cables, and when to stay on DC.",
       "parent": "003",
       "episodes": [
         {
-          "id": "batteries-inverters-1",
+          "id": "batteries-1",
           "title": "Choose 12 V or 48 V",
           "short": "12 V or 48 V",
           "summary": "The same watts are a quarter of the current at 48 V, and the cable stays cooler.",
@@ -152,7 +152,7 @@
           "motif": "battery"
         },
         {
-          "id": "batteries-inverters-2",
+          "id": "batteries-2",
           "title": "Fuse before the battery",
           "short": "Fuse the cable",
           "summary": "The fuse sits at the battery end of the cable, close enough to protect the run.",
@@ -160,7 +160,7 @@
           "motif": "battery"
         },
         {
-          "id": "batteries-inverters-3",
+          "id": "batteries-3",
           "title": "Sort salvaged cells",
           "short": "Sort the cells",
           "summary": "Test each salvaged cell, then join the fuse wire. Solder the link, not the cell can.",
@@ -168,7 +168,7 @@
           "motif": "cells"
         },
         {
-          "id": "batteries-inverters-4",
+          "id": "batteries-4",
           "title": "Stay on DC when you can",
           "short": "Stay on DC",
           "summary": "An inverter is for the loads that insist on mains. Everything else can stay at 12 V or 48 V.",
@@ -521,7 +521,7 @@
       "device": "ebike",
       "price": "£80–180 used",
       "detail": "A 48 V e-bike pack, £80–180 used.",
-      "branches": ["batteries-inverters", "starlink-off-grid"]
+      "branches": ["batteries", "starlink-off-grid"]
     },
     {
       "id": "hdd-magnets",
@@ -561,7 +561,7 @@
       "device": "inverter",
       "price": "£112–141 new",
       "detail": "A 48 V pure sine inverter, £112–141 new.",
-      "branches": ["batteries-inverters"]
+      "branches": ["batteries"]
     },
     {
       "id": "cells-18650",
@@ -569,7 +569,7 @@
       "device": "scrap-laptop",
       "price": "Free",
       "detail": "18650 cells from a scrap laptop. Test every cell before it goes in a pack.",
-      "branches": ["batteries-inverters"]
+      "branches": ["batteries"]
     },
     {
       "id": "vacuum-motor",

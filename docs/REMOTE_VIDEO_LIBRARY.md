@@ -80,8 +80,10 @@ in a release, so two files cannot share a filename even if they would
 live in different topics. The 2 GB-per-file limit is the practical cap;
 watch the account's release bandwidth as the library grows. A URL that
 still contains `library-placeholder` is treated as not live. `episodes-v1`
-ships originals 001 to 004, with branch and parent fields. An earlier
-release, `library-v1`, has only 001 and 002. The Creative Commons YouTube
+ships originals 001 to 012, with branch and parent fields. Episodes 005 to
+012 were added to that same published release; the 001 to 004 files were
+left in place and `manifest.json` was replaced. An earlier release,
+`library-v1`, has only 001 and 002. The Creative Commons YouTube
 catalog is not on either release.
 
 ### Internet Archive (good for Creative Commons)
