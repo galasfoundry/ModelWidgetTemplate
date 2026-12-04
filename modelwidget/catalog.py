@@ -41,6 +41,13 @@ REQUIRED_FIELDS = ("id", "name", "hf_id", "revision", "task", "backend")
 # "planned": listed for the roadmap only; never downloaded or activated.
 STATUSES = ("available", "downloadable", "planned")
 CATEGORIES = ("vision", "text", "llm", "audio", "other")
+# How the weights are packaged. Missing format is inferred so older catalogs
+# and user picks keep working: a gguf_file means gguf, an onnx file means onnx,
+# and everything else is a Hugging Face snapshot ("hf").
+FORMATS = ("gguf", "onnx", "hf")
+# Audio-card models the app can feed directly. Other preprocessing values
+# (for example "cqt") are stored on the entry and refused at run time.
+RAW_WAVEFORM = ("raw-waveform", "waveform", "raw")
 SETTING_KEYS = {
     "MODEL_ID": "hf_id",
     "MODEL_REVISION": "revision",
@@ -101,8 +108,13 @@ def load_catalog(path: Path | None = None) -> dict:
         if status not in STATUSES:
             invalid.append({"index": index, "error": f"unknown status {status!r}"})
             continue
+        fmt = entry_format(entry)
+        if fmt not in FORMATS:
+            invalid.append({"index": index, "error": f"unknown format {fmt!r}"})
+            continue
         seen.add(entry["id"])
-        (planned if status == "planned" else models).append(entry)
+        item = annotate_entry(entry)
+        (planned if status == "planned" else models).append(item)
     # User-added picks live beside the curated catalog (models_user.json) and
     # are never written back into this file.
     user_file = path.with_name("models_user.json")
@@ -112,8 +124,13 @@ def load_catalog(path: Path | None = None) -> dict:
         if entry["id"] in seen:
             invalid.append({"id": entry["id"], "error": "user id collides with the curated catalog"})
             continue
+        fmt = entry_format(entry)
+        if fmt not in FORMATS:
+            invalid.append({"id": entry["id"], "error": f"unknown format {fmt!r}"})
+            continue
         seen.add(entry["id"])
-        (planned if entry.get("status") == "planned" else models).append(entry)
+        item = annotate_entry(entry)
+        (planned if item.get("status") == "planned" else models).append(item)
     return {
         "version": data.get("version"),
         "description": data.get("description", ""),
@@ -126,24 +143,35 @@ def load_catalog(path: Path | None = None) -> dict:
 
 
 def installed_snapshot(
-    repo_id: str, revision: str, weights_dir: Path, filename: str | None = None
+    repo_id: str,
+    revision: str,
+    weights_dir: Path,
+    filename: str | None = None,
+    filenames: list[str] | None = None,
 ) -> Path | None:
     """The exact pinned snapshot on disk, or None. Never downloads.
 
     ``weights/`` is checked first, then the Hugging Face hub cache, the same
     pools ``paths.find_local_snapshot`` searches. Unlike that function, a
     different revision of the same repo does not count. With ``filename``
-    (a GGUF file) the snapshot only counts when that file is in it.
+    (a GGUF file) or ``filenames`` (an ONNX file plus its labels) the snapshot
+    only counts when every one of those files is in it.
     """
+    needed: list[str] = []
+    if filename:
+        needed.append(filename)
+    for name in filenames or []:
+        if name and name not in needed:
+            needed.append(name)
     for root in (Path(weights_dir), paths.huggingface_hub_dir()):
         names = {revision}
         ref = paths._read_ref(root, repo_id, revision)
         if ref:
             names.add(ref)
-        if filename:
+        if needed:
             for name in names:
                 snapshot = root / paths.model_dir_name(repo_id) / "snapshots" / name
-                if (snapshot / filename).is_file():
+                if all((snapshot / item).is_file() for item in needed):
                     return snapshot.resolve()
             continue
         for snapshot in paths._snapshot_dirs(root, repo_id):
@@ -152,10 +180,109 @@ def installed_snapshot(
     return None
 
 
+def entry_format(entry: dict) -> str:
+    """``gguf``, ``onnx`` or ``hf``. A missing field is inferred."""
+    raw = str(entry.get("format") or "").strip().lower()
+    if raw:
+        return raw
+    if str(entry.get("gguf_file") or "").strip():
+        return "gguf"
+    if str(entry.get("onnx_file") or "").strip() or str(entry.get("backend") or "").strip() == "onnxruntime":
+        return "onnx"
+    return "hf"
+
+
+def entry_kind(entry: dict) -> str:
+    """What the model is for: ``chat``, ``audio-classification``, and so on.
+
+    GGUF chat models keep ``task`` ``text-generation`` (that is the adapter
+    name). Their kind is ``chat``. Other entries default kind to their task.
+    """
+    raw = str(entry.get("kind") or "").strip().lower()
+    if raw:
+        return raw
+    if entry_format(entry) == "gguf" and str(entry.get("task") or "") == "text-generation":
+        return "chat"
+    return str(entry.get("task") or "").strip()
+
+
+def annotate_entry(entry: dict) -> dict:
+    """Copy of ``entry`` with ``format`` and ``kind`` filled in."""
+    item = dict(entry)
+    item["format"] = entry_format(entry)
+    item["kind"] = entry_kind(entry)
+    return item
+
+
+def is_audio_card(entry: dict) -> bool:
+    """ONNX audio classifiers that run from the Models page card, not ModelService."""
+    return entry_format(entry) == "onnx" and entry_kind(entry) == "audio-classification"
+
+
+def preprocessing_of(entry: dict) -> str:
+    """How to turn a clip into model input. Default is a raw waveform."""
+    raw = str(entry.get("preprocessing") or "raw-waveform").strip().lower()
+    return raw or "raw-waveform"
+
+
+def audio_spec(entry: dict) -> dict:
+    """Sample rate, window length and score activation for an ONNX audio entry."""
+    rate = _int(entry.get("input_sample_rate"))
+    length = _int(entry.get("input_length"))
+    seconds = _number(entry.get("input_seconds"))
+    if length <= 0 and rate > 0 and seconds:
+        length = int(round(seconds * rate))
+    if not seconds and rate > 0 and length > 0:
+        seconds = length / rate
+    return {
+        "sample_rate": rate,
+        "length": length,
+        "seconds": float(seconds or 0.0),
+        "input_name": str(entry.get("input_name") or "audio"),
+        "output_name": str(entry.get("output_name") or "scores"),
+        "activation": str(entry.get("score_activation") or "none").strip().lower() or "none",
+        "preprocessing": preprocessing_of(entry),
+    }
+
+
+def local_model_files(entry: dict) -> list[str]:
+    """Files that must be on disk before a single-file model counts as installed.
+
+    Empty for a whole Hugging Face snapshot. GGUF is the one ``gguf_file``.
+    ONNX is the model file plus its labels file when one is named.
+    """
+    gguf = str(entry.get("gguf_file") or "").strip()
+    if gguf:
+        return [gguf]
+    if entry_format(entry) == "onnx":
+        names: list[str] = []
+        for key in ("onnx_file", "labels_file"):
+            name = str(entry.get(key) or "").strip()
+            if name and name not in names:
+                names.append(name)
+        return names
+    return []
+
+
+def files_to_fetch(entry: dict) -> list[str] | None:
+    """Filenames to download, or None when the whole snapshot is fetched.
+
+    GGUF and ONNX entries download only the files they run, never the rest
+    of the repo. The same list is what :func:`entry_snapshot` looks for.
+    """
+    files = local_model_files(entry)
+    if entry_format(entry) in {"gguf", "onnx"} or entry.get("gguf_file"):
+        return files
+    return None
+
+
 def entry_snapshot(entry: dict, weights_dir: Path) -> Path | None:
-    return installed_snapshot(
-        entry["hf_id"], entry["revision"], weights_dir, filename=entry.get("gguf_file") or None
-    )
+    files = local_model_files(entry)
+    if files:
+        return installed_snapshot(
+            entry["hf_id"], entry["revision"], weights_dir, filenames=files
+        )
+    return installed_snapshot(entry["hf_id"], entry["revision"], weights_dir)
 
 
 def evaluate(entry: dict, caps: dict, weights_dir: Path) -> dict:
@@ -197,10 +324,20 @@ def evaluate(entry: dict, caps: dict, weights_dir: Path) -> dict:
     if caps.get("backends", {}).get(backend) is False:
         package = PIP_NAMES.get(backend, backend)
         reasons.append(f"backend {backend!r} is not installed (pip install {package}); downloading still works")
-    try:
-        get_adapter_class(entry["task"], backend)
-    except ValueError:
-        reasons.append(f"no adapter for {entry['task']} via {backend}")
+    # ONNX audio models run from the page card. They are not a ModelService
+    # adapter, and selecting one must not replace the picture or chat model.
+    if is_audio_card(entry):
+        prep = preprocessing_of(entry)
+        if prep not in RAW_WAVEFORM:
+            reasons.append(
+                f"preprocessing {prep!r} is stored for a future model; "
+                "this card only feeds a raw waveform"
+            )
+    else:
+        try:
+            get_adapter_class(entry["task"], backend)
+        except ValueError:
+            reasons.append(f"no adapter for {entry['task']} via {backend}")
     if status == "planned":
         reasons.append("planned: not supported yet")
 
@@ -215,7 +352,7 @@ def evaluate(entry: dict, caps: dict, weights_dir: Path) -> dict:
             f"about {size_mb:g} MB on a {total_ram:.1f} GB machine: close other apps before using it"
         )
 
-    result = dict(entry)
+    result = annotate_entry(entry)
     result["category"] = category_of(entry)
     result["downloadable"] = not download_blockers
     result["warnings"] = warnings
@@ -223,6 +360,8 @@ def evaluate(entry: dict, caps: dict, weights_dir: Path) -> dict:
     result["reasons"] = reasons
     result["installed"] = snapshot is not None
     result["snapshot"] = None if snapshot is None else str(snapshot)
+    if is_audio_card(entry):
+        result["card"] = "audio"
     return result
 
 
@@ -234,7 +373,14 @@ def _number(value) -> float | None:
     return None
 
 
-PIP_NAMES = {"llama_cpp": "llama-cpp-python"}
+def _int(value) -> int:
+    number = _number(value)
+    if number is None:
+        return 0
+    return int(number)
+
+
+PIP_NAMES = {"llama_cpp": "llama-cpp-python", "onnxruntime": "onnxruntime"}
 
 
 def category_of(entry: dict) -> str:
@@ -249,6 +395,8 @@ def category_of(entry: dict) -> str:
         return "llm"
     if task.startswith("text"):
         return "text"
+    if task.startswith("audio"):
+        return "audio"
     return "other"
 
 
@@ -279,7 +427,7 @@ def install(entry: dict, weights_dir: Path) -> tuple[Path, bool]:
     if found is not None:
         return found, False
     try:
-        if entry.get("gguf_file"):
+        if files_to_fetch(entry) is not None:
             from modelwidget.downloads import download_entry
 
             snapshot, _ = download_entry(entry, weights_dir)

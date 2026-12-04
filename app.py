@@ -26,9 +26,9 @@ from PIL import Image
 
 from firstbook.library import Library
 from firstbook.web import create_blueprint, model_summary
-from modelwidget import catalog, discover
+from modelwidget import catalog, discover, onnx_audio
 from modelwidget.capabilities import detect_capabilities
-from modelwidget.downloads import DownloadManager
+from modelwidget.downloads import DownloadError, DownloadManager
 from modelwidget.service import ModelService
 from modelwidget.settings import Settings
 from paths import PROJECT_ROOT
@@ -238,6 +238,12 @@ def create_app(
         entry = next((item for item in data["models"] if item["id"] == model_key), None)
         if entry is None:
             raise catalog.SelectionError(f"No catalog model with id {model_key!r}.", 404)
+        if catalog.is_audio_card(entry):
+            raise catalog.SelectionError(
+                f"{entry['name']} runs from the audio classifier card on this page. "
+                "It does not replace the model used for pictures and chat.",
+                409,
+            )
         if app.config["DOWNLOADS"].busy(entry["id"]):
             raise catalog.SelectionError(
                 f"{entry['name']} is still downloading. Use it when the download finishes.", 409
@@ -324,6 +330,12 @@ def create_app(
         weights_dir = current().settings.weights_dir
         row = catalog.evaluate(entry, detect_capabilities(weights_dir), weights_dir)
         if row["installed"]:
+            try:
+                from modelwidget.downloads import verify_entry_hash
+
+                verify_entry_hash(entry, Path(row["snapshot"]))
+            except DownloadError as exc:
+                return jsonify({"error": str(exc)}), 409
             return jsonify({"id": entry["id"], "state": "done", "installed": True,
                             "snapshot": row["snapshot"], "message": "Already on disk."}), 200
         if not row["downloadable"]:
@@ -352,6 +364,52 @@ def create_app(
         jobs = app.config["DOWNLOADS"].all()
         active = [j for j in jobs if j["state"] in ("queued", "downloading")]
         return jsonify({"jobs": jobs, "active": len(active)})
+
+    @app.post("/api/models/<model_key>/classify-audio")
+    def classify_audio(model_key: str):
+        """Score an uploaded clip with an ONNX audio-classification model.
+
+        The file is a WAV (the page converts other formats in the browser).
+        ``top_n`` is how many labels to return (default 5).
+        """
+        try:
+            entry = _catalog_entry(model_key)
+        except catalog.SelectionError as exc:
+            return jsonify({"error": str(exc)}), exc.status
+        if not catalog.is_audio_card(entry):
+            return jsonify({"error": f"{entry['name']} is not an audio classifier."}), 400
+        available, runtime_message = onnx_audio.runtime_status()
+        if not available:
+            return jsonify({"error": runtime_message, "runtime": "missing"}), 503
+        weights_dir = current().settings.weights_dir
+        snapshot = catalog.entry_snapshot(entry, weights_dir)
+        if snapshot is None:
+            return jsonify({"error": f"Download {entry['name']} first, then try the clip again."}), 409
+        upload = request.files.get("audio") or request.files.get("file")
+        if upload is None or not upload.filename:
+            return jsonify({"error": "Send an audio file in the 'audio' field."}), 400
+        raw_top = request.form.get("top_n", request.args.get("top_n", "5"))
+        try:
+            top_n = int(raw_top)
+        except (TypeError, ValueError):
+            return jsonify({"error": "top_n must be a whole number."}), 400
+        if top_n < 1 or top_n > 50:
+            return jsonify({"error": "top_n must be from 1 to 50."}), 400
+        try:
+            payload = onnx_audio.classify(
+                entry, snapshot, upload.read(), upload.filename or "clip.wav", top_n=top_n
+            )
+        except onnx_audio.AudioError as exc:
+            return jsonify({"error": str(exc)}), 400
+        except DownloadError as exc:
+            return jsonify({"error": str(exc)}), 409
+        except Exception as exc:
+            traceback.print_exc()
+            return jsonify({"error": f"Classification failed: {exc}"}), 500
+        payload["license_note"] = entry.get("license_note") or entry.get("license") or ""
+        payload["runtime_note"] = entry.get("runtime_note") or ""
+        payload["score_note"] = entry.get("score_note") or ""
+        return jsonify(payload)
 
     @app.errorhandler(413)
     def too_large(_exc):

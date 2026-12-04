@@ -36,7 +36,9 @@ function modelItem(model, selectable) {
   const desc = document.createElement("p");
   desc.className = "extra";
   const origin = model.source === "user" ? " · added from Discover" : "";
-  desc.textContent = `${model.task} · ${model.backend}${origin} — ${model.description || ""}`;
+  const kind = model.kind && model.kind !== model.task ? `${model.kind} · ${model.task}` : (model.kind || model.task);
+  const format = model.format ? `${model.format} · ` : "";
+  desc.textContent = `${format}${kind} · ${model.backend}${origin} — ${model.description || ""}`;
   item.appendChild(desc);
 
   const notes = [...(model.reasons || []), ...(model.warnings || []).map((w) => `warning: ${w}`)];
@@ -62,7 +64,7 @@ function modelItem(model, selectable) {
     dl.addEventListener("click", () => startDownload(model, dl));
     item.appendChild(dl);
   }
-  if (selectable && model.installed && !model.active) {
+  if (selectable && model.installed && !model.active && model.card !== "audio") {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = "Use this model";
@@ -161,6 +163,7 @@ async function loadModels() {
     (m) => m.download && (m.download.state === "queued" || m.download.state === "downloading"),
   );
   if (active && !pollTimer) pollTimer = setTimeout(pollDownloads, 1000);
+  if (typeof renderAudioCard === "function") renderAudioCard(payload);
 }
 
 async function selectModel(model, button) {

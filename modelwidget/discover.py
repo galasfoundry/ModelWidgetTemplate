@@ -705,6 +705,8 @@ def candidate_to_entry(candidate: dict, catalog_file: Path | None = None) -> dic
         "name": candidate.get("name") or _display_name(hf_id, quant),
         "hf_id": hf_id,
         "revision": candidate.get("revision") or "main",
+        "format": "gguf",
+        "kind": "chat",
         "gguf_file": gguf_file,
         "task": "text-generation",
         "backend": "llama_cpp",

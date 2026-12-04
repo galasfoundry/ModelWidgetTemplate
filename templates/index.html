@@ -42,6 +42,30 @@
         <ul id="picker-excluded" class="picker-list"></ul>
       </details>
       <p id="picker-status" role="status"></p>
+
+      <section id="audio-card" class="audio-card" hidden>
+        <h3 id="audio-card-title">Audio classifier</h3>
+        <p id="audio-card-source" class="extra"></p>
+        <label id="audio-model-label" for="audio-model" hidden>Model</label>
+        <select id="audio-model" hidden></select>
+        <p id="audio-card-licence" class="licence"></p>
+        <p id="audio-card-runtime" class="extra"></p>
+        <p id="audio-card-score" class="extra"></p>
+        <p id="audio-card-warning" class="extra" hidden></p>
+        <div id="audio-card-controls">
+          <label for="audio-file">Audio file</label>
+          <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.webm,.m4a">
+          <p class="extra">WAV always works. mp3, ogg and flac are converted in the browser. Or record a short clip.</p>
+          <div class="audio-actions">
+            <button type="button" id="audio-record">Record</button>
+            <label for="audio-topn">How many labels</label>
+            <input id="audio-topn" type="number" min="1" max="50" value="5">
+            <button type="button" id="audio-run">Classify</button>
+          </div>
+        </div>
+        <p id="audio-card-status" role="status"></p>
+        <ol id="audio-results"></ol>
+      </section>
     </section>
 
     <section id="hosted-option" aria-labelledby="hosted-title">
@@ -66,5 +90,6 @@
   </main>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
   <script src="{{ url_for('static', filename='js/models.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/audio.js') }}"></script>
 </body>
 </html>

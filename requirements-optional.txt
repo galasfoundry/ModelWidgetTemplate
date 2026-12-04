@@ -12,6 +12,18 @@ psutil>=5.9
 # Tested with llama-cpp-python 0.3.36.
 # llama-cpp-python>=0.3
 
+# Optional: ONNX audio classifiers on the Models page (Nocmig for WildSonic).
+# The app starts without these, and GGUF chat still works. The audio card
+# says how to install them when they are missing. CPU only, no GPU.
+# numpy is already installed with torch; it is listed here because the audio
+# path uses it directly. scipy is not required: when it is installed, clips
+# are resampled with scipy.signal.resample_poly, otherwise with a small
+# linear resampler. soundfile adds FLAC and Ogg for files posted straight
+# to the API; the page converts those (and mp3) to WAV in the browser.
+onnxruntime>=1.20
+numpy>=1.26
+soundfile>=0.12
+
 # Setup-time only: scripts/fetch_videos.py downloads the Creative Commons
 # videos in config/videos_catalog.json. ffmpeg on PATH joins video and audio
 # into one MP4 (without it you get lower-quality single-file streams).

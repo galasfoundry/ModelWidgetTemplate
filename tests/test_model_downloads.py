@@ -121,6 +121,42 @@ def test_progress_never_exceeds_total_with_two_bars(hub, tmp_path, monkeypatch):
     assert max(seen) == 5000
 
 
+def test_onnx_downloads_model_and_labels_and_checks_sha256(hub, tmp_path):
+    import hashlib
+
+    payload = b"o" * 120
+    labels = b"Wren\nRobin\n"
+    REPO_FILES["org/tiny-onnx"] = {
+        "bird.onnx": payload,
+        "labels.txt": labels,
+        "README.md": b"skip-me",
+    }
+    entry = {
+        "id": "tiny-onnx",
+        "name": "Tiny ONNX",
+        "hf_id": "org/tiny-onnx",
+        "revision": REV,
+        "format": "onnx",
+        "kind": "audio-classification",
+        "task": "audio-classification",
+        "backend": "onnxruntime",
+        "onnx_file": "bird.onnx",
+        "labels_file": "labels.txt",
+        "sha256": hashlib.sha256(payload).hexdigest(),
+        "labels_sha256": hashlib.sha256(labels).hexdigest(),
+        "category": "audio",
+        "status": "downloadable",
+    }
+    snap, downloaded = downloads.download_entry(entry, tmp_path / "w")
+    assert downloaded and hub.downloaded == ["bird.onnx", "labels.txt"]
+    assert catalog.entry_snapshot(entry, tmp_path / "w") == snap.resolve()
+    # Already on disk: a wrong catalog checksum is still reported.
+    with pytest.raises(DownloadError, match="SHA-256"):
+        downloads.download_entry(dict(entry, sha256="ab" * 32), tmp_path / "w")
+    with pytest.raises(DownloadError, match="SHA-256"):
+        downloads.download_entry(dict(entry, sha256="cd" * 32), tmp_path / "fresh")
+
+
 def test_gguf_downloads_only_the_pinned_file(hub, tmp_path):
     snap, _ = downloads.download_entry(GGUF, tmp_path / "w")
     assert hub.downloaded == ["tiny-Q4_K_M.gguf"]

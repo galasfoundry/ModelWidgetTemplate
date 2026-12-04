@@ -247,6 +247,31 @@ old turns are dropped when a conversation would overflow it. On a 4 GB
 laptop the 270M-500M models are comfortable; Llama 3.2 1B (~808 MB) works
 but shows a warning: close other apps first.
 
+**Audio classifiers (ONNX).** The Models page also lists Nocmig for WildSonic,
+a night-flight bird-call model (about 25 MB, 431 European and UK labels). It
+does not replace the picture or chat model. Download it like the others, then
+use the audio card on the same page: choose a WAV (or an mp3, ogg or flac the
+browser can play), or record a short clip, and press Classify. You get the
+strongest labels, and the time in the clip where each one peaked. The card
+states the licence: CC BY-NC-SA 4.0, non-commercial use only, share-alike. It
+is an unofficial conversion of Chirpity's Nocmig model and is not endorsed by
+the original author.
+
+Running it needs the CPU build of ONNX Runtime. The app and the GGUF chat
+models still work without it; the card tells you so. Install it with the
+other optional packages, or on its own:
+
+```bash
+pip install -r requirements-optional.txt
+```
+
+```bash
+pip install onnxruntime
+```
+
+There is no GPU step. On a 4 GB laptop the model file is about 25 MB; the
+pack estimates about 300 MB of memory and about 48 ms for each 3-second slice.
+
 ### Troubleshooting downloads
 
 | Symptom | Cause and fix |
@@ -299,7 +324,7 @@ Each entry is checked against this machine before it is offered:
 
 - `min_ram_gb` against total RAM (10% slack, since a "2 GB" machine reports a little under 2 GiB),
 - `approx_size_mb` against free disk at `weights/` (twice the size, skipped when the snapshot is already there),
-- the backend (`timm`, `transformers` or `llama_cpp`) is importable and an adapter is registered for the task. A missing backend only stops *using* a model; it can still be downloaded.
+- the backend (`timm`, `transformers`, `llama_cpp` or `onnxruntime`) is importable. Picture, text and GGUF models also need a registered adapter. An ONNX audio model runs from its own card instead. A missing backend only stops *using* a model; it can still be downloaded.
 
 RAM and disk come from `psutil` when it is installed (`pip install -r requirements-optional.txt`). Without it, Linux reads `/proc/meminfo` and disk space comes from `shutil.disk_usage`. CUDA is reported from `torch.cuda.is_available()`.
 
@@ -322,7 +347,9 @@ If the download or the load fails, the error is shown, nothing is written, and t
 
 `POST /api/models/<id>/download` starts a background download into `weights/` and returns 202 with the job (200 if already on disk, 404 unknown id, 409 planned or too big for this machine). `GET /api/models/<id>/status` returns that job: `state` (`idle`, `queued`, `downloading`, `done`, `error`), `bytes_done`, `bytes_total`, `percent`, `current_file`, `message`, `error`, `installed`, `snapshot`. `GET /api/models/downloads` lists every job and how many are active. Rows in `GET /api/models` also carry `downloadable`, `warnings` and their `download` job.
 
-`POST /api/models/select` switches to a catalog model, as described above. Errors are 404 for an unknown id, 409 when it cannot run here or `MODEL_WEIGHTS` is set, 502 when it is missing and cannot be downloaded, and 500 when it will not load.
+`POST /api/models/select` switches to a catalog model, as described above. Errors are 404 for an unknown id, 409 when it cannot run here, when it is an ONNX audio model (use the audio card instead), or `MODEL_WEIGHTS` is set, 502 when it is missing and cannot be downloaded, and 500 when it will not load.
+
+`POST /api/models/<id>/classify-audio` scores a WAV sent as the `audio` file. Optional form field `top_n` (1 to 50, default 5) is how many labels come back. The reply has `results` (label, score, and `peak_start_s` for the window where that label was strongest), `windows`, `scores_shape` and `activation`. Status 503 means onnxruntime is not installed, 409 means the model is not downloaded yet or the file hash does not match, and 400 means the clip could not be read.
 
 `POST /api/predict` runs the model.
 
