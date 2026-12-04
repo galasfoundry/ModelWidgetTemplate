@@ -33,7 +33,8 @@ firstbook/web.py            routes for /home, /maps, /videos, /guides, /chat and
 modelwidget/catalog.py      model catalog (category, status), filtering, install-if-missing
 modelwidget/discover.py     Hugging Face GGUF search, fit labels, user catalog, disk cache
 modelwidget/capabilities.py RAM, disk, CUDA, backends (incl. optional llama_cpp)
-modelwidget/downloads.py    background download jobs, progress, single-file GGUF fetch
+modelwidget/downloads.py    background download jobs, progress, single-file GGUF and ONNX fetch
+modelwidget/onnx_audio.py   CPU ONNX audio classifiers (optional onnxruntime); windowing and top-N
 modelwidget/gguf.py         llama.cpp wrapper for GGUF models (optional llama-cpp-python)
 modelwidget/adapters/llama_cpp.py  text-generation adapter for GGUF
 scripts/download_models.py  CLI: list and download catalog models into weights/
@@ -94,6 +95,7 @@ from the project root; set them in `config/.env` or the shell.
 | `GET /api/models/discover?q=&task=chat` | Search Hugging Face for GGUF chat models that fit this machine; cached for offline use |
 | `POST /api/models/discover/add`, `POST /api/models/discover/remove` | Write or drop a pick in `config/models_user.json` (never the curated catalog) |
 | `POST /api/models/<id>/download`, `GET /api/models/<id>/status`, `GET /api/models/downloads` | Background downloads into `weights/` with progress |
+| `POST /api/models/<id>/classify-audio` | Score a WAV clip with an ONNX audio classifier (top-N labels). 503 if onnxruntime is missing |
 
 ## Maps
 
@@ -297,6 +299,31 @@ The picker is extended, not replaced:
   loads the file through `modelwidget/gguf.py`, `MODEL_FILE` names it in
   `config/.env`, and `ModelService` fetches only that file if it is missing
   (`paths.ensure_file`).
+* Every catalog entry has `format` (`gguf`, `onnx`, or `hf` for a normal
+  Hugging Face snapshot) and `kind` (`chat` for the GGUF models, otherwise
+  the task, such as `audio-classification`). Older entries with no `format`
+  still load: a `gguf_file` means `gguf`, and the chat task stays
+  `text-generation` so existing GGUF download and chat behaviour is unchanged.
+* **Nocmig for WildSonic** is the first ONNX model
+  (`MetiShivaraj/nocmig-wildsonic-ai`, file `nocmig_fp32.onnx`, about 25 MB,
+  SHA-256 pinned in the catalog). It is an audio classifier: mono input
+  `audio` of 72,000 samples (3 seconds at 24 kHz), output `scores` over 431
+  labels. The spectrogram is inside the graph, so the card feeds a raw
+  waveform (`preprocessing`: `raw-waveform`). The pack's `model.json` sets
+  `scoreActivation` to `none` and quotes confidence thresholds of 0.3 and
+  0.5, so the scores are already probabilities and the card does **not**
+  apply a sigmoid. A future model is another catalog entry. Fields a new
+  ONNX row can set: `onnx_file`, `labels_file`, `sha256`, `input_sample_rate`,
+  `input_length`, `preprocessing` (`raw-waveform`, or `cqt` for a model such
+  as lv-chordia that this card will list but not run), and `license`.
+  The card shows the catalogue licence text. Nocmig is CC BY-NC-SA 4.0
+  (non-commercial, share-alike), an unofficial conversion of Chirpity, not
+  endorsed by the original author. It runs on CPU (`onnxruntime`); the app
+  still starts if that package is missing, and the card says how to install
+  it. `POST /api/models/<id>/classify-audio` accepts a WAV, resamples to the
+  catalog rate, splits into fixed windows (the last is padded), and returns
+  the top labels by the maximum score across windows, with the time of that
+  peak. It does not replace the picture or chat model.
 * `/chat` is a bare streaming chat page for those GGUF models. It sends
   `POST /api/chat` (SSE) with the session history, a short First Book system
   prompt, and `CHAT_MAX_TOKENS` (default 384). The model's GGUF chat template

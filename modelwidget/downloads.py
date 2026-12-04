@@ -20,13 +20,15 @@ with them. Files already finished in a multi-file model are kept. A model alread
 touches the network.
 
 GGUF entries (``gguf_file`` set) download that one file only, never the
-whole repo, which usually holds many quantisations.
+whole repo, which usually holds many quantisations. ONNX entries download
+the model file and its labels file, then check the catalog SHA-256.
 
 The same :func:`download_entry` powers ``scripts/download_models.py``.
 """
 
 from __future__ import annotations
 
+import hashlib
 import os
 import queue
 import threading
@@ -104,19 +106,29 @@ def plan_files(entry: dict) -> list[tuple[str, int | None]]:
     """The (filename, size) pairs to fetch for a catalog entry.
 
     One API call (``model_info`` with file metadata) gives both the list and
-    the sizes. GGUF entries fetch only ``gguf_file``.
+    the sizes. GGUF entries fetch only ``gguf_file``. ONNX entries fetch the
+    model file and the labels file.
     """
     hub = _hub()
     info = hub.HfApi().model_info(entry["hf_id"], revision=entry["revision"], files_metadata=True)
     sizes = {s.rfilename: getattr(s, "size", None) for s in (info.siblings or [])}
-    gguf = str(entry.get("gguf_file") or "").strip()
-    if gguf:
-        if gguf not in sizes:
+    from modelwidget.catalog import files_to_fetch
+
+    wanted = files_to_fetch(entry)
+    if wanted is not None:
+        if not wanted:
             raise DownloadError(
-                f"{entry['hf_id']} at {entry['revision'][:12]} has no file {gguf!r}. "
-                "Check gguf_file in config/models_catalog.json."
+                f"{entry.get('name') or entry.get('hf_id')} has no file to download. "
+                "Set gguf_file, or onnx_file and labels_file, in the catalog."
             )
-        return [(gguf, sizes[gguf])]
+        missing = [name for name in wanted if name not in sizes]
+        if missing:
+            field = "gguf_file" if entry.get("gguf_file") else "onnx_file"
+            raise DownloadError(
+                f"{entry['hf_id']} at {entry['revision'][:12]} has no file {missing[0]!r}. "
+                f"Check {field} in config/models_catalog.json."
+            )
+        return [(name, sizes[name]) for name in wanted]
     names = paths.select_filenames(sorted(sizes))
     if not names:
         raise DownloadError(f"{entry['hf_id']} at {entry['revision'][:12]} has no model files.")
@@ -200,6 +212,7 @@ def download_entry(
     weights_dir = Path(weights_dir)
     found = entry_snapshot(entry, weights_dir)
     if found is not None:
+        verify_entry_hash(entry, found)
         return found, False
     reason = offline_reason()
     if reason:
@@ -251,7 +264,44 @@ def download_entry(
     if last is None:
         raise DownloadError(f"No files were downloaded for {entry['hf_id']}.")
     snapshot = paths.snapshot_from_download(Path(last))
+    verify_entry_hash(entry, snapshot)
     return snapshot, True
+
+
+def sha256_file(path: Path) -> str:
+    """SHA-256 hex digest of a file. Symlinks are followed."""
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_entry_hash(entry: dict, snapshot: Path) -> None:
+    """Check catalog checksums. Entries with no sha256 (the GGUF models) are skipped."""
+    snapshot = Path(snapshot)
+    pairs: list[tuple[str, str]] = []
+    model_sha = str(entry.get("sha256") or "").strip().lower()
+    model_name = str(entry.get("onnx_file") or entry.get("gguf_file") or "").strip()
+    if model_sha and model_name:
+        pairs.append((model_name, model_sha))
+    labels_sha = str(entry.get("labels_sha256") or "").strip().lower()
+    labels_name = str(entry.get("labels_file") or "").strip()
+    if labels_sha and labels_name:
+        pairs.append((labels_name, labels_sha))
+    for name, expected in pairs:
+        path = snapshot / name
+        if not path.is_file():
+            raise DownloadError(
+                f"{name} is missing from {snapshot}, so its SHA-256 could not be checked."
+            )
+        actual = sha256_file(path)
+        if actual != expected:
+            raise DownloadError(
+                f"SHA-256 of {name} does not match the catalog "
+                f"(expected {expected}, got {actual}). "
+                "Delete that file under weights/ and download it again."
+            )
 
 
 def clean_stale_partials(weights_dir: Path, repo_id: str, older_than_s: float = 60.0) -> int:

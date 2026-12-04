@@ -200,6 +200,75 @@ ol.scores li:first-child {
   font-size: 1.15rem;
 }
 
+.audio-card {
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+/* label { display: block } would otherwise show a hidden "Model" label. */
+#audio-model-label[hidden],
+#audio-model[hidden],
+#audio-card[hidden],
+#audio-card-warning[hidden] {
+  display: none !important;
+}
+
+.audio-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.audio-card .licence {
+  margin: 0.4rem 0;
+}
+
+.audio-card .extra {
+  color: var(--muted);
+  margin: 0.35rem 0;
+}
+
+.audio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.audio-actions button {
+  margin-top: 0;
+}
+
+.audio-actions label {
+  margin: 0;
+}
+
+#audio-topn {
+  width: 4.5rem;
+  font: inherit;
+  padding: 0.35rem 0.4rem;
+}
+
+#audio-model {
+  font: inherit;
+  margin: 0.3rem 0 0.6rem;
+  max-width: 100%;
+}
+
+#audio-results {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+#audio-results li {
+  margin: 0.25rem 0;
+}
+
+button.recording {
+  background: #8a3b2c;
+}
+
 .picker-list {
   list-style: none;
   margin: 0;

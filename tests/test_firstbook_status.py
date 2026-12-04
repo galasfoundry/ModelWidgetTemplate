@@ -23,7 +23,7 @@ def test_status_reports_content_and_capabilities(tmp_path):
     models = body["models"]
     data = catalog.load_catalog()
     curated = [m for m in data["models"] if m.get("source") != "user"]
-    assert len(curated) == 8
+    assert len(curated) == 9
     assert models["catalog_count"] == len(data["models"])
     assert models["planned"] == []
     assert sum(1 for m in curated if catalog.category_of(m) == "llm") == 5
