@@ -1,30 +1,4 @@
-# Recommended extras. The app runs without them.
-#
-# psutil gives the model picker accurate RAM and disk numbers on every OS.
-# Without it, Linux reads /proc/meminfo and other systems skip the RAM check.
-psutil>=5.9
-
-# Optional: llama.cpp backend for the small GGUF chat models in
-# config/models_catalog.json (backend "llama_cpp"). The models download
-# without it; using them needs it. A prebuilt CPU wheel avoids compiling:
-#   pip install llama-cpp-python --prefer-binary \
-#     --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-# Tested with llama-cpp-python 0.3.36.
-# llama-cpp-python>=0.3
-
-# Optional: ONNX audio classifiers on the Models page (Nocmig for WildSonic).
-# The app starts without these, and GGUF chat still works. The audio card
-# says how to install them when they are missing. CPU only, no GPU.
-# numpy is already installed with torch; it is listed here because the audio
-# path uses it directly. scipy is not required: when it is installed, clips
-# are resampled with scipy.signal.resample_poly, otherwise with a small
-# linear resampler. soundfile adds FLAC and Ogg for files posted straight
-# to the API; the page converts those (and mp3) to WAV in the browser.
-onnxruntime>=1.20
-numpy>=1.26
-soundfile>=0.12
-
-# Setup-time only: scripts/fetch_videos.py downloads the Creative Commons
-# videos in config/videos_catalog.json. ffmpeg on PATH joins video and audio
-# into one MP4 (without it you get lower-quality single-file streams).
-yt-dlp>=2025.1
+# These packages are installed by the main file.
+# Use this command, and no other:
+#   pip install -r requirements.txt
+-r requirements.txt

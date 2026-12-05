@@ -226,7 +226,8 @@ def test_gguf_needs_llama_cpp_to_activate_but_not_to_download(tmp_path):
             "backends": {"timm": True, "transformers": True, "llama_cpp": False}}
     row = catalog.evaluate(dict(GGUF, approx_size_mb=808), caps, tmp_path)
     assert row["downloadable"] and not row["compatible"]
-    assert "llama-cpp-python" in row["reasons"][0]
+    assert "pip install -r requirements.txt" in row["reasons"][0]
+    assert "llama_cpp" in row["reasons"][0]
     assert row["warnings"] and "close other apps" in row["warnings"][0]
     ok = catalog.evaluate(GGUF, dict(caps, backends={"llama_cpp": True}), tmp_path)
     assert ok["compatible"] and ok["warnings"] == []

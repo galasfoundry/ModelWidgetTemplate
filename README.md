@@ -16,7 +16,7 @@
 > That copy keeps playing with no network. The video files are not in git.
 > See [docs/REMOTE_VIDEO_LIBRARY.md](docs/REMOTE_VIDEO_LIBRARY.md).
 > `python scripts/fetch_videos.py` is still the fallback for the Creative
-> Commons YouTube videos (`pip install yt-dlp`, about 290 MB at 360p; credits in
+> Commons YouTube videos (yt-dlp is included in `pip install -r requirements.txt`, about 290 MB at 360p; credits in
 > [library/videos/README.md](library/videos/README.md)). Content goes
 > in `library/` (maps, videos, guides); see
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the layout, routes, how to
@@ -79,20 +79,13 @@ Python 3.10 or newer.
 python -m venv .venv
 ```
 
-Activate it (`source .venv/bin/activate` on macOS and Linux, `.venv\Scripts\activate` on Windows), then install the pins in `requirements.txt`:
+Activate it (`source .venv/bin/activate` on macOS and Linux, `.venv\Scripts\activate` on Windows), then:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-On a machine with no NVIDIA GPU, including a 4 GB laptop, install the CPU build of PyTorch first so pip does not fetch a multi-gigabyte CUDA wheel. `torch==2.6.0` and `torchvision==0.21.0` are the same versions either way:
-
-```bash
-pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements.txt
-```
-
-If the second command tries to replace the CPU build, the CPU wheels are already enough and the rest of the file can be installed around them.
+That one command installs every package the app uses, including GGUF chat, the night-flight audio model, and PyTorch. On Windows the PyTorch file from PyPI is the CPU build, so a 4 GB laptop does not download a separate CUDA copy. Picture and text models need PyTorch. The app imports it when it starts.
 
 Fetch the weights:
 
@@ -229,13 +222,9 @@ curl http://127.0.0.1:5000/api/models/downloads                               # 
 
 **Chat models (GGUF).** Catalog entries with `"status": "downloadable"` and
 `"backend": "llama_cpp"` (Gemma 3 270M, SmolLM2 360M, Qwen2.5 0.5B, Llama 3.2
-1B) always download. Using them needs llama.cpp's Python binding; a prebuilt
-CPU wheel avoids compiling:
-
-```bash
-pip install llama-cpp-python --prefer-binary \
-  --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-```
+1B) always download. Using them needs llama.cpp's Python binding, which
+`pip install -r requirements.txt` installs from a prebuilt CPU wheel (nothing
+is compiled).
 
 Then **Use this model** works and `config/.env` gets `MODEL_FILE=<the .gguf>`
 alongside the other `MODEL_*` keys. Open http://127.0.0.1:5000/chat for a
@@ -257,17 +246,10 @@ states the licence: CC BY-NC-SA 4.0, non-commercial use only, share-alike. It
 is an unofficial conversion of Chirpity's Nocmig model and is not endorsed by
 the original author.
 
-Running it needs the CPU build of ONNX Runtime. The app and the GGUF chat
-models still work without it; the card tells you so. Install it with the
-other optional packages, or on its own:
-
-```bash
-pip install -r requirements-optional.txt
-```
-
-```bash
-pip install onnxruntime
-```
+Running it needs the CPU build of ONNX Runtime, which
+`pip install -r requirements.txt` installs. The app and the GGUF chat
+models still start if that package is missing; the card tells you to install
+the requirements file and restart.
 
 There is no GPU step. On a 4 GB laptop the model file is about 25 MB; the
 pack estimates about 300 MB of memory and about 48 ms for each 3-second slice.
@@ -282,7 +264,7 @@ pack estimates about 300 MB of memory and about 48 ms for each 3-second slice.
 | "check the internet connection" | No network, DNS, or a proxy. Behind a proxy, export `HTTPS_PROXY=http://host:port` before starting the app or the script. |
 | Download stopped half-way | Run it again. Leftover `*.incomplete` files older than a minute are removed first. With huggingface_hub 2.x the interrupted file restarts from zero (its Xet transfer does not resume a file), but finished files are kept. |
 | "401/403" or "gated" | That repo needs a Hugging Face account token: put `HF_TOKEN=...` in `config/.env`. The shipped catalog only uses public repos. |
-| GGUF model "cannot run here: backend 'llama_cpp' is not installed" | Install `llama-cpp-python` as above. The file is already downloaded. |
+| GGUF model "cannot run here: backend 'llama_cpp' is not installed" | Run `pip install -r requirements.txt` and restart the app. The file is already downloaded. |
 | Files also in `~/.cache/huggingface` | Earlier versions or other tools may have used the global cache. This app reads both but downloads only into `weights/`. |
 
 ## Hosted chat (models that will not fit)
@@ -326,7 +308,7 @@ Each entry is checked against this machine before it is offered:
 - `approx_size_mb` against free disk at `weights/` (twice the size, skipped when the snapshot is already there),
 - the backend (`timm`, `transformers`, `llama_cpp` or `onnxruntime`) is importable. Picture, text and GGUF models also need a registered adapter. An ONNX audio model runs from its own card instead. A missing backend only stops *using* a model; it can still be downloaded.
 
-RAM and disk come from `psutil` when it is installed (`pip install -r requirements-optional.txt`). Without it, Linux reads `/proc/meminfo` and disk space comes from `shutil.disk_usage`. CUDA is reported from `torch.cuda.is_available()`.
+RAM and disk come from `psutil`, installed by `pip install -r requirements.txt`. Without it, Linux reads `/proc/meminfo` and disk space comes from `shutil.disk_usage`. CUDA is reported from `torch.cuda.is_available()`.
 
 Choosing a model (`POST /api/models/select` with `{"id": "<catalog id>"}`):
 
@@ -426,7 +408,7 @@ The timm image adapter reads `architecture`, `num_classes`, and `pretrained_cfg`
 
 ## Hardware
 
-PyTorch is the part that uses memory. The default MobileNet weights are about 10 MB. On a 4 GB laptop the practical setup is the CPU wheel above, `DEVICE=auto` or `DEVICE=cpu`, `TORCH_DTYPE=float32`, and `LAZY_LOAD=1`. `TORCH_NUM_THREADS=2` keeps the runtime from starting one thread per core. An enlarged swap file gives the first load somewhere to spill, the same way a larger vision model already needs it.
+PyTorch is the part that uses memory. The default MobileNet weights are about 10 MB. On a 4 GB laptop the practical setup is the CPU wheel that `pip install -r requirements.txt` installs on Windows, `DEVICE=auto` or `DEVICE=cpu`, `TORCH_DTYPE=float32`, and `LAZY_LOAD=1`. `TORCH_NUM_THREADS=2` keeps the runtime from starting one thread per core. An enlarged swap file gives the first load somewhere to spill, the same way a larger vision model already needs it.
 
 `LOW_CPU_MEM_USAGE=1` asks transformers to stream the checkpoint into the module. The timm loader reads safetensors onto CPU and only then moves the module, so a second full copy is not kept on GPU during the read.
 

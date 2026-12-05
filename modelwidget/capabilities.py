@@ -1,7 +1,8 @@
 """Detect what this machine can run: RAM, free disk, GPU, and backends.
 
-``psutil`` is used when it is installed. Without it, Linux reads
-``/proc/meminfo`` and every platform falls back to ``shutil.disk_usage``.
+``psutil`` (installed with ``pip install -r requirements.txt``) reports RAM
+and disk. Without it, Linux reads ``/proc/meminfo`` and every platform falls
+back to ``shutil.disk_usage``.
 Nothing here imports torch at module load, and nothing touches the network.
 """
 

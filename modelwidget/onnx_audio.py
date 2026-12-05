@@ -30,8 +30,13 @@ from modelwidget.catalog import audio_spec, is_audio_card, preprocessing_of
 MISSING_RUNTIME = (
     "onnxruntime is not installed, so this audio model cannot run yet. "
     "The app still starts, and GGUF chat models still work. "
-    "Install the CPU build with: pip install onnxruntime "
-    "(listed in requirements-optional.txt)."
+    "Install every package with: pip install -r requirements.txt"
+)
+
+MISSING_SOUNDFILE = (
+    "That file is not a WAV. WAV always works. FLAC and Ogg need soundfile. "
+    "Install every package with: pip install -r requirements.txt. "
+    "The page can also play mp3, ogg and flac in the browser and send a WAV."
 )
 
 _RAW = {"raw-waveform", "waveform", "raw"}
@@ -151,8 +156,9 @@ def top_labels(
 def resample_mono(samples: np.ndarray, src_rate: int, dst_rate: int) -> np.ndarray:
     """Resample mono audio to ``dst_rate``.
 
-    Uses ``scipy.signal.resample_poly`` when scipy is installed, and a linear
-    interpolator otherwise. Both keep the app free of a required audio extra.
+    Uses ``scipy.signal.resample_poly``. scipy is installed with
+    ``pip install -r requirements.txt``. If that import fails, a linear
+    interpolator is used instead.
     """
     audio = np.asarray(samples, dtype=np.float32).reshape(-1)
     if src_rate == dst_rate or audio.size == 0:
@@ -236,11 +242,7 @@ def read_audio_bytes(data: bytes, filename: str = "") -> tuple[np.ndarray, int]:
     try:
         import soundfile as sf
     except ImportError as exc:
-        raise AudioError(
-            "That file is not a WAV. WAV always works. FLAC and Ogg need "
-            "soundfile (pip install soundfile). The page can also play mp3, "
-            "ogg and flac in the browser and send a WAV."
-        ) from exc
+        raise AudioError(MISSING_SOUNDFILE) from exc
     try:
         audio, rate = sf.read(io.BytesIO(data), always_2d=True, dtype="float32")
     except Exception as exc:

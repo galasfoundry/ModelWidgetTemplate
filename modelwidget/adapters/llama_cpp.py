@@ -1,4 +1,4 @@
-"""Text generation from one GGUF file with llama.cpp (optional llama-cpp-python).
+"""Text generation from one GGUF file with llama.cpp (llama-cpp-python from requirements.txt).
 
 Registered for ``("text-generation", "llama_cpp")``. Importing this module
 never imports llama_cpp; that happens in :meth:`load`, so the app starts on

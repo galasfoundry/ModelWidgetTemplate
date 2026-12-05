@@ -62,7 +62,8 @@ def apply_gpu_layers_from_env() -> None:
     except ImportError:
         print(
             "llama-cpp-python is not installed, so GPU layers were not applied. "
-            "GGUF chat will not run. Other models can still use the model page.",
+            "Install every package with: pip install -r requirements.txt. "
+            "GGUF chat will not run until that is done. Other models can still use the model page.",
             flush=True,
         )
         return
