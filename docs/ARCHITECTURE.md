@@ -318,9 +318,9 @@ The picker is extended, not replaced:
   as lv-chordia that this card will list but not run), and `license`.
   The card shows the catalogue licence text. Nocmig is CC BY-NC-SA 4.0
   (non-commercial, share-alike), an unofficial conversion of Chirpity, not
-  endorsed by the original author. It runs on CPU (`onnxruntime`); the app
-  still starts if that package is missing, and the card says how to install
-  it. `POST /api/models/<id>/classify-audio` accepts a WAV, resamples to the
+  endorsed by the original author. It runs on CPU (`onnxruntime`, installed
+  with `pip install -r requirements.txt`); the app still starts if that
+  package is missing, and the card says to install the requirements file. `POST /api/models/<id>/classify-audio` accepts a WAV, resamples to the
   catalog rate, splits into fixed windows (the last is padded), and returns
   the top labels by the maximum score across windows, with the time of that
   peak. It does not replace the picture or chat model.
@@ -331,7 +331,7 @@ The picker is extended, not replaced:
   (`POST /api/chat/stop`) and Clear are on the page. `/api/predict` is
   unchanged and still uses `MAX_NEW_TOKENS` (40). If llama-cpp-python is
   missing or no chat model is downloaded and selected, the page shows a
-  short message, the install command from `requirements-optional.txt`, and a
+  short message, the install command `pip install -r requirements.txt`, and a
   link to the model page, and does not crash.
 * See the README section "Downloading models" for the CLI and
   troubleshooting (MODEL_WEIGHTS, HF_HUB_OFFLINE, disk space, proxies).

@@ -32,7 +32,7 @@ Releases, the Internet Archive, or your own server.
 
 `config/videos_catalog.json` lists videos that may be kept offline because
 their creators published them under Creative Commons Attribution (CC BY).
-Fetch them while online (needs `pip install yt-dlp`; ffmpeg recommended):
+Fetch them while online (yt-dlp comes from `pip install -r requirements.txt`; ffmpeg recommended):
 
 ```bash
 python scripts/fetch_videos.py --list            # what is in the catalog and on disk

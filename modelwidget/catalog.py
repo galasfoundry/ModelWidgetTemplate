@@ -37,7 +37,7 @@ OVERRIDE_ENV_PATH = paths.PROJECT_ROOT / "config" / ".env"
 REQUIRED_FIELDS = ("id", "name", "hf_id", "revision", "task", "backend")
 # "available": download and activate from the picker.
 # "downloadable": download any time; activate only when its backend is
-#   installed (GGUF models need the optional llama-cpp-python).
+#   installed (GGUF models need llama-cpp-python from requirements.txt).
 # "planned": listed for the roadmap only; never downloaded or activated.
 STATUSES = ("available", "downloadable", "planned")
 CATEGORIES = ("vision", "text", "llm", "audio", "other")
@@ -322,8 +322,9 @@ def evaluate(entry: dict, caps: dict, weights_dir: Path) -> dict:
 
     backend = entry["backend"]
     if caps.get("backends", {}).get(backend) is False:
-        package = PIP_NAMES.get(backend, backend)
-        reasons.append(f"backend {backend!r} is not installed (pip install {package}); downloading still works")
+        reasons.append(
+            f"backend {backend!r} is not installed (pip install -r requirements.txt); downloading still works"
+        )
     # ONNX audio models run from the page card. They are not a ModelService
     # adapter, and selecting one must not replace the picture or chat model.
     if is_audio_card(entry):
@@ -378,9 +379,6 @@ def _int(value) -> int:
     if number is None:
         return 0
     return int(number)
-
-
-PIP_NAMES = {"llama_cpp": "llama-cpp-python", "onnxruntime": "onnxruntime"}
 
 
 def category_of(entry: dict) -> str:

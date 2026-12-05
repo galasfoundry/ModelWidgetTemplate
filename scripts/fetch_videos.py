@@ -2,7 +2,7 @@
 """Fetch the Creative Commons videos in config/videos_catalog.json for offline use.
 
 Run this while online (it is a setup tool; the app never goes online for
-videos). It needs yt-dlp (``pip install yt-dlp``, see requirements-optional.txt)
+videos). It needs yt-dlp, installed with ``pip install -r requirements.txt``
 and works best with ffmpeg on PATH, which joins YouTube's separate video and
 audio streams into one MP4.
 
@@ -158,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ytdlp = find_ytdlp()
     if ytdlp is None:
-        print("yt-dlp is not installed: pip install yt-dlp", file=sys.stderr)
+        print("yt-dlp is not installed. Install every package with: pip install -r requirements.txt", file=sys.stderr)
         return 1
     have_ffmpeg = shutil.which("ffmpeg") is not None
     if not have_ffmpeg:

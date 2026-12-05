@@ -57,7 +57,7 @@ function showAudioModel(model) {
   if (missingRuntime) {
     warning.hidden = false;
     warning.textContent =
-      "onnxruntime is not installed, so this classifier cannot run yet. The rest of the app, including GGUF chat, still works. Install the CPU build with: pip install onnxruntime (it is listed in requirements-optional.txt). Then restart the app.";
+      "onnxruntime is not installed, so this classifier cannot run yet. The rest of the app, including GGUF chat, still works. Install every package with: pip install -r requirements.txt. Then restart the app.";
   } else if (!model.installed) {
     warning.hidden = false;
     warning.textContent = "Download this model from the list above (about 25 MB). Then you can classify a clip.";

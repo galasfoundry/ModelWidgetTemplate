@@ -10,11 +10,7 @@ from __future__ import annotations
 from typing import Callable
 
 # Shown on /chat and in /api/chat/status when llama-cpp-python is missing.
-# Matches the prebuilt-wheel command in requirements-optional.txt.
-INSTALL_COMMAND = (
-    "pip install llama-cpp-python --prefer-binary \\\n"
-    "  --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu"
-)
+INSTALL_COMMAND = "pip install -r requirements.txt"
 
 SYSTEM_PROMPT = (
     "You are The First Book, an offline assistant for UK survival and "

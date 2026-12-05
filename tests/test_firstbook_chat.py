@@ -78,8 +78,7 @@ def test_status_missing_backend_includes_install_command():
         installed_ids=set(),
     )
     assert st["ready"] is False and st["reason"] == "missing_backend"
-    assert "prefer-binary" in st["install_command"]
-    assert "abetlen.github.io/llama-cpp-python/whl/cpu" in st["install_command"]
+    assert st["install_command"] == "pip install -r requirements.txt"
     assert st["install_command"] == chatlib.INSTALL_COMMAND
 
 

@@ -11,7 +11,7 @@ and models already on disk are skipped without touching the network.
     python scripts/download_models.py --all --dry-run        # sizes only, nothing downloaded
 
 GGUF chat models download one quantised file; using them in the app needs
-``pip install llama-cpp-python``.
+llama-cpp-python, installed with ``pip install -r requirements.txt``.
 """
 
 from __future__ import annotations

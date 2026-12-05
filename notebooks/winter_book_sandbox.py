@@ -1,8 +1,9 @@
 """Helpers for notebooks/winter_book_sandbox.ipynb.
 
 The notebook is the thing the owner runs. This module holds the steps that
-are awkward to read as one long cell: picking a GGUF file, installing
-llama-cpp-python, registering the model, starting the app, and stopping it.
+are awkward to read as one long cell: picking a GGUF file, registering the
+model, starting the app, and stopping it. Packages are installed in the
+notebook with ``%pip install -r requirements.txt`` after the clone.
 
 Nothing here changes the Flask app. The process is started through
 ``launch_winter_book.py``, which is what sets llama.cpp's GPU layers.
@@ -55,17 +56,11 @@ KINDS = {
     KIND_CLASSIFIER: ("text-classification", "transformers"),
 }
 
-LLAMA_MODES = ("auto", "build-latest", "cpu-only", "skip")
-CUDA_WHEEL_INDEX = "https://abetlen.github.io/llama-cpp-python/whl/cu124"
-CPU_WHEEL_INDEX = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
-
 STARTER_QUESTIONS = (
     "What should a household keep ready at home before a cold week in the UK, besides food?",
     "How can you tell a small off-grid battery is unhappy in freezing weather, without opening it up?",
     "What is a safe way to dry wet clothes indoors in winter when you cannot use a tumble dryer?",
 )
-
-SKIP_WHEN_TORCH_PRESENT = {"torch", "torchvision", "pytest"}
 
 
 class SandboxError(Exception):
@@ -101,34 +96,6 @@ def redact(text: str, token: str) -> str:
     if token and len(token) > 6 and token in text:
         return text.replace(token, "[token]")
     return text
-
-
-def requirement_name(line: str) -> str | None:
-    body = line.split("#", 1)[0].strip()
-    if not body or body.startswith("-"):
-        return None
-    name = re.split(r"[<>=!\[]", body, maxsplit=1)[0].strip()
-    return name.lower() or None
-
-
-def filtered_requirement_lines(text: str, skip_heavy: bool) -> list[str]:
-    """Drop torch, torchvision, and pytest when torch is already installed."""
-    skip = SKIP_WHEN_TORCH_PRESENT if skip_heavy else set()
-    kept = []
-    for line in text.splitlines():
-        name = requirement_name(line)
-        if name and name in skip:
-            continue
-        kept.append(line)
-    return kept
-
-
-def torch_imports() -> bool:
-    try:
-        import torch
-    except Exception:
-        return False
-    return bool(getattr(torch, "__version__", ""))
 
 
 def quant_of(filename: str) -> str | None:
@@ -647,152 +614,12 @@ def prepare_repo() -> Path:
 
 
 def install_requirements(repo: Path) -> None:
+    """Install every package. Same command the notebook runs after cloning."""
     req = repo / "requirements.txt"
     if not req.is_file():
         raise SandboxError(f"No requirements.txt in {repo}.")
-    skip = torch_imports()
-    lines = filtered_requirement_lines(req.read_text(encoding="utf-8"), skip)
-    if skip:
-        print("PyTorch already imports. Skipping torch, torchvision, and pytest.")
-    else:
-        print(
-            "PyTorch is not installed yet, so it will be installed from requirements.txt. "
-            "That download is large."
-        )
-    target = Path(os.environ.get("TMPDIR", "/tmp")) / "winter-book-requirements.txt"
-    target.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Installing {target} ...")
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", str(target)])
-
-
-def _llama_status() -> tuple[str, bool]:
-    code = (
-        "import llama_cpp\n"
-        "print(getattr(llama_cpp, '__version__', 'unknown'))\n"
-        "fn = getattr(llama_cpp, 'llama_supports_gpu_offload', None)\n"
-        "print('GPU' if fn and fn() else 'CPU')\n"
-    )
-    out = subprocess.check_output([sys.executable, "-c", code], text=True)
-    lines = [line.strip() for line in out.splitlines() if line.strip()]
-    if len(lines) < 2:
-        raise SandboxError("llama-cpp-python imported, but did not report a version.")
-    return lines[0], lines[-1] == "GPU"
-
-
-def _has_nvidia() -> bool:
-    return shutil.which("nvidia-smi") is not None
-
-
-def _compile_llama(cuda: bool) -> None:
-    env = os.environ.copy()
-    if cuda:
-        env["CMAKE_ARGS"] = "-DGGML_CUDA=on"
-        env["FORCE_CMAKE"] = "1"
-        nvcc = shutil.which("nvcc")
-        if nvcc:
-            env["CUDACXX"] = nvcc
-        print("Compiling llama-cpp-python with -DGGML_CUDA=on. This often takes several minutes.")
-    else:
-        env["CMAKE_ARGS"] = "-DGGML_CUDA=off"
-        env["FORCE_CMAKE"] = "1"
-        print("Compiling llama-cpp-python for CPU.")
-    subprocess.check_call(
-        [
-            sys.executable,
-            "-m",
-            "pip",
-            "install",
-            "-U",
-            "llama-cpp-python",
-            "--no-binary=llama-cpp-python",
-            "--no-cache-dir",
-            "--force-reinstall",
-        ],
-        env=env,
-    )
-
-
-def install_llama(mode: str) -> None:
-    mode = (mode or "auto").strip().lower()
-    if mode not in LLAMA_MODES:
-        raise SandboxError(
-            "Llama install must be auto, build-latest, cpu-only, or skip. "
-            f"{mode!r} is not one of those."
-        )
-    if mode == "skip":
-        print(
-            "Skipping llama-cpp-python. GGUF chat will not run. "
-            "Text, image, and classifier models still work on the model page."
-        )
-        return
-    if mode == "cpu-only":
-        print("Installing the prebuilt CPU wheel of llama-cpp-python.")
-        subprocess.check_call(
-            [
-                sys.executable,
-                "-m",
-                "pip",
-                "install",
-                "-U",
-                "llama-cpp-python",
-                "--prefer-binary",
-                "--extra-index-url",
-                CPU_WHEEL_INDEX,
-            ]
-        )
-    elif mode == "build-latest":
-        _compile_llama(cuda=True)
-    else:
-        # auto
-        if not _has_nvidia():
-            print("No NVIDIA GPU detected. Installing the CPU build of llama-cpp-python.")
-            subprocess.check_call(
-                [
-                    sys.executable,
-                    "-m",
-                    "pip",
-                    "install",
-                    "-U",
-                    "llama-cpp-python",
-                    "--prefer-binary",
-                    "--extra-index-url",
-                    CPU_WHEEL_INDEX,
-                ]
-            )
-        else:
-            print("Trying the prebuilt CUDA wheel (cu124)...")
-            try:
-                subprocess.check_call(
-                    [
-                        sys.executable,
-                        "-m",
-                        "pip",
-                        "install",
-                        "-U",
-                        "llama-cpp-python",
-                        "--extra-index-url",
-                        CUDA_WHEEL_INDEX,
-                    ]
-                )
-            except subprocess.CalledProcessError as exc:
-                print(f"The prebuilt CUDA wheel did not install ({exc.returncode}). Compiling instead.")
-                _compile_llama(cuda=True)
-            else:
-                try:
-                    version, gpu = _llama_status()
-                except (subprocess.CalledProcessError, SandboxError):
-                    version, gpu = "", False
-                if gpu:
-                    print(f"llama-cpp-python {version} can use the GPU.")
-                    return
-                print(
-                    "That build cannot move layers onto the GPU. "
-                    "Compiling llama-cpp-python with -DGGML_CUDA=on."
-                )
-                _compile_llama(cuda=True)
-    version, gpu = _llama_status()
-    where = "GPU offload is available" if gpu else "this build runs on CPU"
-    print(f"llama-cpp-python {version}: {where}.")
+    print("Installing every package with: pip install -r requirements.txt")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r", str(req)])
 
 
 def state_path(repo: Path) -> Path:

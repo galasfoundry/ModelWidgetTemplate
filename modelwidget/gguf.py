@@ -3,8 +3,8 @@
 Catalog entries with ``"backend": "llama_cpp"`` and ``"status":
 "downloadable"`` pin one ``gguf_file`` at a Hugging Face commit. The picker
 and ``scripts/download_models.py`` download just that file into
-``weights/``. Using the model needs ``pip install llama-cpp-python`` (see
-requirements-optional.txt); the adapter in
+``weights/``. Using the model needs llama-cpp-python, installed with
+``pip install -r requirements.txt``. The adapter in
 ``modelwidget/adapters/llama_cpp.py`` then loads it through
 :class:`GGUFTextGenerator`.
 
@@ -41,7 +41,8 @@ class GGUFTextGenerator:
     def __init__(self, model_path: Path, n_ctx: int = 2048, n_threads: int = 2):
         if not available():
             raise RuntimeError(
-                "The GGUF backend needs llama-cpp-python: pip install llama-cpp-python"
+                "The GGUF backend needs llama-cpp-python. "
+                "Install it with: pip install -r requirements.txt"
             )
         from llama_cpp import Llama  # type: ignore
 

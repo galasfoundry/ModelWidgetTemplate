@@ -1,10 +1,60 @@
-Flask==3.1.0
-huggingface-hub==2.4.0
-Pillow==11.1.0
-pytest==8.4.2
-safetensors==0.8.0
-timm==1.0.15
-tokenizers==0.23.3
-torch==2.6.0
-torchvision==0.21.0
-transformers==5.23.0
+# One command installs everything this app needs:
+#   pip install -r requirements.txt
+#
+# Versions use >= or ~=. Each pinned version has a prebuilt Windows 64-bit
+# wheel for Python 3.10, 3.11, and 3.12, so pip does not compile anything.
+# On Python 3.10, pip chooses the newest release that still supports 3.10.
+
+# GGUF chat. PyPI has no Windows wheel for llama-cpp-python. Version 0.3.38
+# publishes a py3-none-win_amd64 CPU wheel on this index (Python 3.8 and
+# newer, including 3.10–3.12) and a Linux x86_64 wheel for Colab and Kaggle.
+# --only-binary stops pip from compiling a later source-only release.
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+--only-binary=llama-cpp-python
+
+# The web page.
+Flask>=3.1.0
+
+# Download model files from Hugging Face into weights/.
+huggingface-hub>=2.4.0
+
+# Open pictures the page uploads.
+Pillow>=11.1.0
+
+# Picture and text models. The app imports torch when it starts, so this
+# is required. The Windows wheel on PyPI is the CPU build (not the large
+# CUDA build).
+torch>=2.6.0
+torchvision>=0.21.0
+timm>=1.0.15
+# The 5.20 line is the newest transformers that still installs on Python 3.10.
+# 5.25 and later also require the kernels package, which this app does not use.
+transformers>=5.20.0,<5.25
+tokenizers~=0.23.3
+safetensors>=0.8.0
+
+# Audio arrays for the Nocmig card. Imported when the app starts.
+numpy>=1.26.4
+
+# ONNX night-flight bird model, CPU only. 1.23.2 is the newest release
+# with Windows wheels for Python 3.10, 3.11, and 3.12.
+onnxruntime~=1.23.2
+
+# Resample a clip to the sample rate the audio model expects.
+scipy>=1.13.1
+
+# Read FLAC and Ogg sent straight to the API. WAV needs no extra package.
+# The Windows wheel includes libsndfile.
+soundfile>=0.12.1
+
+# Run the small GGUF chat models (Gemma, SmolLM, Qwen, Llama).
+llama-cpp-python~=0.3.38
+
+# RAM and free disk on the model picker, including Windows.
+psutil>=5.9
+
+# Download the Creative Commons YouTube videos (scripts/fetch_videos.py).
+yt-dlp>=2025.1.15
+
+# Run the test suite.
+pytest>=8.4.2

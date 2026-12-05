@@ -81,7 +81,7 @@
       "approx_size_mb": 253,
       "min_ram_gb": 2,
       "license": "gemma (Gemma Terms of Use)",
-      "description": "Small chat model as one quantised GGUF file. Downloads any time; using it needs the optional llama-cpp-python (pip install llama-cpp-python).",
+      "description": "Small chat model as one quantised GGUF file. Downloads any time; using it needs llama-cpp-python from pip install -r requirements.txt.",
       "theme_tags": ["llm", "chat", "gguf", "offline"]
     },
     {
@@ -99,7 +99,7 @@
       "approx_size_mb": 386,
       "min_ram_gb": 2,
       "license": "apache-2.0",
-      "description": "Small chat model as one quantised GGUF file. Downloads any time; using it needs the optional llama-cpp-python (pip install llama-cpp-python).",
+      "description": "Small chat model as one quantised GGUF file. Downloads any time; using it needs llama-cpp-python from pip install -r requirements.txt.",
       "theme_tags": ["llm", "chat", "gguf", "offline"]
     },
     {
@@ -117,7 +117,7 @@
       "approx_size_mb": 491,
       "min_ram_gb": 2,
       "license": "apache-2.0",
-      "description": "Small chat model as one quantised GGUF file. Downloads any time; using it needs the optional llama-cpp-python (pip install llama-cpp-python).",
+      "description": "Small chat model as one quantised GGUF file. Downloads any time; using it needs llama-cpp-python from pip install -r requirements.txt.",
       "theme_tags": ["llm", "chat", "gguf", "offline"]
     },
     {
@@ -135,7 +135,7 @@
       "approx_size_mb": 808,
       "min_ram_gb": 4,
       "license": "llama3.2 (Llama 3.2 Community License)",
-      "description": "Small chat model as one quantised GGUF file. Downloads any time; using it needs the optional llama-cpp-python (pip install llama-cpp-python).",
+      "description": "Small chat model as one quantised GGUF file. Downloads any time; using it needs llama-cpp-python from pip install -r requirements.txt.",
       "theme_tags": ["llm", "chat", "gguf", "offline"]
     },
     {

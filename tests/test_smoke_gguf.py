@@ -18,7 +18,7 @@ from modelwidget.settings import Settings
 
 pytestmark = pytest.mark.skipif(
     os.environ.get("RUN_GGUF_SMOKE") != "1" or importlib.util.find_spec("llama_cpp") is None,
-    reason="set RUN_GGUF_SMOKE=1 and pip install llama-cpp-python",
+    reason="set RUN_GGUF_SMOKE=1 and pip install -r requirements.txt",
 )
 
 
