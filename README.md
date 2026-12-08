@@ -156,8 +156,11 @@ cp config/.env.example config/.env
 | `MODEL_WEIGHTS` | unset | Use this file or directory and do not download |
 | `LABEL_MAP_PATH` | unset | Optional class-name JSON. A 1000-way timm head uses ImageNet-1k names |
 | `HF_HOME` / `HUGGINGFACE_HUB_CACHE` | the default hub cache | Extra place to reuse a snapshot |
-| `HF_TOKEN` | unset | Token for a gated or private repo |
+| `HF_TOKEN` | unset | Token for a gated or private repo. Also the key for hosted chat when `HOSTED_BASE_URL` is Hugging Face Inference Providers. It is not sent to OpenRouter |
 | `OPENROUTER_API_KEY` | unset | Key for hosted chat. See [Hosted chat](#hosted-chat-models-that-will-not-fit). Not committed |
+| `HOSTED_API_KEY` | unset | Same role as `OPENROUTER_API_KEY`, and the key used for a custom `HOSTED_BASE_URL` |
+| `HOSTED_BASE_URL` | `https://openrouter.ai/api/v1` | OpenAI-compatible base. Moonshot or `https://router.huggingface.co/v1` are the other two this app knows |
+| `MOONSHOT_API_KEY` | unset | Key used only when `HOSTED_BASE_URL` points at Moonshot |
 | `HOSTED_MODEL` | `openrouter/free` | Hosted model id. The default stays on OpenRouter's free list |
 
 After editing the repo id, run `python install_weights.py` again. The page asks `/api/info` and shows an image upload or a text box to match the task.
@@ -209,7 +212,26 @@ python scripts/discover_models.py --q "llama 3.2 1b instruct" --add 1
 python scripts/download_models.py user-llama-3-2-1b-instruct-q4-k-m
 ```
 
-Picks are written to `config/models_user.json` (gitignored), never to the curated catalog. The same search is on the **Models** page under **Discover**. Gated repos are skipped unless `HF_TOKEN` is set.
+Picks are written to `config/models_user.json` (gitignored), never to the curated catalog. The same GGUF search is what you get from the command above when you do not pass `--format` or `--pipeline`. Gated repos are skipped unless `HF_TOKEN` is set.
+
+### Routes on the Models page
+
+**Discover** on the Models page can list more than GGUF. Leave **Weight format** and **Pipeline** on Any, or narrow them. The pipelines include `text-generation`, `image-text-to-text`, `any-to-any`, `audio-text-to-text`, and `video-text-to-text`. Each row has a `format` (how the weights are packaged) and a `kind` (the modality: text, vision-language, audio, vision, or omni). A size is shown only when the Hub or OpenRouter published one. A name like "7B" is not turned into a number.
+
+| Route | When | What you do |
+| --- | --- | --- |
+| local | One GGUF file at or under **1000 MB**. That file's estimated RAM (size × 1.5 + 700 MB) is about 2.2 GB, under the line where a 4 GB laptop is marked "won't fit". | **Add to catalog**, then download, same as before. |
+| notebook | safetensors or ONNX at or under **4 billion parameters** when the Hub publishes `safetensors.total` (about 8 GB in float16, so it fits a free 16 GB T4 with some room). If there is no parameter count, the whole repo must be at or under **8192 MB**. | Copy the snippet. The model id is already filled in. Paste it into a Kaggle or Colab notebook with a T4 GPU. Vision and video models use `AutoModelForImageTextToText`. Text models use a transformers pipeline. |
+| hosted API | Bigger than those limits, MLX (Apple silicon), no GGUF / safetensors / ONNX weights, or an OpenRouter model. Format **API-only** means OpenRouter lists no open weights, so the model never appears in a Hugging Face weight search. | **Try hosted**. If no key is saved, the row says to add one. No completion is sent until you open hosted chat and press Send. |
+
+An id ending in `:free` gets a free badge. The listed price is the provider's per-token price (shown per million tokens). OpenRouter's public model list is merged into the search. It does not need a key to list. Two rows you can try:
+
+- `meta/muse-ember-1.1:free` is API-only (closed weights): text, image, video, audio, and PDF in, text out. It is free on OpenRouter until 16 Dec 2026. Without credits the cap is about 20 requests a minute and 50 a day. It needs an OpenRouter key (free sign-up). It does not need a Hugging Face repo.
+- `moonshotai/kimi-k3.1-pro` is the hosted id for the Hub repo `moonshotai/Kimi-K3.1-Pro` (`image-text-to-text`). The recorded Hub record lists 2,780,110,363,392 parameters and 1,561,355,732,732 bytes (1.56 TB). That is far past both the laptop and the free T4, so the route is hosted API, never local or a notebook. OpenRouter's price for this id is not zero: it is paid-only. A public GGUF mirror's files are split shards of about 10 GB plus a projector file; those are not offered as the local model.
+
+```bash
+python scripts/discover_models.py --q "smolvlm" --format any --pipeline image-text-to-text
+```
 
 It shows progress, skips anything already on disk without going online, and
 can simply be run again after an interruption. GGUF chat models fetch **one**
@@ -306,7 +328,7 @@ router that picks a model that is free to call.
 2. Put the key in one place, and do not commit it:
    - In `config/.env` (copy `config/.env.example` if you do not have that file yet), add a line `OPENROUTER_API_KEY=sk-or-...`
    - Or copy `config/hosted.example.json` to `config/hosted.local.json` and set `api_key`. That name is in `.gitignore`.
-3. A key in the environment wins over the JSON file. `HOSTED_MODEL` is optional. The default is `openrouter/free`, which stays on the free list.
+3. A key in the environment wins over the JSON file. `HOSTED_MODEL` is optional. The default is `openrouter/free`, which stays on the free list. `base_url` in that JSON file, or `HOSTED_BASE_URL`, switches the same chat to another OpenAI-compatible endpoint. Moonshot uses `MOONSHOT_API_KEY`. Hugging Face Inference Providers use `HF_TOKEN`. Neither of those is read when the base URL is still OpenRouter.
 4. Restart `python app.py` if it was already running when you edited `config/.env`.
 5. Open http://127.0.0.1:5000/ and use **Open hosted chat**, or search under **Discover** and press **Try hosted** on a model marked "won't fit".
 

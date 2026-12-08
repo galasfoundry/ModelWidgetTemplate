@@ -11,6 +11,14 @@ The key is read from ``OPENROUTER_API_KEY`` (or ``HOSTED_API_KEY``) in the
 environment, which ``config/.env`` already feeds, or from
 ``config/hosted.local.json``. That file is gitignored. Nothing in this
 module puts the key in a response.
+
+The chat call is an OpenAI-compatible ``/chat/completions`` POST. OpenRouter
+is the default base URL. ``HOSTED_BASE_URL`` (or ``base_url`` in the local
+JSON file) can point at Moonshot or at Hugging Face Inference Providers.
+``HF_TOKEN`` is used only when the base URL is Hugging Face, so a token
+saved for a gated download is not sent to OpenRouter. Listing models uses
+the public OpenRouter catalog (no key). A completion is sent only when
+the user sends a chat message.
 """
 
 from __future__ import annotations
@@ -27,11 +35,58 @@ from paths import PROJECT_ROOT, load_project_env
 
 PROVIDER = "openrouter"
 PROVIDER_NAME = "OpenRouter"
+DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODELS_URL = "https://openrouter.ai/api/v1/models"
 DEFAULT_MODEL = "openrouter/free"
 KEYS_URL = "https://openrouter.ai/keys"
 LOCAL_CONFIG_NAME = "hosted.local.json"
+
+
+def completions_url(base_url: str | None) -> str:
+    """OpenAI-compatible chat URL. A bare ``/v1`` base gets ``/chat/completions``."""
+    base = (base_url or DEFAULT_BASE_URL).strip().rstrip("/")
+    if not base:
+        base = DEFAULT_BASE_URL
+    if base.endswith("/chat/completions"):
+        return base
+    return base + "/chat/completions"
+
+
+def provider_for_base(base_url: str | None) -> dict:
+    """Which key to read for this chat endpoint. The base URL is not a secret."""
+    base = (base_url or DEFAULT_BASE_URL).strip().lower()
+    if "openrouter.ai" in base:
+        return {
+            "id": "openrouter",
+            "name": "OpenRouter",
+            "key_envs": ("OPENROUTER_API_KEY", "HOSTED_API_KEY"),
+            "key_hint": "OPENROUTER_API_KEY",
+            "keys_url": KEYS_URL,
+        }
+    if "huggingface.co" in base or "hf.co" in base:
+        return {
+            "id": "huggingface",
+            "name": "Hugging Face",
+            "key_envs": ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HOSTED_API_KEY"),
+            "key_hint": "HF_TOKEN",
+            "keys_url": "https://huggingface.co/settings/tokens",
+        }
+    if "moonshot" in base:
+        return {
+            "id": "moonshot",
+            "name": "Moonshot",
+            "key_envs": ("MOONSHOT_API_KEY", "HOSTED_API_KEY"),
+            "key_hint": "MOONSHOT_API_KEY",
+            "keys_url": "https://platform.moonshot.ai",
+        }
+    return {
+        "id": "openai-compatible",
+        "name": "OpenAI-compatible API",
+        "key_envs": ("HOSTED_API_KEY",),
+        "key_hint": "HOSTED_API_KEY",
+        "keys_url": "",
+    }
 USER_AGENT = "TheFirstBook/0.1 (hosted chat)"
 CHAT_TIMEOUT = 90
 MODELS_TIMEOUT = 20
@@ -54,7 +109,12 @@ SETUP_NOTE = (
     "Put OPENROUTER_API_KEY=your-key in config/.env, which is not committed, "
     "or copy config/hosted.example.json to config/hosted.local.json and set "
     "api_key there. Restart the app if it was already running when you "
-    "edited config/.env."
+    "edited config/.env. OpenRouter is the default. For another "
+    "OpenAI-compatible endpoint, set HOSTED_BASE_URL to that API's base "
+    "(for example https://api.moonshot.ai/v1 or "
+    "https://router.huggingface.co/v1) and the matching key: "
+    "MOONSHOT_API_KEY, or HF_TOKEN for Hugging Face. HF_TOKEN is not sent "
+    "to OpenRouter."
 )
 
 # Orgs that republish someone else's weights as GGUF. The model name is the
@@ -151,8 +211,11 @@ def resolve_credentials(path=None) -> dict:
     load_project_env()
     file_data = load_local_config(path)
     file_key = str(file_data.get("api_key") or file_data.get("token") or "").strip()
+    file_base = str(file_data.get("base_url") or "").strip()
+    base_url = os.environ.get("HOSTED_BASE_URL", "").strip() or file_base or DEFAULT_BASE_URL
+    provider = provider_for_base(base_url)
     env_key = ""
-    for name in ("OPENROUTER_API_KEY", "HOSTED_API_KEY"):
+    for name in provider["key_envs"]:
         value = os.environ.get(name, "").strip()
         if value:
             env_key = value
@@ -163,6 +226,11 @@ def resolve_credentials(path=None) -> dict:
         "token": env_key or file_key,
         "token_source": "env" if env_key else ("file" if file_key else ""),
         "model": model,
+        "base_url": base_url,
+        "provider": provider["id"],
+        "provider_name": provider["name"],
+        "key_hint": provider["key_hint"],
+        "keys_url": provider["keys_url"],
     }
 
 
@@ -274,6 +342,9 @@ def _base_info(*, configured: bool, hf_id: str) -> dict:
         "limits": LIMITS_NOTE,
         "setup": SETUP_NOTE,
         "keys_url": KEYS_URL,
+        "provider_name": PROVIDER_NAME,
+        "key_hint": "OPENROUTER_API_KEY",
+        "base_url": DEFAULT_BASE_URL,
     }
 
 
@@ -298,6 +369,34 @@ def _finish(info: dict, model: str, *, free: bool) -> dict:
     return info
 
 
+def _prepare_compatible(info: dict, hf_id: str, requested_model: str, configured_model: str) -> dict:
+    """Pick a model id for a non-OpenRouter endpoint without calling it."""
+    model = (requested_model or hf_id or configured_model).strip() or configured_model
+    name = info.get("provider_name") or "the provider"
+    hint = info.get("key_hint") or "HOSTED_API_KEY"
+    info["limits"] = (
+        "No request is sent until you send a chat message. "
+        "What it costs is up to that provider."
+    )
+    info["model"] = model
+    info["free"] = False
+    info["hosted"] = True
+    if not info["configured"]:
+        info["ready"] = False
+        info["message"] = (
+            f"Add your key ({hint}) before hosted chat can run on {name}. "
+            "Put it in the environment or as api_key in config/hosted.local.json. "
+            "No request is sent until you send a message."
+        )
+        return info
+    info["ready"] = True
+    info["message"] = (
+        f"Ready. This chat uses {model} on {name}. "
+        "A message is sent only when you press Send, and the provider may charge it."
+    )
+    return info
+
+
 def prepare(creds: dict, *, hf_id: str = "", requested_model: str = "", fetch: FetchGet | None = None) -> dict:
     """Decide which hosted model to call, without revealing the API key.
 
@@ -308,7 +407,20 @@ def prepare(creds: dict, *, hf_id: str = "", requested_model: str = "", fetch: F
     hf_id = (hf_id or "").strip()
     requested_model = (requested_model or "").strip()
     configured_model = (creds.get("model") or DEFAULT_MODEL).strip() or DEFAULT_MODEL
+    base_url = str(creds.get("base_url") or DEFAULT_BASE_URL).strip() or DEFAULT_BASE_URL
+    provider = provider_for_base(base_url)
     info = _base_info(configured=bool(creds.get("token")), hf_id=hf_id)
+    info["provider"] = provider["id"]
+    info["provider_name"] = provider["name"]
+    info["base_url"] = base_url
+    info["key_hint"] = provider["key_hint"]
+    if provider["keys_url"]:
+        info["keys_url"] = provider["keys_url"]
+
+    # Another OpenAI-compatible endpoint. Do not call OpenRouter's model list,
+    # and do not send a completion from here.
+    if provider["id"] != "openrouter":
+        return _prepare_compatible(info, hf_id, requested_model, configured_model)
 
     if requested_model and _is_free_id(requested_model):
         return _finish(info, requested_model, free=True)
@@ -437,6 +549,20 @@ def fetch_json(url: str, token: str | None = None, timeout: int = MODELS_TIMEOUT
         ) from exc
 
 
+def fetch_model_catalog(fetch: FetchGet | None = None, token: str | None = None) -> list[dict]:
+    """Public OpenRouter model list. The same URL as :func:`fetch_model_ids`.
+
+    No key is required. Callers that only need ids should keep using
+    :func:`fetch_model_ids`.
+    """
+    getter = fetch or fetch_json
+    payload = getter(MODELS_URL, token=token, timeout=MODELS_TIMEOUT)
+    rows = payload.get("data") if isinstance(payload, dict) else payload
+    if not isinstance(rows, list):
+        return []
+    return [row for row in rows if isinstance(row, dict) and row.get("id")]
+
+
 def fetch_model_ids(fetch: FetchGet | None = None, token: str | None = None) -> set[str]:
     getter = fetch or fetch_json
     payload = getter(MODELS_URL, token=token, timeout=MODELS_TIMEOUT)
@@ -506,15 +632,19 @@ def open_stream(
     token: str,
     max_tokens: int,
     post: PostFn | None = None,
+    url: str | None = None,
 ) -> Iterator[str]:
     """Open the provider stream. Raises HostedError before any token is read."""
+    target = url or API_URL
     if not token:
+        if "openrouter.ai" not in target:
+            raise HostedError("Add your key before hosted chat can run. No request was sent.", 409)
         raise HostedError("Hosted chat needs an OpenRouter API key. " + SETUP_NOTE, 409)
     if not model:
         raise HostedError("No hosted model was chosen.", 400)
     sender = post or default_post
     return sender(
-        API_URL,
+        target,
         {
             "model": model,
             "messages": messages,

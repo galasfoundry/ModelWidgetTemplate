@@ -31,7 +31,8 @@ firstbook/chat.py           First Book chat prompt, history trim and status mess
 modelwidget/hosted.py       optional OpenRouter chat for models that will not fit locally
 firstbook/web.py            routes for /home, /maps, /videos, /guides, /chat and /api/status
 modelwidget/catalog.py      model catalog (category, status), filtering, install-if-missing
-modelwidget/discover.py     Hugging Face GGUF search, fit labels, user catalog, disk cache
+modelwidget/discover.py     Hugging Face search (GGUF by default; wider when format/pipeline are set), OpenRouter merge, user catalog, disk cache
+modelwidget/classify.py     format, kind, and local / notebook / hosted API routes
 modelwidget/capabilities.py RAM, disk, CUDA, backends (incl. optional llama_cpp)
 modelwidget/downloads.py    background download jobs, progress, single-file GGUF and ONNX fetch
 modelwidget/onnx_audio.py   CPU ONNX audio classifiers (optional onnxruntime); windowing and top-N
@@ -92,7 +93,7 @@ from the project root; set them in `config/.env` or the shell.
 | `GET /api/chat/hosted/status` | Whether a key is set, and whether a Hugging Face repo is hosted. The key is not returned |
 | `POST /api/chat/hosted` | Stream a hosted reply (SSE). Body: `{ "messages": [...], "model": "", "hf_id": "" }` |
 | `GET /api/models`, `POST /api/models/select` | Model picker (rows carry `downloadable`, `warnings`, `download`; `planned` listed separately; user picks have `source: user`) |
-| `GET /api/models/discover?q=&task=chat` | Search Hugging Face for GGUF chat models that fit this machine; cached for offline use |
+| `GET /api/models/discover?q=&task=chat` | GGUF chat search when `format` and `pipeline` are omitted. With `format` (`any`, `gguf`, `safetensors`, `onnx`, `mlx`) and `pipeline` (`text-generation`, `image-text-to-text`, `any-to-any`, `audio-text-to-text`, `video-text-to-text`), also lists other Hub repos and merges OpenRouter's public model list. Cached for offline use. The response never includes an API key |
 | `POST /api/models/discover/add`, `POST /api/models/discover/remove` | Write or drop a pick in `config/models_user.json` (never the curated catalog) |
 | `POST /api/models/<id>/download`, `GET /api/models/<id>/status`, `GET /api/models/downloads` | Background downloads into `weights/` with progress |
 | `POST /api/models/<id>/classify-audio` | Score a WAV clip with an ONNX audio classifier (top-N labels). 503 if onnxruntime is missing |
@@ -335,6 +336,7 @@ The picker is extended, not replaced:
   link to the model page, and does not crash.
 * See the README section "Downloading models" for the CLI and
   troubleshooting (MODEL_WEIGHTS, HF_HUB_OFFLINE, disk space, proxies).
+* **Discover routes.** A GGUF file at or under 1000 MB is `local`. safetensors or ONNX at or under 4 billion parameters (or, with no parameter count, a repo at or under 8192 MB) is `notebook`, with a snippet whose model id is already filled in. Anything bigger, MLX, or no open weights is `hosted` (shown as hosted API). OpenRouter's public model list is merged in on that wider search. `format` is `API-only` when the listing has no open weights. An id ending in `:free` is badged free. Sizes come only from `safetensors.total`, a chosen GGUF file, or `usedStorage`.
 * **Hosted chat** is separate from the local GGUF path. On the Models page,
   **Open hosted chat** (and **Try hosted** on a Discover row marked
   "won't fit", including repos of 11B or more listed as too big to download)

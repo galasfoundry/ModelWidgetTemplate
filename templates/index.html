@@ -71,17 +71,34 @@
     <section id="hosted-option" aria-labelledby="hosted-title">
       <h2 id="hosted-title">Hosted chat</h2>
       <p>Models that will not fit in this computer's memory can be tried through OpenRouter. Your message is sent to their servers. Nothing is downloaded onto this laptop.</p>
-      <p class="meta">A free key is enough for the free models. Save it as OPENROUTER_API_KEY in config/.env, or as api_key in config/hosted.local.json (copy the example file). That file is not committed. Restart the app after editing config/.env. The chat page names the site and the daily limit.</p>
+      <p class="meta">A free key is enough for the free models. Save it as OPENROUTER_API_KEY in config/.env, or as api_key in config/hosted.local.json (copy the example file). That file is not committed. Restart the app after editing config/.env. The chat page names the site and the daily limit. HOSTED_BASE_URL can point the same chat at another OpenAI-compatible endpoint (Moonshot, or Hugging Face Inference Providers). HF_TOKEN is only the key for that Hugging Face endpoint, not for OpenRouter.</p>
       <p id="hosted-status" class="meta">Checking whether a key is set…</p>
       <p><a href="{{ url_for('firstbook.chat_page', hosted=1) }}">Open hosted chat</a></p>
     </section>
 
     <section id="model-discover" aria-labelledby="discover-title">
       <h2 id="discover-title">Discover</h2>
-      <p class="meta">Search Hugging Face for GGUF chat models this machine can run. Results are cached, so a previous search still shows when you are offline.</p>
+      <p class="meta">Search Hugging Face beyond GGUF, and OpenRouter for models that have no open weights. Each row is local (a small GGUF on this laptop), a Kaggle or Colab notebook (safetensors or ONNX that fits a free 16 GB T4), or a hosted API. Nothing is sent to a paid API until you open hosted chat and press Send. Results are cached, so a previous search still shows when you are offline.</p>
       <form id="discover-form">
         <label for="discover-q">Search</label>
-        <input id="discover-q" name="q" type="search" placeholder="e.g. llama 3.2 1b instruct" autocomplete="off">
+        <input id="discover-q" name="q" type="search" placeholder="e.g. smolvlm, muse ember, kimi" autocomplete="off">
+        <label for="discover-format">Weight format</label>
+        <select id="discover-format" name="format">
+          <option value="any">Any</option>
+          <option value="gguf">GGUF</option>
+          <option value="safetensors">safetensors</option>
+          <option value="onnx">ONNX</option>
+          <option value="mlx">MLX</option>
+        </select>
+        <label for="discover-pipeline">Pipeline</label>
+        <select id="discover-pipeline" name="pipeline">
+          <option value="any">Any</option>
+          <option value="text-generation">text-generation</option>
+          <option value="image-text-to-text">image-text-to-text</option>
+          <option value="any-to-any">any-to-any</option>
+          <option value="audio-text-to-text">audio-text-to-text</option>
+          <option value="video-text-to-text">video-text-to-text</option>
+        </select>
         <button type="submit" id="discover-submit">Search</button>
       </form>
       <p id="discover-status" role="status"></p>

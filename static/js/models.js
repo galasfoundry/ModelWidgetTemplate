@@ -237,10 +237,14 @@ function ageLabel(seconds) {
 function discoverStatusText(payload) {
   const big = (payload.too_big || []).length;
   const bigBit = big ? ` ${big} more are too big for this machine; use Try hosted.` : "";
+  const hub = payload.search_mode === "hub";
   if (payload.online) {
     const n = (payload.results || []).length;
-    const base = n ? `${n} model(s) for "${payload.query}".` : `No GGUF chat models found for "${payload.query}".`;
-    return base + bigBit;
+    const base = n
+      ? `${n} model(s) for "${payload.query}".`
+      : (hub ? `No models found for "${payload.query}".` : `No GGUF chat models found for "${payload.query}".`);
+    const extra = payload.openrouter_error ? ` ${payload.openrouter_error}` : "";
+    return base + bigBit + extra;
   }
   const age = ageLabel(payload.cache_age_seconds);
   const cacheBit = payload.cached
@@ -249,37 +253,54 @@ function discoverStatusText(payload) {
   return (payload.error || "Hugging Face could not be reached.") + cacheBit;
 }
 
-function discoverItem(row) {
+function hostedHref(row) {
+  const params = new URLSearchParams();
+  params.set("hosted", "1");
+  if (row.openrouter_id) params.set("model", row.openrouter_id);
+  else if (row.hf_id) params.set("hf_id", row.hf_id);
+  return "/chat?" + params.toString();
+}
+
+function discoverItem(row, payload) {
   const item = document.createElement("li");
   item.className = "picker-item";
   const head = document.createElement("div");
   head.className = "picker-head";
   const name = document.createElement("strong");
-  name.textContent = row.name || row.hf_id;
+  name.textContent = row.name || row.openrouter_id || row.hf_id;
   head.appendChild(name);
   const badge = document.createElement("span");
-  badge.className = "badge fit-" + (row.fit === "won't fit" ? "wont" : row.fit || "");
-  const quant = row.quant || (row.hosted_only ? "too big" : "?");
-  const size = row.approx_size_mb == null || row.approx_size_mb === ""
-    ? "too big to download"
-    : `~${row.approx_size_mb} MB`;
-  badge.textContent = `${row.fit || "?"} · ${quant} · ${size}`;
+  badge.className = "badge";
+  const route = row.route_label || row.route || row.fit || "";
+  const format = row.format || "";
+  const kind = row.kind || "";
+  badge.textContent = [route, format, kind].filter(Boolean).join(" · ");
   head.appendChild(badge);
+  if (row.free) {
+    const free = document.createElement("span");
+    free.className = "badge badge-free";
+    free.textContent = "free";
+    head.appendChild(free);
+  }
   item.appendChild(head);
 
   const desc = document.createElement("p");
   desc.className = "extra";
   const bits = [
-    row.hf_id,
+    row.openrouter_id || null,
+    row.hf_id || null,
+    row.modality_label || null,
+    row.parameter_label || null,
+    row.size_label || (row.approx_size_mb != null && row.approx_size_mb !== "" ? `~${row.approx_size_mb} MB` : null),
+    row.price_label || null,
+    row.quant ? `quant ${row.quant}` : null,
     row.license ? `licence ${row.license}` : null,
-    row.gated ? "gated" : "public",
-    `${row.downloads || 0} downloads`,
-    `${row.likes || 0} likes`,
+    row.gated ? "gated" : null,
   ].filter(Boolean);
   desc.textContent = bits.join(" · ");
   item.appendChild(desc);
 
-  const note = row.warning || row.reason;
+  const note = row.route_reason || row.warning || row.reason;
   if (note) {
     const why = document.createElement("p");
     why.className = "extra";
@@ -287,21 +308,59 @@ function discoverItem(row) {
     item.appendChild(why);
   }
 
+  const snippet = row.notebook && row.notebook.snippet;
+  if (snippet) {
+    const where = document.createElement("p");
+    where.className = "extra";
+    where.textContent = row.notebook.runtime
+      ? `Notebook for ${row.notebook.runtime}. The model id is already filled in.`
+      : "Notebook snippet for this model. The model id is already filled in.";
+    item.appendChild(where);
+    const pre = document.createElement("pre");
+    pre.className = "discover-snippet";
+    pre.textContent = snippet;
+    item.appendChild(pre);
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = "Copy snippet";
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(snippet);
+        copy.textContent = "Copied";
+      } catch (error) {
+        copy.textContent = "Select the snippet and copy it";
+      }
+    });
+    item.appendChild(copy);
+  }
+
+  const canAdd = row.route
+    ? row.route === "local" && row.gguf_file && row.fit !== "won't fit" && !row.in_catalog
+    : row.fit !== "won't fit" && !row.in_catalog && !row.hosted_only;
   if (row.in_catalog) {
-    const note = document.createElement("p");
-    note.className = "extra";
-    note.textContent = `Already in the catalog as ${row.in_catalog}.`;
-    item.appendChild(note);
-  } else if (row.fit !== "won't fit") {
+    const already = document.createElement("p");
+    already.className = "extra";
+    already.textContent = `Already in the catalog as ${row.in_catalog}.`;
+    item.appendChild(already);
+  } else if (canAdd) {
     const add = document.createElement("button");
     add.type = "button";
     add.textContent = "Add to catalog";
     add.addEventListener("click", () => addDiscovered(row, add));
     item.appendChild(add);
   }
-  if (row.fit === "won't fit" && row.hf_id) {
+
+  const offerHosted = row.route === "hosted" || (row.fit === "won't fit" && (row.hf_id || row.openrouter_id));
+  if (offerHosted && (row.hf_id || row.openrouter_id)) {
+    if (payload && payload.hosted_key_set === false) {
+      const hint = payload.hosted_key_hint || "OPENROUTER_API_KEY";
+      const missing = document.createElement("p");
+      missing.className = "extra";
+      missing.textContent = `Add your key (${hint}) in config/.env or config/hosted.local.json. No request is sent until you open hosted chat and press Send.`;
+      item.appendChild(missing);
+    }
     const link = document.createElement("a");
-    link.href = "/chat?hosted=1&hf_id=" + encodeURIComponent(row.hf_id);
+    link.href = hostedHref(row);
     link.textContent = "Try hosted";
     item.appendChild(link);
   }
@@ -336,8 +395,12 @@ async function runDiscover(query, quiet) {
   if (discoverSubmit) discoverSubmit.disabled = true;
   if (!quiet) discoverStatus.textContent = query ? `Searching for "${query}"…` : "Searching…";
   try {
+    const format = document.querySelector("#discover-format");
+    const pipeline = document.querySelector("#discover-pipeline");
     const params = new URLSearchParams({ task: "chat" });
     if (query) params.set("q", query);
+    if (format) params.set("format", format.value || "any");
+    if (pipeline) params.set("pipeline", pipeline.value || "any");
     const response = await fetch(`/api/models/discover?${params.toString()}`);
     const payload = await response.json();
     if (!response.ok) {
@@ -345,7 +408,7 @@ async function runDiscover(query, quiet) {
       return;
     }
     discoverStatus.textContent = discoverStatusText(payload);
-    const nodes = (payload.results || []).map(discoverItem);
+    const nodes = (payload.results || []).map((row) => discoverItem(row, payload));
     const big = payload.too_big || [];
     if (big.length) {
       const note = document.createElement("li");
@@ -355,7 +418,7 @@ async function runDiscover(query, quiet) {
       line.textContent = "Too big for this computer. These are not downloaded. Try hosted sends the chat to OpenRouter.";
       note.appendChild(line);
       nodes.push(note);
-      for (const row of big) nodes.push(discoverItem(row));
+      for (const row of big) nodes.push(discoverItem(row, payload));
     }
     discoverList.replaceChildren(...nodes);
   } catch (error) {

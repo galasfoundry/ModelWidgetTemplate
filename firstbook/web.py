@@ -356,6 +356,7 @@ def create_blueprint(library: Library, model_status: Callable[[dict], dict]) -> 
                 token=token,
                 max_tokens=int(service.settings.chat_max_tokens),
                 post=current_app.config.get("HOSTED_POST"),
+                url=hosted.completions_url(creds.get("base_url")),
             )
         except hosted.HostedError as exc:
             return jsonify({"error": hosted.scrub(str(exc), token)}), exc.status

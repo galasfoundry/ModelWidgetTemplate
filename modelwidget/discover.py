@@ -1,4 +1,11 @@
-"""Search Hugging Face for GGUF chat models that this machine can run.
+"""Search Hugging Face, and merge OpenRouter's public model list.
+
+The historical search (no ``format`` or ``pipeline`` argument, or an explicit
+GGUF chat search) is unchanged: llama.cpp GGUF files, fit labels, and the
+user catalog. The Models page sends ``format`` and ``pipeline`` and then
+also lists safetensors, ONNX, and MLX repos, plus OpenRouter models that
+never appear on the Hub (API-only weights). See ``modelwidget.classify``
+for the size limits and the route names.
 
 A 'hot apocalypse' grab alongside the curated catalog: the public Hub API
 is queried for llama.cpp-compatible GGUF files, each candidate is labelled
@@ -31,7 +38,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
-from modelwidget import catalog
+from modelwidget import catalog, hosted
+from modelwidget import classify
 
 HF_API = "https://huggingface.co/api/models"
 USER_AGENT = "TheFirstBook/0.1 (offline model discovery)"
@@ -358,15 +366,350 @@ def _display_name(hf_id: str, quant: str) -> str:
     return f"{name} (GGUF {quant})"
 
 
-def _search_url(query: str, limit: int) -> str:
-    params = {
-        "filter": "gguf",
-        "search": query,
-        "sort": "downloads",
-        "direction": "-1",
-        "limit": str(limit),
+def _legacy_search(weight_format: str | None, pipeline: str | None, task: str) -> bool:
+    """True for the original GGUF chat search. The Models page opts out of this."""
+    if (task or "chat") != "chat":
+        return False
+    if weight_format is None and pipeline is None:
+        return True
+    fmt = (weight_format or "").strip().lower()
+    pipe = (pipeline or "").strip().lower()
+    return fmt in {"", "gguf"} and pipe in {"", "any", "text-generation"}
+
+
+def _plain_name(hf_id: str) -> str:
+    name = hf_id.split("/", 1)[-1]
+    return name.replace("-", " ").replace("_", " ")
+
+
+def normalise_format(value: str | None) -> str | None:
+    """``None`` when the query omitted the filter. Raises DiscoveryError if unknown."""
+    if value is None:
+        return None
+    text = str(value).strip().lower()
+    if text not in classify.FORMAT_FILTERS:
+        allowed = ", ".join(classify.FORMAT_FILTERS)
+        raise DiscoveryError(f"Unknown format {value!r}. Expected one of: {allowed}.", 400)
+    return text
+
+
+def normalise_pipeline(value: str | None) -> str | None:
+    """``None`` when the query omitted the filter. Raises DiscoveryError if unknown."""
+    if value is None:
+        return None
+    text = str(value).strip().lower()
+    if text not in classify.PIPELINE_FILTERS:
+        allowed = ", ".join(classify.PIPELINE_FILTERS)
+        raise DiscoveryError(f"Unknown pipeline {value!r}. Expected one of: {allowed}.", 400)
+    return text
+
+
+def _search_url(
+    query: str,
+    limit: int,
+    *,
+    weight_format: str | None = None,
+    pipeline: str | None = None,
+) -> str:
+    # No filters: the original GGUF-only URL, so older tests and the CLI stay put.
+    if weight_format is None and pipeline is None:
+        params = {
+            "filter": "gguf",
+            "search": query,
+            "sort": "downloads",
+            "direction": "-1",
+            "limit": str(limit),
+        }
+        return f"{HF_API}?{urllib.parse.urlencode(params)}"
+    pairs: list[tuple[str, str]] = [
+        ("search", query),
+        ("sort", "downloads"),
+        ("direction", "-1"),
+        ("limit", str(limit)),
+    ]
+    if weight_format and weight_format not in {"", "any"}:
+        pairs.append(("filter", weight_format))
+    if pipeline and pipeline not in {"", "any"}:
+        pairs.append(("pipeline_tag", pipeline))
+    return f"{HF_API}?{urllib.parse.urlencode(pairs)}"
+
+
+def _query_terms(query: str) -> list[str]:
+    return [part for part in re.split(r"\s+", (query or "").lower()) if part]
+
+
+def _openrouter_matches(item: dict, terms: list[str]) -> bool:
+    if not terms:
+        return False
+    model_id = str(item.get("id") or "")
+    if model_id.endswith(":batch"):
+        return False
+    blob = " ".join(
+        [
+            model_id,
+            str(item.get("name") or ""),
+            str(item.get("hugging_face_id") or ""),
+            str(item.get("description") or ""),
+        ]
+    ).lower()
+    return all(term in blob for term in terms)
+
+
+OPENROUTER_MATCH_LIMIT = 8
+
+
+def _hosted_public() -> dict:
+    """Whether a key is configured. The key itself is never included."""
+    creds = hosted.resolve_credentials()
+    return {
+        "hosted_key_set": bool(creds.get("token")),
+        "hosted_key_hint": creds.get("key_hint") or "OPENROUTER_API_KEY",
+        "hosted_provider": creds.get("provider") or hosted.PROVIDER,
     }
-    return f"{HF_API}?{urllib.parse.urlencode(params)}"
+
+
+def _row_from_hub(
+    listing: dict,
+    caps: dict,
+    *,
+    token: str | None,
+    fetch: FetchFn,
+    catalog_file: Path | None,
+    weight_format: str,
+) -> tuple[dict | None, str | None]:
+    """One Hub repo as a search row, or ``(None, reason)`` when it is skipped."""
+    repo_id = str(listing.get("id") or "")
+    try:
+        detail = fetch(_detail_url(repo_id), token=token, timeout=TREE_TIMEOUT)
+    except DiscoveryError as exc:
+        return None, str(exc)
+    if not isinstance(detail, dict):
+        return None, "unexpected model record"
+
+    tags = [str(item) for item in (detail.get("tags") or listing.get("tags") or [])]
+    pipeline = detail.get("pipeline_tag") if detail.get("pipeline_tag") is not None else listing.get("pipeline_tag")
+    pipeline_text = pipeline if isinstance(pipeline, str) else ""
+    library = detail.get("library_name") if detail.get("library_name") is not None else listing.get("library_name")
+    library_text = library if isinstance(library, str) else ""
+    siblings = detail.get("siblings") or []
+    safe = detail.get("safetensors")
+    signals = classify.weight_signals(tags, library_text, siblings, safe)
+    prefer = None if weight_format in {"", "any"} else weight_format
+    if prefer and prefer not in signals:
+        return None, f"no {prefer} weights"
+    primary = classify.primary_format(signals, prefer=prefer, library=library_text, safetensors=safe)
+    params = classify.published_parameters(safe)
+    storage = classify.published_storage_bytes(detail)
+    gated = _is_gated(detail.get("gated", listing.get("gated")))
+    allow_local = prefer in (None, "gguf") and not (gated and not token)
+
+    gguf_pick = None
+    if "gguf" in signals and allow_local:
+        revision_for_tree = detail.get("sha") or "main"
+        try:
+            tree = fetch(_tree_url(repo_id, str(revision_for_tree)), token=token, timeout=TREE_TIMEOUT)
+        except DiscoveryError:
+            tree = None
+        if tree is not None:
+            gguf_pick = _pick_file(_flatten_tree(tree), caps)
+
+    gguf_size = None
+    gguf_fit = None
+    if gguf_pick is not None:
+        gguf_size = gguf_pick.get("size_mb")
+        gguf_fit = gguf_pick.get("fit")
+    route, reason = classify.route_for_weights(
+        signals=signals,
+        primary=primary,
+        parameters=params,
+        storage_bytes=storage,
+        gguf_size_mb=float(gguf_size) if isinstance(gguf_size, (int, float)) else None,
+        gguf_fit=gguf_fit if isinstance(gguf_fit, str) else None,
+        allow_local=allow_local,
+    )
+    if route == "local" and _needs_trust_remote_code(detail):
+        route = "hosted"
+        reason = (
+            "The model card asks for trust_remote_code, so it is not offered "
+            "as a local download. Hosted API."
+        )
+    fmt = "gguf" if route == "local" or primary == "gguf" else primary
+    kind = classify.kind_from_pipeline(pipeline_text)
+    revision = str(detail.get("sha") or "main")
+    licence = _license_of(detail, tags)
+    notebook = None
+    if route == "notebook":
+        onnx_file = classify.choose_onnx_file(siblings) if fmt == "onnx" else None
+        notebook = {
+            "runtime": "Kaggle or Colab, free T4 (16 GB)",
+            "snippet": classify.notebook_snippet(repo_id, pipeline_text, fmt, onnx_file),
+        }
+
+    if gguf_pick is not None and fmt == "gguf":
+        name = _display_name(repo_id, gguf_pick["quant"])
+        existing = _already_in_catalog(repo_id, gguf_pick["path"], catalog_file)
+        quant = gguf_pick["quant"]
+        gguf_file = Path(gguf_pick["path"]).name
+        gguf_path = gguf_pick["path"]
+        fit = gguf_pick["fit"]
+        estimated = gguf_pick["estimated_ram_mb"]
+        warning = gguf_pick.get("warning") or ""
+        suggested = _slug(repo_id, quant)
+        in_catalog = None if existing is None else existing["id"]
+        approx = gguf_pick["size_mb"]
+        size_label = f"{approx:.0f} MB file"
+    else:
+        name = _plain_name(repo_id)
+        quant = ""
+        gguf_file = ""
+        gguf_path = ""
+        fit = ""
+        estimated = None
+        warning = ""
+        suggested = ""
+        in_catalog = None
+        approx = None
+        size_label = classify.storage_label(storage) if fmt != "gguf" else ""
+
+    row = {
+        "hf_id": repo_id,
+        "openrouter_id": "",
+        "name": name,
+        "revision": revision,
+        "gguf_file": gguf_file,
+        "gguf_path": gguf_path,
+        "quant": quant,
+        "approx_size_mb": approx,
+        "estimated_ram_mb": estimated,
+        "fit": fit,
+        "reason": reason,
+        "warning": warning,
+        "downloads": listing.get("downloads") or detail.get("downloads") or 0,
+        "likes": listing.get("likes") or detail.get("likes") or 0,
+        "license": licence,
+        "gated": gated,
+        "pipeline_tag": pipeline_text or None,
+        "suggested_id": suggested,
+        "in_catalog": in_catalog,
+        "format": fmt,
+        "kind": kind,
+        "parameters": params,
+        "parameter_label": classify.parameter_label(params),
+        "size_label": size_label,
+        "route": route,
+        "route_label": classify.ROUTE_LABELS[route],
+        "route_reason": reason,
+        "notebook": notebook,
+        "free": False,
+        "price": {},
+        "price_label": "",
+        "modality_label": "",
+        "input_modalities": [],
+        "output_modalities": [],
+        "open_weights": bool(fmt) and fmt != "API-only",
+        "source": "huggingface",
+        "hosted_only": route == "hosted" and not gguf_file,
+    }
+    return row, None
+
+
+def _search_hub(
+    query: str,
+    caps: dict,
+    *,
+    task: str,
+    token: str | None,
+    limit: int,
+    fetch: FetchFn,
+    catalog_file: Path | None,
+    weight_format: str,
+    pipeline: str,
+) -> dict:
+    """Hub search without the GGUF-only filter, plus matching OpenRouter rows."""
+    query = (query or "").strip() or DEFAULT_QUERY
+    weight_format = weight_format or "any"
+    pipeline = pipeline or "any"
+    listings = fetch(
+        _search_url(query, limit, weight_format=weight_format, pipeline=pipeline),
+        token=token,
+        timeout=SEARCH_TIMEOUT,
+    )
+    if not isinstance(listings, list):
+        raise DiscoveryError("Hugging Face returned an unexpected search response.")
+
+    results: list[dict] = []
+    skipped: list[dict] = []
+    for listing in listings:
+        if not isinstance(listing, dict) or not listing.get("id"):
+            continue
+        if len(results) >= RESULT_LIMIT:
+            break
+        pipeline_tag = listing.get("pipeline_tag") if isinstance(listing.get("pipeline_tag"), str) else ""
+        if not classify.pipeline_matches(pipeline, pipeline_tag):
+            skipped.append({"id": listing.get("id"), "reason": "different pipeline"})
+            continue
+        row, why = _row_from_hub(
+            listing,
+            caps,
+            token=token,
+            fetch=fetch,
+            catalog_file=catalog_file,
+            weight_format=weight_format,
+        )
+        if row is None:
+            skipped.append({"id": listing.get("id"), "reason": why or "skipped"})
+            continue
+        if pipeline not in {"", "any"} and not classify.pipeline_matches(pipeline, row.get("pipeline_tag")):
+            skipped.append({"id": row["hf_id"], "reason": "different pipeline"})
+            continue
+        results.append(row)
+
+    note = ""
+    open_rows: list[dict] = []
+    if weight_format in {"", "any"}:
+        try:
+            catalog_rows = hosted.fetch_model_catalog(fetch, token=None)
+        except (DiscoveryError, hosted.HostedError) as exc:
+            catalog_rows = []
+            note = f"OpenRouter's model list could not be loaded. {exc}"
+        terms = _query_terms(query)
+        matched = [item for item in catalog_rows if _openrouter_matches(item, terms)]
+        matched.sort(key=lambda item: (not str(item.get("id") or "").endswith(":free"), str(item.get("id") or "")))
+        for item in matched:
+            if not classify.pipeline_matches(
+                pipeline,
+                None,
+                (item.get("architecture") or {}).get("input_modalities") if isinstance(item.get("architecture"), dict) else None,
+            ):
+                continue
+            built = classify.openrouter_row(item)
+            if any(existing.get("openrouter_id") == built["openrouter_id"] for existing in open_rows):
+                continue
+            open_rows.append(built)
+            if len(open_rows) >= OPENROUTER_MATCH_LIMIT:
+                break
+    results.extend(open_rows)
+    order = {"local": 0, "notebook": 1, "hosted": 2}
+    results.sort(
+        key=lambda row: (
+            order.get(row.get("route"), 9),
+            -(row.get("downloads") or 0),
+            -(row.get("likes") or 0),
+        )
+    )
+    return {
+        "query": query,
+        "task": task,
+        "search_mode": "hub",
+        "weight_format": weight_format,
+        "pipeline": pipeline,
+        "results": results,
+        "skipped": skipped,
+        "too_big": [],
+        "online": True,
+        "cached": False,
+        "openrouter_error": note or None,
+    }
 
 
 def _detail_url(repo_id: str) -> str:
@@ -453,11 +796,30 @@ def search_models(
     limit: int = DEFAULT_LIMIT,
     fetch: FetchFn | None = None,
     catalog_file: Path | None = None,
+    weight_format: str | None = None,
+    pipeline: str | None = None,
 ) -> dict:
-    """Query the Hub and return labelled candidates. Raises DiscoveryError on network failure."""
+    """Query the Hub and return labelled candidates. Raises DiscoveryError on network failure.
+
+    Omit ``weight_format`` and ``pipeline`` for the original GGUF chat search.
+    Pass them (including ``any``) to list other weight formats and to merge
+    the public OpenRouter catalog.
+    """
     fetch = fetch or fetch_json
     query = (query or "").strip() or DEFAULT_QUERY
     token = token if token is not None else hf_token()
+    if not _legacy_search(weight_format, pipeline, task):
+        return _search_hub(
+            query,
+            caps,
+            task=task,
+            token=token,
+            limit=limit,
+            fetch=fetch,
+            catalog_file=catalog_file,
+            weight_format=weight_format or "any",
+            pipeline=pipeline or "any",
+        )
     listings = fetch(_search_url(query, limit), token=token, timeout=SEARCH_TIMEOUT)
     if not isinstance(listings, list):
         raise DiscoveryError("Hugging Face returned an unexpected search response.")
@@ -540,14 +902,22 @@ def search_models(
 
     order = {"fits": 0, "tight": 1, "won't fit": 2}
     results.sort(key=lambda row: (order.get(row["fit"], 9), -row["downloads"], -row["likes"]))
+    for row in results:
+        classify.annotate_gguf_row(row)
+    for row in too_big:
+        classify.annotate_gguf_row(row)
     return {
         "query": query,
         "task": task,
+        "search_mode": "gguf",
+        "weight_format": "gguf",
+        "pipeline": "any",
         "results": results,
         "skipped": skipped,
         "too_big": too_big,
         "online": True,
         "cached": False,
+        "openrouter_error": None,
     }
 
 
@@ -588,6 +958,20 @@ def cache_age_seconds(saved_at: str | None, now: datetime | None = None) -> int 
     return max(0, int((now - stamp).total_seconds()))
 
 
+def _search_identity(weight_format: str | None, pipeline: str | None, task: str) -> tuple[str, str, str]:
+    """Cache key for the kind of search. Older GGUF caches have no filter fields."""
+    if _legacy_search(weight_format, pipeline, task):
+        return ("gguf", "gguf", "any")
+    return ("hub", (weight_format or "any"), (pipeline or "any"))
+
+
+def _cached_identity(cached: dict) -> tuple[str, str, str]:
+    mode = cached.get("search_mode")
+    if mode == "hub":
+        return ("hub", cached.get("weight_format") or "any", cached.get("pipeline") or "any")
+    return ("gguf", "gguf", "any")
+
+
 def discover(
     query: str,
     caps: dict,
@@ -597,10 +981,13 @@ def discover(
     fetch: FetchFn | None = None,
     catalog_file: Path | None = None,
     cache_file: Path | None = None,
+    weight_format: str | None = None,
+    pipeline: str | None = None,
 ) -> dict:
     """Live search with a disk cache fallback when Hugging Face is unreachable."""
     cache_file = Path(cache_file) if cache_file is not None else cache_path(catalog_file)
     requested = (query or "").strip()
+    identity = _search_identity(weight_format, pipeline, task)
     try:
         payload = search_models(
             requested,
@@ -609,11 +996,14 @@ def discover(
             token=token,
             fetch=fetch,
             catalog_file=catalog_file,
+            weight_format=weight_format,
+            pipeline=pipeline,
         )
         payload["machine"] = {
             "ram_total_gb": caps.get("ram_total_gb"),
             "disk_free_mb": caps.get("disk_free_mb"),
         }
+        payload.update(_hosted_public())
         save_cache(payload, cache_file)
         payload["cached_at"] = datetime.now(timezone.utc).isoformat()
         payload["cache_age_seconds"] = 0
@@ -621,10 +1011,17 @@ def discover(
         return payload
     except DiscoveryError as exc:
         cached = load_cache(cache_file)
+        empty_machine = {
+            "ram_total_gb": caps.get("ram_total_gb"),
+            "disk_free_mb": caps.get("disk_free_mb"),
+        }
         if cached is None:
-            return {
+            missed = {
                 "query": requested or DEFAULT_QUERY,
                 "task": task,
+                "search_mode": identity[0],
+                "weight_format": identity[1],
+                "pipeline": identity[2],
                 "results": [],
                 "skipped": [],
                 "too_big": [],
@@ -633,23 +1030,27 @@ def discover(
                 "cached_at": None,
                 "cache_age_seconds": None,
                 "error": str(exc),
-                "machine": {
-                    "ram_total_gb": caps.get("ram_total_gb"),
-                    "disk_free_mb": caps.get("disk_free_mb"),
-                },
+                "machine": empty_machine,
+                "openrouter_error": None,
             }
+            missed.update(_hosted_public())
+            return missed
         age = cache_age_seconds(cached.get("saved_at"))
         cached_query = cached.get("query") or DEFAULT_QUERY
         note = str(exc)
-        if requested and cached_query.lower() != requested.lower():
+        same = cached_query.lower() == (requested or cached_query).lower() and _cached_identity(cached) == identity
+        if requested and not same:
             note = (
                 f"{note} Showing cached results for {cached_query!r}, "
                 f"not the new search {requested!r}."
             )
-        return {
+        found = {
             "query": cached_query,
             "requested": requested or cached_query,
             "task": cached.get("task") or task,
+            "search_mode": cached.get("search_mode") or "gguf",
+            "weight_format": cached.get("weight_format") or "gguf",
+            "pipeline": cached.get("pipeline") or "any",
             "results": cached.get("results") or [],
             "skipped": cached.get("skipped") or [],
             "too_big": cached.get("too_big") or [],
@@ -658,11 +1059,11 @@ def discover(
             "cached_at": cached.get("saved_at"),
             "cache_age_seconds": age,
             "error": note,
-            "machine": cached.get("machine") or {
-                "ram_total_gb": caps.get("ram_total_gb"),
-                "disk_free_mb": caps.get("disk_free_mb"),
-            },
+            "openrouter_error": cached.get("openrouter_error"),
+            "machine": cached.get("machine") or empty_machine,
         }
+        found.update(_hosted_public())
+        return found
 
 
 def candidate_to_entry(candidate: dict, catalog_file: Path | None = None) -> dict:

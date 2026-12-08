@@ -25,7 +25,15 @@ CATALOG = {
 
 def _quiet(monkeypatch):
     monkeypatch.setattr(hosted, "load_project_env", lambda: None)
-    for name in ("OPENROUTER_API_KEY", "HOSTED_API_KEY", "HOSTED_MODEL"):
+    for name in (
+        "OPENROUTER_API_KEY",
+        "HOSTED_API_KEY",
+        "HOSTED_MODEL",
+        "HOSTED_BASE_URL",
+        "MOONSHOT_API_KEY",
+        "HF_TOKEN",
+        "HUGGING_FACE_HUB_TOKEN",
+    ):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -389,6 +397,46 @@ def test_env_key_beats_the_file(tmp_path, monkeypatch):
     res = client.post("/api/chat/hosted", json={"messages": [{"role": "user", "content": "Hi"}]})
     assert res.status_code == 200
     assert seen["auth"] == "Bearer env-key"
+
+
+def test_other_base_urls_do_not_use_the_openrouter_key_or_the_network(tmp_path, monkeypatch):
+    """Moonshot and Hugging Face reuse the OpenRouter chat client with another base URL."""
+    _quiet(monkeypatch)
+    monkeypatch.setenv("HF_TOKEN", "hf-secret")
+    missing_file = tmp_path / "no-such-hosted.json"
+    openrouter = hosted.resolve_credentials(missing_file)
+    assert openrouter["provider"] == "openrouter"
+    assert openrouter["token"] == ""
+    assert hosted.completions_url(None) == hosted.API_URL
+
+    monkeypatch.setenv("HOSTED_BASE_URL", "https://api.moonshot.ai/v1")
+    monkeypatch.setenv("MOONSHOT_API_KEY", "moon-secret")
+    moon = hosted.resolve_credentials(missing_file)
+    assert moon["token"] == "moon-secret"
+    assert moon["provider"] == "moonshot"
+    assert hosted.completions_url(moon["base_url"]) == "https://api.moonshot.ai/v1/chat/completions"
+
+    def boom(url, token=None, timeout=20):
+        raise AssertionError(url)
+
+    plan = hosted.prepare(
+        {"token": moon["token"], "model": "moonshotai/kimi-k3.1-pro", "base_url": moon["base_url"]},
+        fetch=boom,
+    )
+    assert plan["ready"] is True
+    assert plan["provider"] == "moonshot"
+    assert plan["model"] == "moonshotai/kimi-k3.1-pro"
+    assert "moon-secret" not in json.dumps(plan)
+
+    missing = hosted.prepare(
+        {"token": "", "model": "moonshotai/kimi-k3.1-pro", "base_url": "https://router.huggingface.co/v1"},
+        fetch=boom,
+    )
+    assert missing["ready"] is False
+    assert missing["provider"] == "huggingface"
+    assert "Add your key" in missing["message"]
+    assert "HF_TOKEN" in missing["message"]
+    assert "hf-secret" not in json.dumps(missing)
 
 
 def test_bad_messages_are_refused(tmp_path, monkeypatch):
