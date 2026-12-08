@@ -7,9 +7,11 @@ unless ``LAZY_LOAD=0``.
 ``/api/models`` lists the offline catalog filtered for this machine, and
 ``POST /api/models/select`` installs (only if missing), loads and switches to
 one of those models, then records it in ``config/.env``.
-``GET /api/models/discover`` searches Hugging Face for GGUF chat models that
-fit this machine; picks land in ``config/models_user.json``, never the
-curated catalog.
+``GET /api/models/discover`` searches Hugging Face. With no ``format`` or
+``pipeline`` argument it still searches for GGUF chat models that fit this
+machine. The Models page sends those arguments and also lists other weight
+formats, plus OpenRouter models that have no Hub weights. Picks land in
+``config/models_user.json``, never the curated catalog.
 """
 
 from __future__ import annotations
@@ -146,9 +148,14 @@ def create_app(
 
     @app.get("/api/models/discover")
     def discover_models():
-        """Search Hugging Face for GGUF chat models that fit this machine."""
+        """Search Hugging Face. ``format`` and ``pipeline`` widen it past GGUF."""
         query = request.args.get("q", "")
         task = request.args.get("task", "chat") or "chat"
+        try:
+            weight_format = discover.normalise_format(request.args.get("format"))
+            pipeline = discover.normalise_pipeline(request.args.get("pipeline"))
+        except discover.DiscoveryError as exc:
+            return jsonify({"error": str(exc)}), exc.status
         caps = detect_capabilities(current().settings.weights_dir)
         catalog_file = app.config["CATALOG_PATH"]
         payload = discover.discover(
@@ -157,6 +164,8 @@ def create_app(
             task=task,
             catalog_file=catalog_file,
             cache_file=discover.cache_path(catalog_file),
+            weight_format=weight_format,
+            pipeline=pipeline,
         )
         return jsonify(payload)
 

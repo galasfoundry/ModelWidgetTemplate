@@ -54,7 +54,10 @@ def print_results(payload: dict, out=None) -> None:
             print(error, file=out)
     results = payload.get("results") or []
     if not results:
-        print("No GGUF chat models to show.", file=out)
+        if payload.get("search_mode") == "hub":
+            print("No models to show.", file=out)
+        else:
+            print("No GGUF chat models to show.", file=out)
         return
     print(
         f"{'#':>3}  {'fit':9}  {'quant':8}  {'size':>8}  {'RAM est':>8}  downloads  repo",
@@ -72,12 +75,34 @@ def print_results(payload: dict, out=None) -> None:
         )
         print(f"     {row.get('reason') or ''}  licence {row.get('license') or 'unknown'}"
               f"{'  gated' if row.get('gated') else ''}", file=out)
+        route = row.get("route_label") or row.get("route")
+        if route:
+            print(f"     route {route}. {row.get('route_reason') or ''}", file=out)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--q", default="", help="Search text (default: a small instruct grab)")
     parser.add_argument("--task", default="chat", help="Currently only 'chat' is used")
+    parser.add_argument(
+        "--format",
+        default=None,
+        choices=["any", "gguf", "safetensors", "onnx", "mlx"],
+        help="Weight format. Omit this and --pipeline to keep the GGUF chat search.",
+    )
+    parser.add_argument(
+        "--pipeline",
+        default=None,
+        choices=[
+            "any",
+            "text-generation",
+            "image-text-to-text",
+            "any-to-any",
+            "audio-text-to-text",
+            "video-text-to-text",
+        ],
+        help="Hub pipeline tag. Omit this and --format to keep the GGUF chat search.",
+    )
     parser.add_argument("--add", type=int, metavar="N", help="Add cached/live result number N")
     parser.add_argument("--remove", metavar="ID", help="Remove a user-added catalog id")
     parser.add_argument("--catalog", type=Path, default=None, help="Curated catalog path")
@@ -103,6 +128,8 @@ def main(argv: list[str] | None = None) -> int:
         task=args.task,
         catalog_file=catalog_file,
         cache_file=cache_file,
+        weight_format=args.format,
+        pipeline=args.pipeline,
     )
     print_results(payload)
     if args.add is None:

@@ -336,6 +336,25 @@ button.recording {
   flex: 1 1 16rem;
 }
 
+#discover-format,
+#discover-pipeline {
+  max-width: 12rem;
+}
+
+.discover-snippet {
+  white-space: pre-wrap;
+  font-size: 0.78rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0.6rem;
+  overflow: auto;
+  max-height: 16rem;
+}
+
+.badge-free {
+  color: var(--accent);
+}
+
 .fit-fits { color: var(--muted); }
 .fit-tight { color: var(--muted); }
 .fit-wont { color: var(--muted); }
