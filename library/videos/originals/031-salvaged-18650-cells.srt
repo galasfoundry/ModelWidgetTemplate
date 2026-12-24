@@ -1,0 +1,140 @@
+1
+00:00:00,500 --> 00:00:05,445
+Salvaged lithium cells. Test, sort, fuse.
+
+2
+00:00:06,245 --> 00:00:13,935
+Building on episode nineteen. Old laptop
+packs hold 18650 cells, often six.
+
+3
+00:00:14,215 --> 00:00:20,059
+Each is about three point six volts. New,
+it stores around nine watt-hours.
+
+4
+00:00:20,339 --> 00:00:23,499
+These aren't episode sixteen's iron
+phosphate cells.
+
+5
+00:00:23,499 --> 00:00:26,234
+They tip into runaway at a lower
+temperature.
+
+6
+00:00:27,434 --> 00:00:30,861
+First, measure every cell's resting
+voltage.
+
+7
+00:00:31,141 --> 00:00:37,347
+Below one and a half volts, recycle it.
+Copper can grow inside, and short it.
+
+8
+00:00:37,627 --> 00:00:42,233
+Charge the rest to four point two volts.
+Then leave them two weeks.
+
+9
+00:00:42,513 --> 00:00:47,307
+A healthy cell barely moves. Reject any
+that sag by a tenth of a volt.
+
+10
+00:00:48,507 --> 00:00:52,245
+Next, discharge each cell slowly, and
+count the amp hours.
+
+11
+00:00:52,525 --> 00:00:54,788
+Keep it if it gives four fifths of its
+rating.
+
+12
+00:00:55,068 --> 00:01:00,450
+Then check internal resistance. Heat is
+current squared, times resistance.
+
+13
+00:01:00,730 --> 00:01:01,389
+At two amps,
+
+14
+00:01:01,389 --> 00:01:05,784
+a tired cell at a hundred milliohms makes
+over four times the heat of a new one.
+
+15
+00:01:06,984 --> 00:01:10,873
+Now sort. Each parallel group needs equal
+amp hours.
+
+16
+00:01:11,153 --> 00:01:15,693
+Three groups in series suit twelve volt
+lights. Fully charged,
+
+17
+00:01:15,693 --> 00:01:17,671
+they read twelve point six.
+
+18
+00:01:17,951 --> 00:01:23,198
+Twelve cells give about eighty six
+watt-hours. Seventeen hours of a five watt
+lamp.
+
+19
+00:01:23,478 --> 00:01:27,472
+A house bank needs nearly three hundred,
+so keep salvage small.
+
+20
+00:01:28,672 --> 00:01:32,203
+In parallel, a shorted cell is fed by its
+neighbours.
+
+21
+00:01:32,483 --> 00:01:36,533
+So fuse every cell. A bad one then drops
+out alone.
+
+22
+00:01:36,813 --> 00:01:42,863
+Weld nickel strip, never solder. Heat
+damages the cell. Then fit a B M S.
+
+23
+00:01:44,063 --> 00:01:49,790
+Charge on a hard surface that can't burn.
+Never unattended, never while you sleep.
+
+24
+00:01:50,070 --> 00:01:51,906
+Never charge below freezing.
+
+25
+00:01:52,186 --> 00:01:57,991
+If safe to move, a swollen, dented or hot
+cell goes outside, away from the house.
+
+26
+00:01:58,271 --> 00:02:02,619
+If one catches fire, get out, and call
+nine nine nine.
+
+27
+00:02:02,899 --> 00:02:08,985
+Before connecting to house wiring, isolate
+everything. Use a qualified electrician.
+
+28
+00:02:10,785 --> 00:02:16,154
+Remember. Test, sort, fuse. And keep it
+small.
+
+29
+00:02:17,254 --> 00:02:20,368
+Next: earthing and bonding, off-grid.

@@ -1,0 +1,149 @@
+1
+00:00:00,500 --> 00:00:01,578
+The monthly check.
+
+2
+00:00:02,678 --> 00:00:08,395
+Building on episode twenty seven. A
+turbine never stops, so give it a regular
+round.
+
+3
+00:00:08,675 --> 00:00:13,222
+Start with the pressure gauge. Ten metres
+of head reads about one bar,
+
+4
+00:00:13,222 --> 00:00:14,521
+with the valve shut.
+
+5
+00:00:14,801 --> 00:00:19,133
+Running, episode seven's pipe should read
+about zero point nine.
+
+6
+00:00:19,133 --> 00:00:20,894
+The gap is your pipe loss.
+
+7
+00:00:21,994 --> 00:00:26,359
+Pressure up, power down? Suspect a blocked
+jet, perhaps a stone.
+
+8
+00:00:26,639 --> 00:00:31,519
+Pressure down? Look for air, a leak, or an
+intake running short.
+
+9
+00:00:32,619 --> 00:00:38,357
+Grit wears a nozzle wider. A tenth wider,
+and it drinks nearly a fifth more water.
+
+10
+00:00:38,637 --> 00:00:43,548
+If the stream can't keep up, the intake
+drains, and the pipe sucks air.
+
+11
+00:00:43,828 --> 00:00:47,399
+So keep overflow at the intake, and the
+screen clear.
+
+12
+00:00:48,499 --> 00:00:52,943
+At five hundred revs, a runner turns a
+quarter of a billion times a year.
+
+13
+00:00:53,223 --> 00:00:57,279
+Bearing life falls with the cube of the
+load. Ten percent more load,
+
+14
+00:00:57,279 --> 00:00:58,830
+about a quarter less life.
+
+15
+00:00:59,110 --> 00:01:02,312
+Water in the grease is worse. Listen for
+grinding,
+
+16
+00:01:02,312 --> 00:01:04,553
+and grease on the maker's schedule.
+
+17
+00:01:05,653 --> 00:01:08,274
+Heat and vibration loosen connections.
+
+18
+00:01:08,554 --> 00:01:14,187
+Episode twenty five: one milliohm too
+much, at a hundred and forty amps,
+
+19
+00:01:14,187 --> 00:01:15,674
+cooks twenty watts.
+
+20
+00:01:15,954 --> 00:01:20,579
+Under load, a meter across it reads about
+zero point one four volts.
+
+21
+00:01:20,579 --> 00:01:23,096
+A good joint reads a few thousandths.
+
+22
+00:01:23,376 --> 00:01:25,929
+Clean it, and retighten to the maker's
+torque.
+
+23
+00:01:27,029 --> 00:01:31,050
+A hydro generator never runs without a
+load. Without one,
+
+24
+00:01:31,050 --> 00:01:33,660
+it overspeeds and the voltage spikes.
+
+25
+00:01:33,940 --> 00:01:36,444
+So check the dump load still switches on.
+
+26
+00:01:36,724 --> 00:01:39,919
+To clear a jet, shut the water off slowly
+first.
+
+27
+00:01:40,199 --> 00:01:45,016
+Before tightening terminals, stop the
+turbine, switch the inverter off,
+
+28
+00:01:45,016 --> 00:01:49,630
+then pull the battery fuses. Use a
+qualified electrician for wiring.
+
+29
+00:01:49,910 --> 00:01:53,421
+Meter on volts, never on amps, across a
+battery.
+
+30
+00:01:55,221 --> 00:02:01,050
+Remember. Pressure up, check the jet.
+Pressure down, check the intake.
+
+31
+00:02:01,050 --> 00:02:02,215
+Write it down.
+
+32
+00:02:03,315 --> 00:02:09,354
+Next: fault-finding with a multimeter.
+Voltage, continuity and current.

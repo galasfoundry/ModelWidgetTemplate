@@ -2,7 +2,7 @@
 
 The Videos page still opens on the lanes. **Tree (preview)** is the other layout, at `/videos?view=tree`. It is a placeholder for choosing a branch. It is not a second library.
 
-The lanes on `/videos` list the filmed episodes 001–012. This tree is a separate sketch and does not follow that list past 004.
+The lanes on `/videos` list the filmed episodes 001–044. This tree is a separate sketch and does not follow that list past 004.
 
 The tree reads bottom-up. Fundamentals 001–008 are the roots and sit on the trunk at the bottom. 001–004 are the live episodes (head and flow, watts, volts, the fire triangle). Their downloaded state comes from the same episode list as the lanes. Watched ticks use the same browser list (`firstbook.watched`). The sketch's 005–008 (heat, water, power, food and light) are still marked **Placeholder – not filmed yet**. Those four boxes are not the filmed episodes 005–008.
 

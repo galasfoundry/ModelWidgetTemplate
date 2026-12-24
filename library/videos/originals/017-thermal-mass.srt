@@ -1,0 +1,133 @@
+1
+00:00:00,500 --> 00:00:01,466
+Thermal mass.
+
+2
+00:00:02,266 --> 00:00:08,060
+Building on episode fifteen. A stove makes
+heat in bursts. The night is long.
+
+3
+00:00:08,340 --> 00:00:12,132
+Water stores about one point one six
+kilowatt hours, per tonne, per degree.
+
+4
+00:00:12,412 --> 00:00:14,686
+A tonne of brick stores about a fifth of
+that.
+
+5
+00:00:14,966 --> 00:00:16,442
+Brick is heavy, though.
+
+6
+00:00:16,442 --> 00:00:21,576
+So a cubic metre of brick holds about a
+third as much as a cubic metre of water.
+
+7
+00:00:22,676 --> 00:00:27,644
+Take episode six's corner room. It loses
+about fifty three watts per degree.
+
+8
+00:00:27,924 --> 00:00:31,746
+Its air holds only thirteen watt hours per
+degree. On its own,
+
+9
+00:00:31,746 --> 00:00:35,012
+that air loses most of its warmth in
+fifteen minutes.
+
+10
+00:00:35,292 --> 00:00:40,281
+So the air is not your store. The walls,
+floor and furniture are.
+
+11
+00:00:40,561 --> 00:00:44,953
+A ten hour night, at about a kilowatt,
+needs nearly ten kilowatt hours.
+
+12
+00:00:45,233 --> 00:00:49,252
+That's about two hundred litres of water,
+cooled by forty degrees.
+
+13
+00:00:49,532 --> 00:00:53,584
+Or about a tonne of brick, cooled by the
+same forty degrees.
+
+14
+00:00:53,584 --> 00:00:57,367
+A masonry heater is that tonne, wrapped
+round a firebox.
+
+15
+00:00:58,467 --> 00:01:01,892
+Heat creeps into masonry slowly. Over a
+daily cycle,
+
+16
+00:01:01,892 --> 00:01:05,515
+only the first twelve centimetres or so
+does real work.
+
+17
+00:01:05,795 --> 00:01:10,772
+So spread the mass out. A wide, thin
+surface beats a thick block.
+
+18
+00:01:11,052 --> 00:01:15,767
+Keep it inside the insulation. Mass on the
+outside just warms the weather.
+
+19
+00:01:16,047 --> 00:01:19,441
+There's a trade-off. A heavy room is slow
+to warm.
+
+20
+00:01:19,441 --> 00:01:24,464
+If you heat one room for a few evening
+hours, a lighter room warms faster.
+
+21
+00:01:25,564 --> 00:01:28,027
+Burn hot, then let the fire go out.
+
+22
+00:01:28,027 --> 00:01:32,672
+Never turn the stove right down to last
+the night. That smoulders,
+
+23
+00:01:32,672 --> 00:01:35,064
+and makes tar and carbon monoxide.
+
+24
+00:01:35,344 --> 00:01:39,008
+Never heat water in a sealed container. It
+can burst.
+
+25
+00:01:39,008 --> 00:01:43,639
+A stove-heated store needs an open vent,
+and a qualified installer.
+
+26
+00:01:43,919 --> 00:01:47,094
+Fit a carbon monoxide alarm, and test it.
+
+27
+00:01:48,894 --> 00:01:54,380
+Remember. Burn hot, store it in mass, and
+keep the mass inside the insulation.
+
+28
+00:01:55,480 --> 00:01:59,043
+Next: condensation, and the dew point.

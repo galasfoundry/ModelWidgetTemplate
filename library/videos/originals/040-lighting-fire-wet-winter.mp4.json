@@ -1,0 +1,33 @@
+{
+  "file": "originals/040-lighting-fire-wet-winter.mp4",
+  "title": "Lighting a fire in wet winter weather",
+  "topic": "heat",
+  "tags": [
+    "fire",
+    "ignition",
+    "wet-wood",
+    "latent-heat",
+    "feather-sticks",
+    "surface-area",
+    "birch-bark",
+    "fatwood",
+    "ferrocerium",
+    "countryside-code",
+    "first-book-originals"
+  ],
+  "duration_s": 123.0,
+  "description": "An original animated explainer in the fire and heating branch (H9). Wood must reach ~250–300 °C for pyrolysis and ~550–600 °C for volatile gas ignition (episode 036), but liquid water pins a wet surface near 100 °C until it boils off. Heating and evaporating 1 g of 5 °C water takes ~2,654 J (398 J sensible + 2,256 J latent, IAPWS-95), more than five times the ~516 J needed to heat 1 g of dry wood to 300 °C. Rain soaks outer bark and sapwood, while dead standing timber still holds drier heartwood inside. Splitting a 60 mm branch to 6 mm kindling increases lateral surface-area-to-volume ratio (4/D) tenfold; shaving 0.5 mm feather-stick curls (2/t) jumps sixtyfold, letting a small flame heat thin wood fast before heat conducts away. Hygroscopic grass and paper absorb damp winter air (~20% EMC, episode 029), whereas outer birch bark (betulin and suberin, ~34 MJ/kg dry) and resinous pine fatwood repel water and burn hot—take only loose shedding bark or fallen dead wood. Ferrocerium sparks burn near 3,000 °C but weigh micrograms and carry only millijoules, unable to dry damp wood; hold the scraper steady, pull the rod back, and land sparks in dry, fluffed shavings. Wet winter soil conducts heat ~60–80× faster than still air, so build on a dry split-log base and shield from wind. Safety: follow the UK Countryside Code (no open fires without landowner permission; never on peat or moorland), never light open fires indoors (CO kills, episode 023), drown ashes until cold, and call 999 if a fire spreads.",
+  "source": "The First Book / galasfoundry (First Book Originals #040, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Lighting a fire in wet winter weather” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "040-lighting-fire-wet-winter.srt",
+  "episode": "040",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "040-lighting-fire-wet-winter.notes.md",
+  "branch": "fire",
+  "parent_episode": "036",
+  "id": "040-lighting-fire-wet-winter"
+}

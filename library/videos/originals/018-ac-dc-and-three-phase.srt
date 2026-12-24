@@ -1,0 +1,140 @@
+1
+00:00:00,500 --> 00:00:02,888
+AC, DC and three-phase.
+
+2
+00:00:03,688 --> 00:00:07,421
+Building on episode fourteen. Spin a
+magnet past a coil,
+
+3
+00:00:07,421 --> 00:00:09,554
+and you get alternating current.
+
+4
+00:00:09,834 --> 00:00:13,893
+A north pole pushes the voltage one way,
+and a south pole pushes it back.
+
+5
+00:00:14,173 --> 00:00:19,138
+Twelve magnet poles, at five hundred revs,
+give fifty cycles a second.
+
+6
+00:00:19,418 --> 00:00:23,919
+Speed sets the voltage. Double the speed,
+and you double the volts.
+
+7
+00:00:25,019 --> 00:00:29,825
+With one coil, the power peaks twice a
+cycle, and falls to zero in between.
+
+8
+00:00:30,105 --> 00:00:32,679
+The shaft gets kicked a hundred times a
+second.
+
+9
+00:00:32,959 --> 00:00:38,336
+Add two more coils, each a third of a
+cycle behind. That's three-phase.
+
+10
+00:00:38,616 --> 00:00:42,684
+The three pulses overlap into a steady
+flow. Smooth torque.
+
+11
+00:00:43,784 --> 00:00:48,751
+A battery wants direct current. A bridge
+rectifier makes it, with diodes.
+
+12
+00:00:48,751 --> 00:00:51,133
+They're one-way valves for current.
+
+13
+00:00:51,413 --> 00:00:55,921
+A single phase bridge has four diodes. Its
+output drops to zero,
+
+14
+00:00:55,921 --> 00:00:57,681
+a hundred times a second.
+
+15
+00:00:57,961 --> 00:01:00,102
+A three-phase bridge has six diodes.
+
+16
+00:01:00,102 --> 00:01:03,907
+Its voltage never dips below about eighty
+seven percent of peak.
+
+17
+00:01:04,187 --> 00:01:09,163
+Every amp passes through two diodes. Each
+one drops about one volt.
+
+18
+00:01:09,443 --> 00:01:14,745
+At twenty amps, that's about forty watts
+of heat. Mount the bridge on a heat sink.
+
+19
+00:01:15,845 --> 00:01:21,057
+Three-phase saves copper over single
+phase. For the same power, voltage,
+
+20
+00:01:21,057 --> 00:01:24,604
+distance and loss, it needs about three
+quarters.
+
+21
+00:01:24,884 --> 00:01:28,296
+On a long run, some builders send
+three-phase down the hill,
+
+22
+00:01:28,296 --> 00:01:29,945
+and rectify near the battery.
+
+23
+00:01:31,045 --> 00:01:37,411
+Speed sets the voltage. With no load, the
+turbine races, and the voltage climbs.
+
+24
+00:01:37,691 --> 00:01:41,917
+So a hydro generator never runs without a
+load. Without one,
+
+25
+00:01:41,917 --> 00:01:44,524
+it overspeeds and the voltage spikes.
+
+26
+00:01:44,804 --> 00:01:50,197
+Above fifty volts, AC can give a dangerous
+shock, and wet makes it worse.
+
+27
+00:01:50,197 --> 00:01:55,516
+Shut the water off, then isolate the
+power. Use a qualified electrician.
+
+28
+00:01:57,316 --> 00:02:03,901
+Remember. A magnet makes AC. Three phases
+run smooth. Six diodes make DC,
+
+29
+00:02:03,901 --> 00:02:05,795
+and need a heat sink.
+
+30
+00:02:06,895 --> 00:02:10,796
+Next: dump loads, and diversion control.

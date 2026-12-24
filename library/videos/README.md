@@ -74,11 +74,11 @@ changed. Licences checked on YouTube on 19 Nov 2026.
 Short explainers made for The First Book live in `originals/`. They are our
 own work, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 credited to The First Book / galasfoundry. Episodes 001 to 003 were
-fact-checked by Murder, and episode 004 by Blackbird, before they went into
+fact-checked by Murder, and later episodes by Blackbird, before they went into
 the library.
 
 The sidecars and subtitles are in git. The video files are not.
-Episodes 001 to 012 are about 5 to 9 MB each at 720p (see `originals/README.md`).
+Episodes 001 to 044 are about 5 to 9 MB each at 720p (see `originals/README.md`).
 Download library fetches them from the `episodes-v1` release. To place a
 file by hand:
 
