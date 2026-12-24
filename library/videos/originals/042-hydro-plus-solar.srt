@@ -1,0 +1,143 @@
+1
+00:00:00,500 --> 00:00:03,735
+Hydro plus solar. Covering the summer low.
+
+2
+00:00:04,535 --> 00:00:06,616
+Building on episode thirty eight.
+
+3
+00:00:06,896 --> 00:00:09,731
+Our winter stream makes two hundred and
+twenty watts,
+
+4
+00:00:09,731 --> 00:00:11,924
+or five point three kilowatt hours a day.
+
+5
+00:00:12,204 --> 00:00:17,324
+In dry summer spells, flow drops toward
+Q95, the usual hands-off flow,
+
+6
+00:00:17,324 --> 00:00:19,591
+cutting or stopping the intake.
+
+7
+00:00:19,871 --> 00:00:22,332
+Sunshine flips that. In northern England,
+
+8
+00:00:22,332 --> 00:00:26,294
+one kilowatt peak makes under one kilowatt
+hour a day in December,
+
+9
+00:00:26,294 --> 00:00:27,735
+and nearly four in June.
+
+10
+00:00:28,835 --> 00:00:34,090
+Matching five point three kilowatt hours
+in December on solar alone takes roughly
+six kilowatt peak.
+
+11
+00:00:34,370 --> 00:00:37,535
+Pair the stream with one point five
+kilowatt peak instead,
+
+12
+00:00:37,535 --> 00:00:40,154
+making over five kilowatt hours a day in
+summer.
+
+13
+00:00:40,434 --> 00:00:44,357
+Your battery bank shrinks too. Winter
+hydro runs all night,
+
+14
+00:00:44,357 --> 00:00:46,219
+and summer nights are short.
+
+15
+00:00:46,499 --> 00:00:50,722
+Size storage for one or two days, instead
+of four dark winter days.
+
+16
+00:00:51,822 --> 00:00:56,071
+Connect both sources to one battery bus
+through separate controllers.
+
+17
+00:00:56,071 --> 00:00:57,056
+Never share one.
+
+18
+00:00:57,336 --> 00:00:59,908
+Solar uses MPPT and tapers cleanly.
+
+19
+00:00:59,908 --> 00:01:05,348
+Hydro uses a diversion controller and dump
+load so the wheel stays loaded.
+
+20
+00:01:05,628 --> 00:01:08,859
+Set solar absorb slightly below hydro
+diversion,
+
+21
+00:01:08,859 --> 00:01:14,110
+around half a volt lower on forty eight
+volts, with float voltage lower still.
+
+22
+00:01:14,390 --> 00:01:18,946
+Solar then backs off first, so the dump
+load burns only stream power.
+
+23
+00:01:18,946 --> 00:01:20,927
+Fuse every feed at the busbar.
+
+24
+00:01:22,027 --> 00:01:26,193
+A hydro generator never runs without a
+load. Without one,
+
+25
+00:01:26,193 --> 00:01:28,605
+it overspeeds and voltage spikes.
+
+26
+00:01:28,885 --> 00:01:31,216
+Solar panels stay live in daylight.
+
+27
+00:01:31,216 --> 00:01:35,146
+Cover them and open the DC isolator before
+touching cables.
+
+28
+00:01:35,426 --> 00:01:39,783
+Shut water and power off before wiring,
+and use a qualified electrician.
+
+29
+00:01:41,583 --> 00:01:47,152
+Remember. Winter stream, summer solar, and
+solar setpoints below the hydro dump.
+
+30
+00:01:47,432 --> 00:01:53,246
+Opposite seasons, smaller battery bank.
+Steady year-round power, off the grid.
+
+31
+00:01:54,346 --> 00:02:00,488
+Next: a twenty four hour budget. Stream,
+battery and dish, worked out.

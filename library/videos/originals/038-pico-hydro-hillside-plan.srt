@@ -1,0 +1,145 @@
+1
+00:00:00,500 --> 00:00:04,253
+Putting it together. A pico-hydro plan for
+a hillside.
+
+2
+00:00:05,053 --> 00:00:08,538
+Building on episode thirty four, and the
+stream branch.
+
+3
+00:00:08,818 --> 00:00:10,283
+Skip phone GPS for head.
+
+4
+00:00:10,283 --> 00:00:14,982
+A water-filled hose and pressure gauge
+read one bar per ten point two metres.
+
+5
+00:00:15,262 --> 00:00:19,719
+Time a bucket for flow, in dry weather
+too, leaving the river its hands-off flow.
+
+6
+00:00:19,999 --> 00:00:24,097
+Nine metres net at five litres a second
+gives two hundred and twenty watts.
+
+7
+00:00:25,197 --> 00:00:27,063
+Paper comes before spades.
+
+8
+00:00:27,343 --> 00:00:31,467
+Five litres a second is four hundred and
+thirty two cubic metres a day,
+
+9
+00:00:31,467 --> 00:00:33,673
+over twenty times England's threshold.
+
+10
+00:00:33,953 --> 00:00:34,927
+Get abstraction,
+
+11
+00:00:34,927 --> 00:00:40,039
+impounding and flood permits from the
+Environment Agency or Natural Resources
+Wales,
+
+12
+00:00:40,039 --> 00:00:41,864
+and planning from the council.
+
+13
+00:00:42,144 --> 00:00:44,069
+Allow months before buying pipe.
+
+14
+00:00:45,169 --> 00:00:47,363
+Match every part to the stream.
+
+15
+00:00:47,643 --> 00:00:53,411
+At the top, screened intake, settling box,
+buried eighty five millimetre pipe,
+
+16
+00:00:53,411 --> 00:00:54,668
+and a slow valve.
+
+17
+00:00:54,948 --> 00:01:01,124
+Next, a Pelton or Turgo above flood level,
+wired at forty eight volts or higher AC.
+
+18
+00:01:01,404 --> 00:01:05,891
+Indoors, a Class T fuse at the battery
+post, diversion controller,
+
+19
+00:01:05,891 --> 00:01:08,678
+and dump load at least half as big again.
+
+20
+00:01:09,778 --> 00:01:15,545
+Never open water onto an unbraked turbine.
+Runaway voltage jumps two to three times.
+
+21
+00:01:15,825 --> 00:01:22,217
+Build backwards. First, wire and test
+earthing, fuses, battery,
+
+22
+00:01:22,217 --> 00:01:24,754
+controller and dump load.
+
+23
+00:01:25,034 --> 00:01:28,908
+Second, bolt the turbine above flood level
+and run the cable.
+
+24
+00:01:29,188 --> 00:01:33,715
+Last, bury and test the pipe, then open
+the valve slowly under load.
+
+25
+00:01:34,815 --> 00:01:38,520
+Never dig or dam a watercourse without
+permits and land rights.
+
+26
+00:01:38,800 --> 00:01:45,055
+Wire fuses, controller and dump load
+before opening water, and close valves
+slowly.
+
+27
+00:01:45,335 --> 00:01:50,047
+Shut water and power off before wiring,
+and use a qualified electrician.
+
+28
+00:01:51,847 --> 00:01:57,145
+Remember. Survey first, permits second,
+build backwards from the load.
+
+29
+00:01:57,425 --> 00:02:02,431
+Two hundred and twenty watts non-stop is
+over five kilowatt hours a day. Quiet,
+
+30
+00:02:02,431 --> 00:02:03,698
+steady winter power.
+
+31
+00:02:04,798 --> 00:02:08,592
+Next: hydro plus solar, covering the
+summer low.

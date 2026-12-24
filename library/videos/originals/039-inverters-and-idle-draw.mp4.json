@@ -1,0 +1,33 @@
+{
+  "file": "originals/039-inverters-and-idle-draw.mp4",
+  "title": "Inverters: pure sine, idle draw, and when to stay DC",
+  "topic": "power",
+  "tags": [
+    "inverter",
+    "pure-sine",
+    "modified-sine",
+    "idle-draw",
+    "tare-loss",
+    "efficiency",
+    "dc",
+    "double-conversion",
+    "surge",
+    "batteries",
+    "first-book-originals"
+  ],
+  "duration_s": 122.8,
+  "description": "An original animated explainer in the batteries and inverters branch (C19). Modified sine inverters output a stepped square wave rich in odd harmonics (~29% theoretical minimum THD for a 3-level wave; ~31% at 120° pulse width), overheating induction motors and humming transformer chargers; pure sine gives a smooth 50 Hz wave. Every inverter burns idle power with nothing plugged in: a 3,000 VA unit idling near 20 W costs 480 Wh (nearly 0.5 kWh) a day—almost half the usable energy of a 12 V 100 Ah LiFePO4 battery (~1.02 kWh at 80% DoD, ep 011). A right-sized 500 VA unit (e.g. Victron Phoenix 12/500) idles at 7 W (168 Wh/day), or 1 W in ECO search mode, though search pulses every few seconds and will not wake for tiny loads. Peak 90–95% datasheet efficiency collapses at light loads: a 20 W router on a 20 W idle inverter draws ~42 W from the battery (< 50% efficient), and DC-to-AC-to-DC bricks convert twice. Keeping 24/7 electronics on native DC via a buck/boost converter stays around 90–95% with near-zero idle loss; switch the inverter on only for genuine 230 V loads and size for 3–6× motor start surges. A 2 kW load on 12 V pulls ~185 A (short heavy cables and a Class T fuse near the battery); never backfeed a wall socket with a double-ended plug; shut power off, earth per ep 035, and use a qualified electrician for fixed 230 V wiring.",
+  "source": "The First Book / galasfoundry (First Book Originals #039, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Inverters: pure sine, idle draw, and when to stay DC” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "039-inverters-and-idle-draw.srt",
+  "episode": "039",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "039-inverters-and-idle-draw.notes.md",
+  "branch": "batteries",
+  "parent_episode": "035",
+  "id": "039-inverters-and-idle-draw"
+}

@@ -1,0 +1,146 @@
+1
+00:00:00,500 --> 00:00:05,474
+Floods, ice and debris. A hydro system in
+winter.
+
+2
+00:00:06,574 --> 00:00:11,308
+Building on episode twenty four. Winter is
+when streams do the most damage.
+
+3
+00:00:11,588 --> 00:00:18,086
+Ice first. Episode seven's pipe: eighty
+five millimetre bore, five litres a
+second,
+
+4
+00:00:18,086 --> 00:00:19,416
+a hundred metres.
+
+5
+00:00:19,696 --> 00:00:22,219
+The water gets through in about two
+minutes.
+
+6
+00:00:22,219 --> 00:00:25,143
+A hard frost cools it by about a tenth of
+a degree.
+
+7
+00:00:25,423 --> 00:00:29,849
+So a running pipe rarely freezes. A
+stopped one does.
+
+8
+00:00:30,949 --> 00:00:34,416
+Stopped, every metre holds almost six
+litres of water.
+
+9
+00:00:34,696 --> 00:00:38,903
+In a hard frost, an uncovered pipe starts
+freezing within hours,
+
+10
+00:00:38,903 --> 00:00:41,071
+and can be solid in a day or two.
+
+11
+00:00:41,351 --> 00:00:47,183
+Keep it running through a frost. Bury or
+insulate exposed runs. If it must stop,
+
+12
+00:00:47,183 --> 00:00:49,443
+drain it from the lowest point.
+
+13
+00:00:50,543 --> 00:00:55,305
+Now floods. Moving water's force rises
+with the square of its speed.
+
+14
+00:00:55,305 --> 00:00:58,177
+Three times faster, nine times the force.
+
+15
+00:00:58,457 --> 00:01:02,047
+A spate, a sudden flood, rolls stones and
+branches.
+
+16
+00:01:02,047 --> 00:01:05,425
+Put the intake beside the stream, not
+across it,
+
+17
+00:01:05,425 --> 00:01:08,029
+and the turbine above the flood line.
+
+18
+00:01:08,309 --> 00:01:13,490
+Afterwards, expect gravel in the intake
+and leaves on the screen. Less water,
+
+19
+00:01:13,490 --> 00:01:14,230
+less power.
+
+20
+00:01:15,330 --> 00:01:20,259
+Stop the flow in an instant, and the surge
+adds about twenty five metres of head.
+
+21
+00:01:20,259 --> 00:01:22,937
+That's two and a half times normal
+pressure.
+
+22
+00:01:23,217 --> 00:01:28,551
+So close the valve slowly, over half a
+minute or more. The surge stays small.
+
+23
+00:01:28,831 --> 00:01:34,451
+Keep the dump load connected while the
+turbine slows. Then isolate the electrics.
+
+24
+00:01:35,551 --> 00:01:39,513
+A hydro generator never runs without a
+load. Without one,
+
+25
+00:01:39,513 --> 00:01:42,085
+it overspeeds and the voltage spikes.
+
+26
+00:01:42,365 --> 00:01:44,384
+Never wade into a flooded stream.
+
+27
+00:01:44,384 --> 00:01:47,687
+Fifteen centimetres of flood water can
+knock you over.
+
+28
+00:01:47,967 --> 00:01:52,045
+Shut the water off first, and slowly. Then
+isolate the power,
+
+29
+00:01:52,045 --> 00:01:54,184
+and use a qualified electrician.
+
+30
+00:01:55,984 --> 00:02:02,722
+Remember. In frost, keep it flowing. In
+flood, keep out, and close it slowly.
+
+31
+00:02:03,822 --> 00:02:08,615
+Next: the monthly check. Nozzles, screens
+and bearings.

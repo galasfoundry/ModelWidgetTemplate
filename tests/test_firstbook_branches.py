@@ -120,7 +120,7 @@ def test_nest_branches_groups_fundamentals_and_planned_forks():
     micro = fund["episodes"][0]["forks"][0]
     assert micro["parent_episode"] == "001" and "001" in micro["parent_label"]
     assert micro["episodes"] == []
-    water = by_id["water-treatment"]
+    water = by_id["water"]
     assert water["episodes"] == [] and water["parent_episode"] == "008"
     assert "008" in water["parent_label"] and "F6" not in water["parent_label"]
     # A search drops empty planned lanes.
@@ -182,16 +182,57 @@ SHIPPED_EPISODES = {
     "010": ("fundamentals", "005"),
     "011": ("batteries", "010"),
     "012": ("micro-hydro", "009"),
+    "013": ("batteries", "011"),
+    "014": ("micro-hydro", "012"),
+    "015": ("fire", "006"),
+    "016": ("batteries", "013"),
+    "017": ("fire", "015"),
+    "018": ("micro-hydro", "014"),
+    "019": ("batteries", "016"),
+    "020": ("fire", "017"),
+    "021": ("micro-hydro", "018"),
+    "022": ("batteries", "019"),
+    "023": ("fire", "020"),
+    "024": ("micro-hydro", "021"),
+    "025": ("batteries", "022"),
+    "026": ("fire", "023"),
+    "027": ("micro-hydro", "024"),
+    "028": ("batteries", "025"),
+    "029": ("fire", "015"),
+    "030": ("micro-hydro", "027"),
+    "031": ("batteries", "019"),
+    "032": ("fire", "029"),
+    "033": ("water", "008"),
+    "034": ("micro-hydro", "030"),
+    "035": ("batteries", "031"),
+    "036": ("fire", "032"),
+    "037": ("water", "033"),
+    "038": ("micro-hydro", "034"),
+    "039": ("batteries", "035"),
+    "040": ("fire", "036"),
+    "041": ("water", "037"),
+    "042": ("micro-hydro", "038"),
+    "043": ("batteries", "039"),
+    "044": ("fire", "040"),
+}
+
+LANE_EPISODES = {
+    "fundamentals": ["001", "002", "003", "004", "005", "006", "008", "010"],
+    "micro-hydro": ["007", "009", "012", "014", "018", "021", "024", "027", "030", "034", "038", "042"],
+    "batteries": ["011", "013", "016", "019", "022", "025", "028", "031", "035", "039", "043"],
+    "fire": ["015", "017", "020", "023", "026", "029", "032", "036", "040", "044"],
+    "water": ["033", "037", "041"],
 }
 
 
-def test_shipped_manifest_lists_twelve_episodes_with_hashes():
+def test_shipped_manifest_lists_forty_four_episodes_with_hashes():
     path = PROJECT_ROOT / "config" / "library_manifest.json"
     parsed = remote_library.parse_manifest(json.loads(path.read_text(encoding="utf-8")))
     assert parsed["base_url"].rstrip("/") + "/" == EPISODES_URL
-    assert len(parsed["videos"]) == 12
+    assert len(parsed["videos"]) == 44
     episodes = []
     seen_urls = set()
+    seen_files = set()
     for entry in parsed["videos"]:
         branch, parent = SHIPPED_EPISODES[entry["episode"]]
         assert entry["branch"] == branch
@@ -205,6 +246,9 @@ def test_shipped_manifest_lists_twelve_episodes_with_hashes():
         assert "github.com" in entry["url"] and "/originals/" not in entry["url"]
         assert entry["url"] not in seen_urls
         seen_urls.add(entry["url"])
+        name = entry["url"].rsplit("/", 1)[-1]
+        assert name not in seen_files
+        seen_files.add(name)
         episodes.append({
             "episode": entry["episode"],
             "branch": entry["branch"],
@@ -217,20 +261,30 @@ def test_shipped_manifest_lists_twelve_episodes_with_hashes():
     assert set(by_ep) == set(SHIPPED_EPISODES)
     assert by_ep["011"]["title"] == "How a battery stores energy"
     assert by_ep["012"]["title"] == "Choosing a turbine, by head and flow"
+    assert by_ep["013"]["title"] == "Amp-hours, depth of discharge and cycle life"
+    assert by_ep["028"]["title"] == "Charge controllers: PWM, MPPT and hydro diversion"
+    assert by_ep["044"]["title"] == "Rocket stoves and cooking efficiency"
     assert by_ep["011"]["duration_s"] == 130.5
     assert by_ep["012"]["duration_s"] == 125.3
+    assert by_ep["013"]["duration_s"] == 136.9
+    assert by_ep["028"]["duration_s"] == 128.7
+    assert by_ep["044"]["duration_s"] == 116.4
     tree = branches.nest_branches(episodes, branches.load_branch_defs(), keep_empty=True)
     assert [lane["id"] for lane in tree] == ["fundamentals"]
     fund = tree[0]
-    assert [ep["episode"] for ep in fund["episodes"]] == ["001", "002", "003", "004", "005", "006", "008", "010"]
+    assert [ep["episode"] for ep in fund["episodes"]] == LANE_EPISODES["fundamentals"]
     forks = {ep["episode"]: ep["forks"] for ep in fund["episodes"]}
-    assert [ep["episode"] for ep in forks["001"][0]["episodes"]] == ["007", "009", "012"]
+    assert [ep["episode"] for ep in forks["001"][0]["episodes"]] == LANE_EPISODES["micro-hydro"]
     assert forks["001"][0]["id"] == "micro-hydro"
-    assert [ep["episode"] for ep in forks["003"][0]["episodes"]] == ["011"]
+    assert [ep["episode"] for ep in forks["003"][0]["episodes"]] == LANE_EPISODES["batteries"]
     assert forks["003"][0]["id"] == "batteries"
     assert forks["003"][0]["episodes"][0]["parent"] == "010"
-    assert forks["004"][0]["id"] == "fire" and forks["004"][0]["episodes"] == []
-    assert forks["008"][0]["id"] == "water-treatment" and forks["008"][0]["episodes"] == []
+    assert forks["004"][0]["id"] == "fire"
+    assert [ep["episode"] for ep in forks["004"][0]["episodes"]] == LANE_EPISODES["fire"]
+    assert forks["004"][0]["episodes"][0]["parent"] == "006"
+    assert forks["008"][0]["id"] == "water"
+    assert [ep["episode"] for ep in forks["008"][0]["episodes"]] == LANE_EPISODES["water"]
+    assert forks["008"][0]["episodes"][0]["parent"] == "008"
     assert all(ep["duration_s"] > 60 and ep["title"] for ep in episodes)
 
 

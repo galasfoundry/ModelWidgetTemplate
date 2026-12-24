@@ -1,0 +1,143 @@
+1
+00:00:00,500 --> 00:00:05,379
+Salvage turbines. A pump run backwards,
+and scrap alternators.
+
+2
+00:00:06,179 --> 00:00:12,043
+Building on episode twelve. Turbines are
+expensive. Pumps are mass-produced,
+
+3
+00:00:12,043 --> 00:00:13,201
+and everywhere.
+
+4
+00:00:13,481 --> 00:00:18,886
+Run a centrifugal pump backwards, and it's
+a turbine. But it wants more flow,
+
+5
+00:00:18,886 --> 00:00:21,343
+and much more head, than its label.
+
+6
+00:00:21,623 --> 00:00:25,279
+Take a pump rated about four litres a
+second, at twelve metres.
+
+7
+00:00:25,559 --> 00:00:29,337
+As a turbine, about six and a half litres
+a second.
+
+8
+00:00:29,617 --> 00:00:32,675
+And twenty-six metres of head. About
+double.
+
+9
+00:00:32,955 --> 00:00:38,636
+Its own motor, plus capacitors, became the
+generator. About seven hundred watts.
+
+10
+00:00:39,736 --> 00:00:41,670
+A pump has no nozzle to throttle.
+
+11
+00:00:41,950 --> 00:00:45,803
+If the stream drops below its best flow,
+output falls away.
+
+12
+00:00:46,083 --> 00:00:49,668
+So use two smaller pumps, and shut one off
+in a dry spell.
+
+13
+00:00:50,768 --> 00:00:54,758
+A car alternator is the obvious scrap
+generator, and a poor one.
+
+14
+00:00:55,038 --> 00:01:00,044
+It needs about a thousand revs to charge.
+The Pelton turned about five hundred.
+
+15
+00:01:00,324 --> 00:01:05,865
+Its field coil, the electromagnet inside,
+draws two to five amps from the battery.
+
+16
+00:01:06,145 --> 00:01:10,550
+At twelve volts, that's up to sixty watts,
+before any charge.
+
+17
+00:01:10,830 --> 00:01:13,725
+Expect about half your shaft power as
+charge.
+
+18
+00:01:14,825 --> 00:01:21,218
+Better, a direct-drive washing machine
+motor. Permanent magnets, no field to
+feed.
+
+19
+00:01:21,498 --> 00:01:24,411
+Built with no gearbox, it's happy at low
+speed.
+
+20
+00:01:24,691 --> 00:01:29,692
+Rewired, it makes about a hundred and
+fifty watts at a hundred and fifty revs.
+
+21
+00:01:29,972 --> 00:01:33,625
+Small commercial turbines use it, up to
+eighty percent efficient.
+
+22
+00:01:34,725 --> 00:01:40,362
+A magnet generator makes voltage whenever
+it spins. With no load, it races.
+
+23
+00:01:40,362 --> 00:01:42,091
+Its voltage can triple.
+
+24
+00:01:42,371 --> 00:01:46,619
+So a hydro generator never runs without a
+load. Without one,
+
+25
+00:01:46,619 --> 00:01:49,239
+it overspeeds and the voltage spikes.
+
+26
+00:01:49,519 --> 00:01:54,905
+Disconnecting it doesn't stop it. Shut the
+water off, then isolate the power.
+
+27
+00:01:54,905 --> 00:01:56,863
+Use a qualified electrician.
+
+28
+00:01:58,663 --> 00:02:04,434
+Remember. A pump wants more head than its
+label. A magnet beats a field coil.
+
+29
+00:02:04,434 --> 00:02:06,007
+Then match the speed.
+
+30
+00:02:07,107 --> 00:02:13,364
+Next: from spinning magnet to battery. AC,
+DC, and three-phase.

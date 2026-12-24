@@ -5,7 +5,7 @@
     {
       "id": "fundamentals",
       "title": "Fundamentals",
-      "summary": "Energy, power, electricity and fire. Later branches grow off these episodes.",
+      "summary": "Energy, power, electricity, fire, heat, water and food. Later branches grow off these episodes.",
       "parent_episode": null,
       "parent_label": "Starts the trunk",
       "order": 0,
@@ -14,7 +14,7 @@
     {
       "id": "micro-hydro",
       "title": "Micro-hydro",
-      "summary": "Pipe friction, the intake, turbines and dump loads.",
+      "summary": "Pipe friction, the intake, turbines, dump loads, winter care, and a hillside plan.",
       "parent_episode": "001",
       "parent_label": "Branches from 001",
       "order": 1
@@ -22,7 +22,7 @@
     {
       "id": "batteries",
       "title": "Batteries and inverters",
-      "summary": "How a battery stores the watts, fuses and cables, and when to stay on DC. Episode 011 opens this lane. It also uses the energy budget from 002.",
+      "summary": "How a battery stores the watts, bank sizing, fuses and cables, charge controllers, inverters, and running a dish on DC. Episode 011 opens this lane. It also uses the energy budget from 002.",
       "parent_episode": "003",
       "parent_label": "Branches from 003 (and 002)",
       "order": 2
@@ -30,15 +30,15 @@
     {
       "id": "fire",
       "title": "Fire",
-      "summary": "Fire steel, finding dry tinder, stoves and safe indoor heat.",
+      "summary": "Stoves and flues, thermal mass, condensation, safe indoor heat, drying wood, and cooking. Episode 015 opens this lane and builds on 006.",
       "parent_episode": "004",
       "parent_label": "Branches from 004",
       "order": 3
     },
     {
-      "id": "water-treatment",
+      "id": "water",
       "title": "Water treatment",
-      "summary": "Settling, filtration, and making water safe to drink.",
+      "summary": "Settling, filtration, boiling and chlorine, a slow sand filter, and rainwater from roof to tank. Episode 033 opens this lane.",
       "parent_episode": "008",
       "parent_label": "Branches from 008",
       "order": 4

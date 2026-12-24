@@ -95,7 +95,7 @@
       "duration_s": 8.0,
       "level": 0.9
     },
-    "water-treatment": {
+    "water": {
       "label": "Water treatment",
       "character": "Down a fifth, slower and cleaner, more bell, and the third lifted.",
       "transpose": -7,

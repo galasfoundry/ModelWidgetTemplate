@@ -1,0 +1,32 @@
+{
+  "file": "originals/041-rainwater-harvesting-roof-to-tank.mp4",
+  "title": "Rainwater harvesting, roof to tank",
+  "topic": "water",
+  "tags": [
+    "water",
+    "rainwater-harvesting",
+    "catchment",
+    "first-flush",
+    "storage",
+    "roof-materials",
+    "frost-proofing",
+    "private-water-supply",
+    "winter",
+    "first-book-originals"
+  ],
+  "duration_s": 133.8,
+  "description": "An original animated explainer, W3 in the water purification branch, building on episode 037. One millimetre of rain on one square metre of horizontal plan area yields one litre — never measure the sloped roof surface, because a 35° pitch adds 22% area without catching extra vertical rain. Multiply by a runoff coefficient (0.90 for pitched tiles, 0.95 for profiled metal, 0.60 for flat gravel under BS 8515) and a filter efficiency of at least 0.90 (BS EN 16941-1). A 60 m² tiled roof in a 100 mm winter month yields about 4,860 L (roughly 160 L/day), though a two-week freeze yields nothing and sets your minimum storage buffer. Clean rainwater sits near pH 5.6 from dissolved carbon dioxide, making it corrosive to lead flashing, valleys and solder: collect drinking water from slate, tile or coated metal, never from lead, bitumen felt or asbestos cement. Screen gutters with fine stainless mesh and divert the first flush — contaminant load roughly halves with every millimetre diverted (Martinson & Thomas), so diverting 0.5 to 1.0 mm (30 to 60 L on a 60 m² roof) cuts roughly a third to a half of the dirt load, though exposed weep holes freeze in winter. Store in an opaque food-grade tank buried at least 750 mm or kept frost-free, with a calmed bottom inlet, floating intake and screened overflow, and never connect directly to mains water without a Type AA or AB air gap. Roof water carries bird and rodent pathogens and is never potable straight from the tank: filter and disinfect before drinking.",
+  "source": "The First Book / galasfoundry (First Book Originals #041, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Rainwater harvesting, roof to tank” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "041-rainwater-harvesting-roof-to-tank.srt",
+  "episode": "041",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "041-rainwater-harvesting-roof-to-tank.notes.md",
+  "branch": "water",
+  "parent_episode": "037",
+  "id": "041-rainwater-harvesting-roof-to-tank"
+}

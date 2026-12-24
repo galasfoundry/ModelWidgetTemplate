@@ -1,0 +1,32 @@
+{
+  "file": "originals/044-rocket-stoves-cooking-efficiency.mp4",
+  "title": "Rocket stoves and cooking efficiency",
+  "topic": "heat",
+  "tags": [
+    "fire",
+    "rocket-stove",
+    "cooking",
+    "thermal-efficiency",
+    "pot-skirt",
+    "convection",
+    "insulation",
+    "draught",
+    "carbon-monoxide",
+    "first-book-originals"
+  ],
+  "duration_s": 116.4,
+  "description": "An original animated explainer in the fire and heating branch (H10). Heating two litres of 5 °C winter water to 100 °C takes about 795 kJ (221 Wh), which at 4.1 kWh/kg for 20% moisture wood (episode 015) is only 54 g of wood at 100% efficiency. An open three-stone fire delivers roughly 15% thermal efficiency (~360 g of twigs per 2 L boil, or ~5.6 L boiled per kg) because ~85% of the heat escapes sideways into cold air and ground. An L-shaped rocket stove separates clean combustion from heat transfer: a lightweight, insulated chimney riser (perlite, vermiculite, or ceramic fibre—never heavy dense brick, which steals heat before the pot boils) keeps volatiles above ~600 °C (episode 036) and drives steady natural draught, lifting efficiency to around 30% (~180 g per boil). Keeping feed tunnel, burn tunnel, riser bore and under-pot clearance at constant cross-sectional area (for a 100 mm bore, clearance >= D/4 = 25 mm) prevents smoke back-burn. The biggest jump comes from convective heat transfer: wrapping the pot in a metal skirt with a 6 to 8 mm channel gap accelerates hot flue gas across the pot sides, scrubbing the stagnant boundary layer and lifting thermal efficiency toward 45% (~120 g of twigs per 2 L boil, or ~16.7 L per kg—three times an open fire). Outdoors only (CO hazard even on clean burns), on a stable fireproof base, drowned cold after use, following the Countryside Code.",
+  "source": "The First Book / galasfoundry (First Book Originals #044, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Rocket stoves and cooking efficiency” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "044-rocket-stoves-cooking-efficiency.srt",
+  "episode": "044",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "044-rocket-stoves-cooking-efficiency.notes.md",
+  "branch": "fire",
+  "parent_episode": "040",
+  "id": "044-rocket-stoves-cooking-efficiency"
+}

@@ -1,0 +1,33 @@
+{
+  "file": "originals/037-slow-sand-filter.mp4",
+  "title": "The slow sand filter",
+  "topic": "water",
+  "tags": [
+    "water",
+    "purification",
+    "slow-sand-filter",
+    "schmutzdecke",
+    "biofilm",
+    "filtration",
+    "viscosity",
+    "winter",
+    "disinfection",
+    "private-water-supply",
+    "first-book-originals"
+  ],
+  "duration_s": 125.9,
+  "description": "An original animated explainer, W2 in the water purification branch, building on episode 033. A slow sand filter is not a sieve: pores between fine sharp sand grains (0.15 to 0.35 mm) are tens of microns wide, far bigger than bacteria or parasites. The real work is done by a living biological layer in the top centimetre, the schmutzdecke, where microbes and protozoa trap and eat pathogens as water creeps past. Design flow is 0.1 to 0.2 m/h (100 to 200 L/h per m²): the top of a 200-litre drum (about 0.25 m²) would pass 25 L/h at the low rate, or 600 L/day, while pushing it faster washes pathogens through. Because it is alive, a new bed needs 2 to 4 weeks to ripen, and winter water hits twice: microbial activity drops below 5 °C, and water at 5 °C is about 50% more viscous than at 20 °C, cutting flow by a third. Settle muddy water before it enters (< 10 NTU), keep flow steady for oxygen, and when it clogs, drain just below the surface and scrape off only the top 1 to 2 cm instead of backwashing. A mature bed removes 99% or more of bacteria, and often of parasites, but virus removal is lower and cold water reduces performance: never add chlorine before the sand, keep it frost-free, and always disinfect the clear outlet water with chlorine or a rolling boil.",
+  "source": "The First Book / galasfoundry (First Book Originals #037, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“The slow sand filter” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "037-slow-sand-filter.srt",
+  "episode": "037",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "037-slow-sand-filter.notes.md",
+  "branch": "water",
+  "parent_episode": "033",
+  "id": "037-slow-sand-filter"
+}
