@@ -1,0 +1,149 @@
+1
+00:00:00,500 --> 00:00:02,418
+Fault-finding with a multimeter.
+
+2
+00:00:03,518 --> 00:00:05,907
+After episode thirty's bad joint.
+
+3
+00:00:06,187 --> 00:00:09,482
+One meter, three jobs, each with its own
+rule.
+
+4
+00:00:09,762 --> 00:00:11,631
+Volts, on a live circuit.
+
+5
+00:00:11,911 --> 00:00:15,679
+Continuity and ohms, on a dead one only.
+
+6
+00:00:15,959 --> 00:00:17,921
+Amps, in series, or with a clamp.
+
+7
+00:00:19,021 --> 00:00:23,124
+The continuity beep finds broken wires and
+blown fuses.
+
+8
+00:00:23,404 --> 00:00:26,434
+But it sounds at anything under twenty to
+seventy ohms.
+
+9
+00:00:26,714 --> 00:00:31,985
+Episode thirty's bad joint, just one
+thousandth of an ohm, still beeps.
+
+10
+00:00:32,265 --> 00:00:35,372
+And the ohms range reads only to a tenth
+of an ohm.
+
+11
+00:00:36,472 --> 00:00:39,977
+To grade a joint, measure volts across it,
+under load.
+
+12
+00:00:40,257 --> 00:00:44,208
+At a hundred and forty amps, it drops
+about a seventh of a volt.
+
+13
+00:00:44,488 --> 00:00:46,482
+The millivolt range shows that clearly.
+
+14
+00:00:46,762 --> 00:00:50,844
+Step along positive, then negative. The
+high reading is the fault.
+
+15
+00:00:51,944 --> 00:00:56,311
+Episode eighteen's rectifier gets the
+diode test, power off.
+
+16
+00:00:56,591 --> 00:01:02,021
+On diode test, a good diode reads about
+half a volt to eight tenths, one way.
+
+17
+00:01:02,301 --> 00:01:04,891
+Reversed, it reads OL, for open.
+
+18
+00:01:05,171 --> 00:01:07,239
+Near zero both ways means shorted.
+
+19
+00:01:08,339 --> 00:01:11,572
+On amps, the meter is almost a short
+circuit.
+
+20
+00:01:11,852 --> 00:01:15,351
+Probe a battery like that, and over a
+hundred amps can flow.
+
+21
+00:01:15,631 --> 00:01:19,773
+That's more than a small glass fuse is
+rated to break, so it can arc.
+
+22
+00:01:20,053 --> 00:01:24,539
+Good meters carry sand-filled fuses, rated
+to break seventeen thousand amps.
+
+23
+00:01:24,819 --> 00:01:28,625
+Better, use a DC clamp. Zero it, clamp one
+cable.
+
+24
+00:01:29,725 --> 00:01:33,538
+A hydro generator never runs without a
+load. Without one,
+
+25
+00:01:33,538 --> 00:01:35,946
+it overspeeds and the voltage soars.
+
+26
+00:01:36,226 --> 00:01:40,029
+Use a meter rated CAT III, with shrouded
+probe tips.
+
+27
+00:01:40,309 --> 00:01:44,850
+For ohms, continuity or diode test, shut
+the water off slowly.
+
+28
+00:01:44,850 --> 00:01:48,731
+Switch the inverter off, then pull the
+battery fuses.
+
+29
+00:01:49,011 --> 00:01:52,368
+Meter on volts, never on amps, across a
+battery.
+
+30
+00:01:52,648 --> 00:01:55,123
+Use a qualified electrician for wiring.
+
+31
+00:01:56,923 --> 00:02:02,278
+Remember. The beep finds breaks. Volt drop
+finds bad joints.
+
+32
+00:02:03,378 --> 00:02:08,269
+Next: putting it together. A pico-hydro
+plan for a hillside.

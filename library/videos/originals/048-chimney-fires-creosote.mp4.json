@@ -1,0 +1,33 @@
+{
+  "file": "originals/048-chimney-fires-creosote.mp4",
+  "title": "Chimney fires and creosote",
+  "topic": "heat",
+  "tags": [
+    "fire",
+    "chimney",
+    "creosote",
+    "flue",
+    "condensation",
+    "sweeping",
+    "chimney-fire",
+    "wet-wood",
+    "slumbering",
+    "safety",
+    "first-book-originals"
+  ],
+  "duration_s": 117.7,
+  "description": "An original animated explainer in the fire and heating branch (H11). Creosote is condensed smoke: tar vapour, acids and water condensing where the flue wall drops below about 121 °C (250 °F), and landing as thick, sticky tar below about 65 °C (150 °F). It forms as crusty flakes, sticky drips or a hard shiny glaze, all combustible. Three things cool a flue: wet wood (a 10 kg load at 20% moisture carries 2 L of water; the same dry wood at 35% carries 4.3 L, and boiling off the extra 2.3 L takes about 1.7 kWh from the fire), an oversized flue (a 150 mm stove outlet on a 200 mm flue gives 1.78 times the area, so the gas moves at 0.56 times the speed), and slumbering with the air shut down. Fixes: dry wood, an insulated liner, brisk burning after slow spells, and sweeping at least twice a year for wood (HETAS), up to four times a year when in use (fire and rescue service guidance). If a chimney fire starts (it can exceed 1,000 °C): call 999, shut a stove's air vents and dampers, never pour water into a stove, move furniture away, feel the chimney breast in every room, get everyone out, and have the chimney inspected before relighting.",
+  "source": "The First Book / galasfoundry (First Book Originals #048, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Chimney fires and creosote” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "048-chimney-fires-creosote.srt",
+  "episode": "048",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "048-chimney-fires-creosote.notes.md",
+  "branch": "fire",
+  "parent_episode": "044",
+  "id": "048-chimney-fires-creosote"
+}

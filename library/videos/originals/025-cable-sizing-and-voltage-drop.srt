@@ -1,0 +1,134 @@
+1
+00:00:00,500 --> 00:00:02,464
+Cable sizing and voltage drop.
+
+2
+00:00:03,264 --> 00:00:07,535
+Building on episode twenty-two. A cable
+must pass two tests.
+
+3
+00:00:07,815 --> 00:00:12,873
+First, heat. It must carry more than its
+fuse, without cooking.
+
+4
+00:00:13,153 --> 00:00:19,053
+Second, drop. The voltage it loses on the
+way must stay small. About three percent,
+
+5
+00:00:19,053 --> 00:00:20,901
+for anything that matters.
+
+6
+00:00:21,181 --> 00:00:27,883
+On a short, fat run, heat decides. On a
+long, thin run, drop decides.
+
+7
+00:00:29,083 --> 00:00:31,423
+Copper's resistance is simple to work out.
+
+8
+00:00:31,703 --> 00:00:35,802
+One metre of one square millimetre cable
+is about seventeen milliohms.
+
+9
+00:00:36,082 --> 00:00:41,561
+Double the area, and that halves. Double
+the length, and it doubles.
+
+10
+00:00:41,841 --> 00:00:46,168
+Then count the length there and back. The
+current needs both wires.
+
+11
+00:00:47,368 --> 00:00:52,455
+Take episode twenty-two's inverter, fused
+at a hundred and seventy five amps.
+
+12
+00:00:52,735 --> 00:00:57,026
+The battery sits a metre and a half away.
+That's three metres of copper.
+
+13
+00:00:57,306 --> 00:01:01,047
+Seventy square millimetre cable loses
+about a tenth of a volt,
+
+14
+00:01:01,047 --> 00:01:02,736
+at a hundred and forty amps.
+
+15
+00:01:03,016 --> 00:01:06,895
+That's about one percent. So heat sets the
+size.
+
+16
+00:01:08,095 --> 00:01:10,894
+Now a turbine, fifty metres from the
+house.
+
+17
+00:01:11,174 --> 00:01:16,088
+To land two hundred and twenty watts at a
+twelve volt battery takes about seventeen
+amps.
+
+18
+00:01:16,368 --> 00:01:20,402
+A hundred metres of six square millimetre
+cable is about three tenths of an ohm.
+
+19
+00:01:20,682 --> 00:01:25,246
+It drops about five volts. It burns about
+eighty five watts.
+
+20
+00:01:25,526 --> 00:01:29,933
+Send it at forty eight volts instead. A
+quarter of the current.
+
+21
+00:01:29,933 --> 00:01:31,611
+A sixteenth of the loss.
+
+22
+00:01:32,811 --> 00:01:34,621
+A bad crimp is a hidden heater.
+
+23
+00:01:34,901 --> 00:01:39,466
+One milliohm, at a hundred and forty amps,
+makes twenty watts.
+
+24
+00:01:39,746 --> 00:01:45,240
+A turbine must never run without a load.
+If that long cable fails, shut the water.
+
+25
+00:01:45,520 --> 00:01:50,239
+Before any wiring, turn the water off.
+Then isolate the power.
+
+26
+00:01:50,519 --> 00:01:52,725
+Have a qualified electrician check the
+job.
+
+27
+00:01:54,525 --> 00:01:59,179
+Size it for heat. Check it for drop. Count
+both wires.
+
+28
+00:02:00,279 --> 00:02:04,377
+Next: charge controllers, and which one
+suits a stream.

@@ -1,0 +1,32 @@
+{
+  "file": "originals/045-chlorine-disinfection-dose-contact.mp4",
+  "title": "Chlorine disinfection, dose and contact time",
+  "topic": "water",
+  "tags": [
+    "water",
+    "chlorine",
+    "disinfection",
+    "ct-value",
+    "bleach",
+    "sodium-hypochlorite",
+    "ph",
+    "turbidity",
+    "winter",
+    "first-book-originals"
+  ],
+  "duration_s": 123.5,
+  "description": "An original animated explainer in the water purification branch (W4), building on episode 041. Chlorine does not disinfect evenly: silt, organic matter and ammonia consume it first (chlorine demand), and ammonia forms weaker combined chloramines. Only the leftover free chlorine kills microbes reliably; WHO guidelines target 0.2 to 0.5 mg/L free residual after contact (and below the 5 mg/L health guideline), after filtering water below 5 NTU (ideally below 1 NTU). Disinfection follows the CT rule — free chlorine concentration (mg/L) times contact time (minutes). Cold winter water slows chemistry sharply: US EPA CT tables require 8 mg·min/L for 4-log virus kill at 5 °C versus 3 at 20 °C, and 149 mg·min/L for 3-log Giardia inactivation at 5 °C, pH 7.0 and 1.0 mg/L free chlorine (nearly two and a half hours). High pH blunts bleach because neutral hypochlorous acid (HOCl, ~80× more potent against E. coli) dissociates into the hypochlorite ion (OCl⁻) near pH 7.5; at 5 °C, moving from pH 7.0 to pH 8.0 pushes Giardia's CT from 149 to 216 mg·min/L (+45%). For plain, unscented 5% sodium hypochlorite (~50 mg/mL), 0.1 mL (roughly two drops) per litre gives a ~5 mg/L starting dose (CDC clear-water guide); UK thin bleach varies (some supermarket thin bleach is only ~1%), so always check the label, double the dose and extend contact to at least two hours in cold water, and store fresh bleach cool and dark. Never mix bleach with acid (chlorine gas) or ammonia (chloramines), and remember chlorine barely touches Cryptosporidium or chemical pollutants (filter first or boil as in 033).",
+  "source": "The First Book / galasfoundry (First Book Originals #045, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Chlorine disinfection, dose and contact time” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "045-chlorine-disinfection-dose-contact.srt",
+  "episode": "045",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "045-chlorine-disinfection-dose-contact.notes.md",
+  "branch": "water",
+  "parent_episode": "041",
+  "id": "045-chlorine-disinfection-dose-contact"
+}

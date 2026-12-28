@@ -1,0 +1,31 @@
+{
+  "file": "originals/046-24-hour-budget-stream-battery-dish.mp4",
+  "title": "A 24-hour budget: stream, battery and dish",
+  "topic": "power",
+  "tags": [
+    "budget",
+    "micro-hydro",
+    "batteries",
+    "starlink",
+    "dc",
+    "dump-load",
+    "hot-water",
+    "off-grid",
+    "first-book-originals"
+  ],
+  "duration_s": 116.8,
+  "description": "An original animated explainer, C21 in the micro-hydro branch, building directly on episode 042 (and tying together 002, 011, 013, 021, 022, 024, 025, 038, 039 and 043). The reference hillside stream (9 m net head, 5 L/s, 50% efficiency) delivers about 220 W continuously, or 5.3 kWh/day. Unlike solar, any steady load below 220 W runs straight from the DC bus, skipping the battery and avoiding its ~8% round-trip loss; the battery only bridges short peaks above 220 W and intake outages. A realistic winter DC-first cabin ledger totals 1.8 kWh/day (75 W average): a Starlink Mini on native DC (30 W × 24 h = 720 Wh), a DC compressor fridge (360 Wh) plus LED lighting (160 Wh), and laptop/USB-C charging (240 Wh) plus controls, water pump and brief AC peaks with the inverter switched off when idle (320 Wh). That leaves 3.5 kWh/day of surplus diverted into a vented hot-water tank, heating roughly 60 L of 10 °C water by 50 K to 60 °C (stored ≥ 60 °C per 024) every day. By contrast, a Standard dish on a 20 W-idle inverter (2.6 kWh/day) plus three hours of a 1 kW electric heater (3.0 kWh) blows the entire stream into deficit. One 51.2 V 100 Ah LiFePO4 pack (5.12 kWh nominal, 4.1 kWh usable at 80% DoD) covers surges (e.g. an 800 W AC kettle draws ~890 W DC at 90% inverter efficiency, or ~670 W net / ~13 A at 51.2 V from the battery) and gives over two days of outage autonomy, stretching near three days if the dish moves to a 12-hour timer (1.44 kWh/day). Keep the dump load live and never run a water element dry, fuse every feed at the busbar with cables sized for peak surge, close the water valve slowly and isolate power before wiring, and use a qualified electrician (BS 7671).",
+  "source": "The First Book / galasfoundry (First Book Originals #046, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“A 24-hour budget: stream, battery and dish” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "046-24-hour-budget-stream-battery-dish.srt",
+  "episode": "046",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "046-24-hour-budget-stream-battery-dish.notes.md",
+  "branch": "micro-hydro",
+  "parent_episode": "042",
+  "id": "046-24-hour-budget-stream-battery-dish"
+}

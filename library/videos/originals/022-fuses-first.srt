@@ -1,0 +1,148 @@
+1
+00:00:00,500 --> 00:00:04,216
+Fuses first: short circuits and fault
+current.
+
+2
+00:00:05,016 --> 00:00:10,020
+Building on episode nineteen. Every
+battery has some internal resistance.
+
+3
+00:00:10,300 --> 00:00:15,206
+One lithium battery lists seven milliohms.
+Each is a thousandth of an ohm.
+
+4
+00:00:15,486 --> 00:00:19,300
+By Ohm's law, a short circuit draws about
+eighteen hundred amps.
+
+5
+00:00:19,580 --> 00:00:23,706
+Boating standards assume five thousand,
+for every hundred amp-hours.
+
+6
+00:00:23,986 --> 00:00:26,803
+Four batteries in parallel could reach
+twenty thousand.
+
+7
+00:00:28,003 --> 00:00:30,752
+A fuse protects the cable, not the gadget.
+
+8
+00:00:31,032 --> 00:00:34,902
+It goes in the positive cable, as close to
+the battery as possible.
+
+9
+00:00:35,182 --> 00:00:38,310
+Boating standards say within about
+eighteen centimetres.
+
+10
+00:00:38,590 --> 00:00:41,403
+Every cable leaving the battery gets its
+own fuse.
+
+11
+00:00:42,603 --> 00:00:48,062
+The amp rating. Above the steady load.
+Below what the cable can carry.
+
+12
+00:00:48,342 --> 00:00:51,548
+Take episode nineteen's twelve hundred
+watt inverter.
+
+13
+00:00:51,828 --> 00:00:55,734
+Near a flat battery, it draws about a
+hundred and forty amps.
+
+14
+00:00:56,014 --> 00:00:59,469
+Then add a quarter, for a load that runs
+for hours.
+
+15
+00:00:59,469 --> 00:01:02,381
+Fuse it at a hundred and seventy five
+amps.
+
+16
+00:01:03,581 --> 00:01:07,204
+A fuse has a second number. Its
+interrupting rating.
+
+17
+00:01:07,484 --> 00:01:09,507
+The biggest fault it can safely break.
+
+18
+00:01:09,787 --> 00:01:12,509
+Above it, an arc can bridge the gap.
+
+19
+00:01:12,789 --> 00:01:17,104
+Common ANL fuses break six thousand amps,
+at up to thirty-two volts.
+
+20
+00:01:17,384 --> 00:01:22,148
+Class T fuses break twenty thousand, at up
+to a hundred and twenty-five volts.
+
+21
+00:01:22,428 --> 00:01:25,571
+On a lithium bank, Class T is the safe
+choice.
+
+22
+00:01:26,771 --> 00:01:31,661
+Never test anything by shorting a battery.
+A dropped spanner can melt,
+
+23
+00:01:31,661 --> 00:01:33,198
+or spark an explosion.
+
+24
+00:01:33,478 --> 00:01:37,391
+If the fuse blows, a hydro turbine loses
+its battery.
+
+25
+00:01:37,391 --> 00:01:40,050
+Its dump load needs its own control.
+
+26
+00:01:40,330 --> 00:01:43,001
+A turbine must never run without a dump
+load.
+
+27
+00:01:43,281 --> 00:01:48,158
+Before any wiring, turn the water off.
+Then isolate the power.
+
+28
+00:01:48,438 --> 00:01:52,381
+Use insulated tools. Take off rings and
+watches.
+
+29
+00:01:52,661 --> 00:01:54,911
+Have a qualified electrician check the
+job.
+
+30
+00:01:56,711 --> 00:02:01,591
+Size it to the cable. Place it at the
+battery. Rate it for the fault.
+
+31
+00:02:02,691 --> 00:02:05,704
+Next: cable sizing, and voltage drop.

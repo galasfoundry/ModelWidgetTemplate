@@ -1,0 +1,148 @@
+1
+00:00:00,500 --> 00:00:03,742
+Surplus heat. Putting the dump load to
+work.
+
+2
+00:00:04,542 --> 00:00:09,685
+Building on episode twenty one. The
+turbine makes two hundred and twenty
+watts,
+
+3
+00:00:09,685 --> 00:00:10,206
+all day.
+
+4
+00:00:10,486 --> 00:00:16,816
+That's about five kilowatt hours. The
+house takes about one. The rest, about
+four,
+
+5
+00:00:16,816 --> 00:00:18,514
+goes to the dump load.
+
+6
+00:00:19,614 --> 00:00:23,515
+Water first. It stores the heat, and you
+use it.
+
+7
+00:00:23,795 --> 00:00:27,476
+Heating a litre of water by one degree
+takes just over a watt hour.
+
+8
+00:00:27,756 --> 00:00:32,937
+So four kilowatt hours heats about seventy
+litres, from ten degrees to sixty,
+
+9
+00:00:32,937 --> 00:00:33,610
+every day.
+
+10
+00:00:33,890 --> 00:00:39,022
+Put the tank in the heated space. Its
+losses then heat the room, not a shed.
+
+11
+00:00:40,122 --> 00:00:43,692
+Here's the trap. A hot tank can't refuse
+the heat.
+
+12
+00:00:43,972 --> 00:00:48,750
+With nothing drawn, a hundred litre tank
+reaches sixty in about a day and a half.
+
+13
+00:00:48,750 --> 00:00:50,284
+Then it heads for boiling.
+
+14
+00:00:50,564 --> 00:00:53,909
+Never switch the element with an ordinary
+thermostat.
+
+15
+00:00:53,909 --> 00:00:58,074
+Direct current sparks across its contacts.
+The dump load vanishes,
+
+16
+00:00:58,074 --> 00:00:59,841
+and the battery overcharges.
+
+17
+00:01:00,121 --> 00:01:04,737
+Instead, let the tank thermostat drive a
+relay rated for direct current.
+
+18
+00:01:04,737 --> 00:01:08,520
+It moves the output to an air heater,
+sized for full power.
+
+19
+00:01:09,620 --> 00:01:12,512
+Choose an element rated above your highest
+battery voltage.
+
+20
+00:01:12,792 --> 00:01:17,995
+A twenty four volt element on a twelve
+volt bank gives about two fifths of its
+label,
+
+21
+00:01:17,995 --> 00:01:18,852
+and runs cool.
+
+22
+00:01:19,952 --> 00:01:22,916
+Store hot water at sixty degrees or above.
+
+23
+00:01:22,916 --> 00:01:25,951
+Legionella bacteria grow in lukewarm
+water.
+
+24
+00:01:26,231 --> 00:01:30,842
+But sixty degrees also burns. Fit a mixing
+valve at the tap.
+
+25
+00:01:31,942 --> 00:01:36,008
+A hydro generator never runs without a
+load. Without one,
+
+26
+00:01:36,008 --> 00:01:38,648
+it overspeeds and the voltage spikes.
+
+27
+00:01:38,928 --> 00:01:42,488
+Never let the element run dry. Use a
+vented tank.
+
+28
+00:01:42,488 --> 00:01:45,467
+A sealed one needs a qualified installer.
+
+29
+00:01:45,747 --> 00:01:51,253
+Shut the water off first. Then isolate the
+power, and use a qualified electrician.
+
+30
+00:01:53,053 --> 00:01:58,297
+Remember. Water first, air second. The
+heat always has somewhere to go.
+
+31
+00:01:59,397 --> 00:02:05,716
+Next: floods, ice and debris. Protecting a
+hydro system in winter.

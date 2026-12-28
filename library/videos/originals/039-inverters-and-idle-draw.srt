@@ -1,0 +1,133 @@
+1
+00:00:00,500 --> 00:00:04,978
+Episode thirty five covered earthing and
+RCDs on off-grid mains.
+
+2
+00:00:05,258 --> 00:00:09,328
+Now look at the inverter making that
+power, and what it costs just sitting on.
+
+3
+00:00:10,628 --> 00:00:14,650
+Skip modified sine inverters. They make a
+stepped square wave,
+
+4
+00:00:14,650 --> 00:00:16,077
+packed with harmonics.
+
+5
+00:00:16,357 --> 00:00:21,129
+Fridge compressors, pumps and tool
+chargers hum and run hot on that wave.
+
+6
+00:00:21,409 --> 00:00:25,821
+Pure sine gives a smooth fifty hertz wave
+and runs everything cleanly.
+
+7
+00:00:27,221 --> 00:00:30,296
+Every inverter burns power with nothing
+plugged in.
+
+8
+00:00:30,576 --> 00:00:33,772
+A three thousand volt amp unit idles near
+twenty watts.
+
+9
+00:00:34,052 --> 00:00:37,036
+Over a day, that is nearly half a kilowatt
+hour.
+
+10
+00:00:37,316 --> 00:00:42,410
+Almost half a twelve volt, hundred amp
+hour battery, gone before any load.
+
+11
+00:00:42,690 --> 00:00:45,917
+A five hundred volt amp unit idles near
+seven watts.
+
+12
+00:00:46,197 --> 00:00:50,910
+Eco search mode drops that to one watt,
+though tiny chargers will not wake it.
+
+13
+00:00:52,310 --> 00:00:56,130
+Datasheets quote ninety percent
+efficiency, at a solid load.
+
+14
+00:00:56,410 --> 00:00:59,572
+Run a twenty watt router on a twenty watt
+idle inverter,
+
+15
+00:00:59,572 --> 00:01:01,774
+and the battery gives over forty watts.
+
+16
+00:01:02,054 --> 00:01:03,804
+Under fifty percent efficient.
+
+17
+00:01:04,084 --> 00:01:10,553
+Worse, routers, laptops and lights are DC
+inside. Converting twice wastes power.
+
+18
+00:01:10,833 --> 00:01:15,655
+Feed them from battery DC via a small
+converter, and keep over ninety percent.
+
+19
+00:01:17,055 --> 00:01:20,563
+Pumps and fridges draw three to six times
+their running watts at startup.
+
+20
+00:01:20,843 --> 00:01:24,932
+Size for real surges, not a giant box left
+humming all winter.
+
+21
+00:01:25,212 --> 00:01:28,888
+Keep daily loads on DC, and switch mains
+on only when needed.
+
+22
+00:01:30,288 --> 00:01:35,194
+Two thousand watts on twelve volts pulls
+nearly two hundred amps. Use short,
+
+23
+00:01:35,194 --> 00:01:37,196
+heavy cable and a Class T fuse.
+
+24
+00:01:37,476 --> 00:01:42,645
+Never backfeed a wall socket with a double
+ended plug. Exposed mains pins kill.
+
+25
+00:01:42,925 --> 00:01:46,704
+Shut power off before wiring, earth per
+episode thirty five,
+
+26
+00:01:46,704 --> 00:01:48,720
+and use a qualified electrician.
+
+27
+00:01:50,520 --> 00:01:57,065
+Remember. Use pure sine, daily loads on
+DC, and switch the inverter off when done.
+
+28
+00:01:58,165 --> 00:02:01,136
+Next: running a satellite dish off grid.

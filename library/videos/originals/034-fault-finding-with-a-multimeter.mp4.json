@@ -1,0 +1,33 @@
+{
+  "file": "originals/034-fault-finding-with-a-multimeter.mp4",
+  "title": "Fault-finding with a multimeter",
+  "topic": "power",
+  "tags": [
+    "multimeter",
+    "fault-finding",
+    "continuity",
+    "volt-drop",
+    "diode-test",
+    "clamp-meter",
+    "fuses",
+    "micro-hydro",
+    "batteries",
+    "safety",
+    "first-book-originals"
+  ],
+  "duration_s": 129.7,
+  "description": "An original animated explainer in the micro-hydro branch, following the monthly check. A multimeter does three jobs, each with its own rule: volts on a live circuit, continuity and ohms on a dead one only, amps in series or with a clamp. The continuity beep finds breaks, but common meters beep at anything under 20 to 70 ohms (Fluke 117: 20; Fluke 15B+/17B+: 70), and the lowest ohms range resolves only 0.1 ohm, so a 1 milliohm joint that wastes about 20 W at 140 A looks perfect. Grade joints by volt drop under load instead: 140 A through 1 milliohm drops 0.14 V, easy to read on a 0.1 mV millivolt range; work along the positive side, then the negative, and the high reading is the fault. On diode test, with the power off, a good silicon rectifier diode reads about 0.5 to 0.8 V one way and OL the other. The amps range is nearly a short circuit: across a battery over a hundred amps can flow, more than a small glass fuse (breaking capacity around 35 to 100 A) is rated to break, so it can arc; good meters use sand-filled fuses rated to interrupt 17 kA or more (Fluke 117 manual), and a DC clamp meter avoids the problem. Safety: never run a hydro generator without a load, use a CAT III meter with GS38-style shrouded probes, test ohms, continuity and diodes only with the water off and the battery fuses out, meter on volts never amps across a battery, and use a qualified electrician for wiring.",
+  "source": "The First Book / galasfoundry (First Book Originals #034, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Fault-finding with a multimeter” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "034-fault-finding-with-a-multimeter.srt",
+  "episode": "034",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "034-fault-finding-with-a-multimeter.notes.md",
+  "branch": "micro-hydro",
+  "parent_episode": "030",
+  "id": "034-fault-finding-with-a-multimeter"
+}

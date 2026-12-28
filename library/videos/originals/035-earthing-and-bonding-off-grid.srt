@@ -1,0 +1,126 @@
+1
+00:00:00,500 --> 00:00:02,279
+Earthing and bonding off-grid.
+
+2
+00:00:03,079 --> 00:00:07,140
+Building on episode three. An earth rod
+does not trip a breaker.
+
+3
+00:00:07,420 --> 00:00:10,605
+A rod in damp soil often measures around a
+hundred ohms.
+
+4
+00:00:10,885 --> 00:00:15,649
+At two hundred and thirty volts, that
+passes just two point three amps.
+
+5
+00:00:15,649 --> 00:00:19,608
+A sixteen amp breaker needs up to eighty
+amps to trip fast.
+
+6
+00:00:19,888 --> 00:00:24,144
+So an earth rod relies on a thirty
+milliamp RCD to trip on tiny leakage.
+
+7
+00:00:25,244 --> 00:00:28,825
+Frozen topsoil conducts far worse than
+damp earth.
+
+8
+00:00:29,105 --> 00:00:33,205
+In a hard winter, a shallow rod's
+resistance can climb sharply.
+
+9
+00:00:33,485 --> 00:00:37,121
+UK wiring rules warn that over two hundred
+ohms may not stay stable.
+
+10
+00:00:37,401 --> 00:00:41,352
+Drive rods deep, below the frost line, and
+test them.
+
+11
+00:00:42,452 --> 00:00:46,320
+Small off-grid inverters often have a
+floating AC supply.
+
+12
+00:00:46,320 --> 00:00:48,356
+Neither wire is tied to earth.
+
+13
+00:00:48,636 --> 00:00:52,833
+On a floating supply, an RCD will not trip
+on an earth fault.
+
+14
+00:00:53,113 --> 00:00:57,081
+Leakage has no path back to neutral, so
+the sensor sees nothing.
+
+15
+00:00:57,361 --> 00:01:02,399
+Fixed off-grid wiring bonds neutral to
+earth at one point, at the source.
+
+16
+00:01:02,399 --> 00:01:03,986
+Never add one on mains.
+
+17
+00:01:05,086 --> 00:01:08,356
+Bonding links exposed metal cases and
+metal pipes together.
+
+18
+00:01:08,636 --> 00:01:11,981
+At the same voltage, current cannot flow
+between them through you.
+
+19
+00:01:12,261 --> 00:01:18,400
+On twelve to forty-eight volt DC, fuses
+stop fires, as in episode twenty-two.
+
+20
+00:01:18,680 --> 00:01:21,614
+Check your manual before earthing battery
+negative.
+
+21
+00:01:21,614 --> 00:01:24,376
+Some cheap controllers switch the negative
+rail.
+
+22
+00:01:25,476 --> 00:01:31,917
+Fixed mains wiring, earth rods, RCDs and
+neutral bonds fall under BS 7671.
+
+23
+00:01:32,197 --> 00:01:35,967
+A multimeter cannot test earth loop
+impedance or trip times.
+
+24
+00:01:36,247 --> 00:01:39,781
+Shut the power off first, and use a
+qualified electrician.
+
+25
+00:01:41,581 --> 00:01:47,260
+Remember. Earth to trip fast, bond metal
+equal, and link neutral at one point.
+
+26
+00:01:48,360 --> 00:01:52,800
+Next: inverters, idle draw, and when to
+stay on DC.

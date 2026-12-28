@@ -1,0 +1,145 @@
+1
+00:00:00,500 --> 00:00:03,667
+Series and parallel: building bigger
+banks.
+
+2
+00:00:04,467 --> 00:00:08,286
+Take four twelve volt batteries, each a
+hundred amp-hours.
+
+3
+00:00:08,566 --> 00:00:14,702
+In parallel, the volts stay at twelve. The
+amp-hours add, to four hundred.
+
+4
+00:00:14,982 --> 00:00:20,915
+In series, the amp-hours stay at a
+hundred. The volts add, to forty-eight.
+
+5
+00:00:21,195 --> 00:00:25,727
+The stored energy is the same either way.
+About five kilowatt-hours.
+
+6
+00:00:26,927 --> 00:00:28,702
+So why use forty eight volts?
+
+7
+00:00:28,982 --> 00:00:32,837
+A twelve hundred watt load draws about a
+hundred amps at twelve volts.
+
+8
+00:00:33,117 --> 00:00:35,944
+At forty eight volts, twenty five.
+
+9
+00:00:36,224 --> 00:00:41,245
+Cable heat goes with current squared. The
+same cable gets a sixteenth of the heat.
+
+10
+00:00:42,445 --> 00:00:45,261
+Like the cells, the weakest battery sets
+the string.
+
+11
+00:00:45,541 --> 00:00:49,264
+Use the same model and capacity, and a
+similar age.
+
+12
+00:00:49,544 --> 00:00:52,718
+Charge each one fully, alone, before
+joining.
+
+13
+00:00:52,998 --> 00:00:57,754
+Strings of lead-acid drift apart. A
+battery balancer keeps them level.
+
+14
+00:00:58,954 --> 00:01:02,852
+In parallel, match the voltages, within a
+tenth of a volt.
+
+15
+00:01:03,132 --> 00:01:05,917
+Otherwise the full battery pours current
+into the flat one.
+
+16
+00:01:06,197 --> 00:01:10,340
+Then take the positive from one end, and
+the negative from the other.
+
+17
+00:01:10,340 --> 00:01:12,142
+Or connect them with a busbar.
+
+18
+00:01:12,422 --> 00:01:14,961
+Use equal cables, in length and thickness.
+
+19
+00:01:15,241 --> 00:01:18,239
+Keep lead-acid to three strings, or four
+at most.
+
+20
+00:01:19,439 --> 00:01:23,835
+Fuse each battery or string on the
+positive side, and the main cable too.
+
+21
+00:01:24,115 --> 00:01:30,022
+Forty-eight volts is still extra low
+voltage. But a DC arc is harder to put
+out.
+
+22
+00:01:30,022 --> 00:01:34,230
+Use fuses and switches rated for DC, at
+the bank voltage.
+
+23
+00:01:34,510 --> 00:01:39,320
+The hydro turbine, controller and dump
+load must match the new voltage.
+
+24
+00:01:39,320 --> 00:01:42,368
+A turbine must never run without a dump
+load.
+
+25
+00:01:42,648 --> 00:01:47,141
+Before any wiring, turn the water off.
+Then isolate the power.
+
+26
+00:01:47,421 --> 00:01:51,190
+Use insulated tools. Take off rings and
+watches.
+
+27
+00:01:51,470 --> 00:01:53,685
+Have a qualified electrician check the
+job.
+
+28
+00:01:55,485 --> 00:02:01,024
+In series, the voltage adds up. In
+parallel, the capacity adds up.
+
+29
+00:02:01,304 --> 00:02:03,654
+Match them, charge them, fuse them.
+
+30
+00:02:04,754 --> 00:02:09,490
+Next: fuses. A battery can push thousands
+of amps.

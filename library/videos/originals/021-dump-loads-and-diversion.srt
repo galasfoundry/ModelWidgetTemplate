@@ -1,0 +1,140 @@
+1
+00:00:00,500 --> 00:00:05,148
+Never let it run unloaded: dump loads and
+diversion control.
+
+2
+00:00:05,948 --> 00:00:10,974
+Building on episode eighteen. Solar can be
+disconnected when the battery is full.
+
+3
+00:00:11,254 --> 00:00:16,737
+Try that with a water turbine, and nothing
+slows it. The water keeps pushing.
+
+4
+00:00:17,017 --> 00:00:20,167
+A Pelton races to about twice its working
+speed.
+
+5
+00:00:20,167 --> 00:00:24,369
+A magnet generator's voltage climbs with
+it, two or three times.
+
+6
+00:00:25,469 --> 00:00:27,606
+The generator must always have a load.
+
+7
+00:00:27,886 --> 00:00:30,740
+A diversion controller monitors the
+battery voltage.
+
+8
+00:00:31,020 --> 00:00:36,299
+At its set point, it pulses the surplus
+into a dump load. A heating element.
+
+9
+00:00:36,579 --> 00:00:39,759
+Total load stays constant, so speed stays
+steady.
+
+10
+00:00:40,859 --> 00:00:46,662
+Take episode twelve's turbine. Two hundred
+and twenty watts, on twelve volts.
+
+11
+00:00:46,942 --> 00:00:52,394
+Rate the dump load at least one and a half
+times. Three hundred and thirty watts.
+
+12
+00:00:52,674 --> 00:00:56,330
+Size it at the highest battery voltage,
+about fifteen.
+
+13
+00:00:56,610 --> 00:00:59,957
+A heater's power rises with the square of
+the voltage.
+
+14
+00:00:59,957 --> 00:01:03,986
+A twelve volt element takes about one and
+a half times its label.
+
+15
+00:01:04,266 --> 00:01:09,089
+Too big trips the controller. Too small
+can't keep up. Either way,
+
+16
+00:01:09,089 --> 00:01:10,843
+the battery overcharges.
+
+17
+00:01:11,943 --> 00:01:16,370
+If the battery fuse blows, or a lithium
+battery's protection trips,
+
+18
+00:01:16,370 --> 00:01:19,937
+the controller stops working. The turbine
+has no load.
+
+19
+00:01:20,217 --> 00:01:22,384
+Add a second, independent guard.
+
+20
+00:01:22,384 --> 00:01:26,921
+A voltage relay that switches the
+generator onto its own dump load.
+
+21
+00:01:28,021 --> 00:01:32,189
+The waste isn't wasted. Two hundred and
+twenty watts, all day,
+
+22
+00:01:32,189 --> 00:01:34,139
+is about five kilowatt hours.
+
+23
+00:01:34,139 --> 00:01:37,903
+Up to a quarter of episode six's room on a
+freezing day.
+
+24
+00:01:39,003 --> 00:01:42,851
+A hydro generator never runs without a
+load. Without one,
+
+25
+00:01:42,851 --> 00:01:45,349
+it overspeeds and the voltage spikes.
+
+26
+00:01:45,629 --> 00:01:49,872
+Dump loads run hot. Mount them clear of
+anything that burns.
+
+27
+00:01:50,152 --> 00:01:55,637
+Shut the water off first. Then isolate the
+power, and use a qualified electrician.
+
+28
+00:01:57,437 --> 00:02:03,992
+Remember. Divert, don't disconnect. Size
+the dump load for the turbine's full
+power.
+
+29
+00:02:05,092 --> 00:02:08,301
+Next: putting the heat from the dump load
+to work.

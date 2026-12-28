@@ -1,0 +1,158 @@
+1
+00:00:00,500 --> 00:00:04,559
+Amp-hours, depth of discharge, and cycle
+life.
+
+2
+00:00:05,359 --> 00:00:09,283
+Building on episode eleven. Now, how big a
+battery?
+
+3
+00:00:09,563 --> 00:00:12,679
+A small dish and a few lights average
+about forty watts.
+
+4
+00:00:12,959 --> 00:00:16,579
+Over twenty-four hours, that's about one
+kilowatt-hour a day.
+
+5
+00:00:16,859 --> 00:00:23,091
+On hydro, the battery mostly covers peaks.
+It's sized for when the stream stops:
+
+6
+00:00:23,091 --> 00:00:25,272
+a frozen intake, or a flood.
+
+7
+00:00:25,552 --> 00:00:29,535
+Plan for two dead days. That's two
+kilowatt-hours you can use.
+
+8
+00:00:30,735 --> 00:00:33,093
+Depth of discharge is how far you drain
+it.
+
+9
+00:00:33,373 --> 00:00:38,038
+At twelve volts, two kilowatt-hours is
+about a hundred and seventy amp-hours.
+
+10
+00:00:38,318 --> 00:00:44,186
+Lead-acid should only go to half. So
+double it, to about three hundred and
+thirty.
+
+11
+00:00:44,466 --> 00:00:49,085
+Cold cuts lead-acid's capacity. In a
+winter shed, add about a fifth.
+
+12
+00:00:49,365 --> 00:00:52,614
+That's about four hundred amp-hours, and
+over a hundred kilos.
+
+13
+00:00:52,894 --> 00:00:57,446
+Lithium iron phosphate, kept indoors, can
+use eighty percent.
+
+14
+00:00:57,446 --> 00:01:01,325
+About two hundred amp-hours, and under
+thirty kilos.
+
+15
+00:01:02,525 --> 00:01:05,174
+Drain deeper, and you get fewer cycles.
+
+16
+00:01:05,454 --> 00:01:10,452
+A common deep-cycle lead-acid battery is
+rated about thirteen hundred cycles,
+
+17
+00:01:10,452 --> 00:01:11,361
+at half depth.
+
+18
+00:01:11,641 --> 00:01:14,911
+At eighty percent, about eight hundred and
+fifty.
+
+19
+00:01:15,191 --> 00:01:20,478
+One maker's lithium iron phosphate is
+rated two and a half thousand cycles,
+
+20
+00:01:20,478 --> 00:01:21,747
+at eighty percent.
+
+21
+00:01:22,027 --> 00:01:25,257
+Multiply cycles by depth for lifetime
+energy.
+
+22
+00:01:25,537 --> 00:01:31,177
+Lead-acid gives roughly six to seven
+hundred full drains, at either depth.
+Lithium,
+
+23
+00:01:31,177 --> 00:01:32,468
+about two thousand.
+
+24
+00:01:32,748 --> 00:01:37,050
+Per labelled kilowatt-hour, that's about
+three times the lifetime energy.
+
+25
+00:01:38,250 --> 00:01:42,406
+A big bank can push thousands of amps into
+a short. Rings off,
+
+26
+00:01:42,406 --> 00:01:44,351
+tools clear of the terminals.
+
+27
+00:01:44,631 --> 00:01:49,983
+If hydro charges it, the turbine never
+runs without a dump load. Unloaded,
+
+28
+00:01:49,983 --> 00:01:52,658
+it overspeeds and the voltage spikes.
+
+29
+00:01:52,938 --> 00:01:56,768
+Before any wiring, switch off and isolate
+the power.
+
+30
+00:01:56,768 --> 00:01:59,935
+Have a qualified electrician check the
+job.
+
+31
+00:02:01,735 --> 00:02:07,530
+Remember: daily use, times dead days,
+divided by volts and usable depth.
+
+32
+00:02:07,530 --> 00:02:09,301
+Then add for the cold.
+
+33
+00:02:10,401 --> 00:02:15,267
+Next: lithium, and the battery management
+system that guards it.

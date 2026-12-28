@@ -1,0 +1,33 @@
+{
+  "file": "originals/028-charge-controllers.mp4",
+  "title": "Charge controllers: PWM, MPPT and hydro diversion",
+  "topic": "power",
+  "tags": [
+    "batteries",
+    "charge-controller",
+    "pwm",
+    "mppt",
+    "solar",
+    "cold-voltage",
+    "micro-hydro",
+    "diversion",
+    "dump-load",
+    "battery-safety",
+    "first-book-originals"
+  ],
+  "duration_s": 128.7,
+  "description": "An original animated explainer in the batteries branch. A PWM controller is a fast switch that joins the panel to the battery, so the panel is dragged down to battery voltage: a 100 W panel (18 V at 5.56 A at its best point) charging at about 13.5 V gives about 80 W, a fifth lost, and more in frost, when the panel's best voltage rises. An MPPT controller is a DC-DC converter that holds the panel at its best point (peak efficiency about 98%) and lets panels run in series at high voltage, cutting cable loss as in episode 025. Cold raises open-circuit voltage too: six 22.4 V panels read about 134 V at 25 °C but about 150 V at minus 10 °C, too much for a 150 V controller (145 V working limit, 150 V absolute). Both solar controllers cut the source back when the battery is full, which would leave a turbine unloaded, so hydro uses a diversion controller: the turbine charges the battery and the surplus is pulsed into a dump load. A hydro-rated MPPT can bring a distant turbine in at high voltage, but a diversion load must still guard it. A turbine must never run without a load. Turn the water off, cover the panels, isolate, and have a qualified electrician check the job.",
+  "source": "The First Book / galasfoundry (First Book Originals #028, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Charge controllers: PWM, MPPT and hydro diversion” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "028-charge-controllers.srt",
+  "episode": "028",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "028-charge-controllers.notes.md",
+  "branch": "batteries",
+  "parent_episode": "025",
+  "id": "028-charge-controllers"
+}

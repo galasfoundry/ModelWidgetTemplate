@@ -1,0 +1,33 @@
+{
+  "file": "originals/035-earthing-and-bonding-off-grid.mp4",
+  "title": "Earthing and bonding off-grid",
+  "topic": "power",
+  "tags": [
+    "earthing",
+    "bonding",
+    "rcd",
+    "inverter",
+    "bs7671",
+    "tt",
+    "neutral-earth",
+    "frozen-soil",
+    "safety",
+    "batteries",
+    "first-book-originals"
+  ],
+  "duration_s": 114.3,
+  "description": "An original animated explainer in the batteries and inverters branch (B18). A driven earth rod in damp soil often measures around 100 ohms, so at 230 V AC it passes only 2.3 A—nowhere near the 80 A needed for a 16 A Type B breaker to trip instantaneously. Instead, an off-grid TT earth relies on a 30 mA RCD (BS 7671 Reg 411.5.3: RA × IΔn ≤ 50 V, giving 3 V at 100 Ω). Frozen topsoil conducts far worse than damp soil, so BS 7671 warns that electrodes above 200 Ω may not stay stable and rods must be driven below the frost line. Small standalone inverters often have a floating AC supply where an RCD will not trip on an earth fault unless off-grid wiring bonds neutral to earth at one point at the source (auto earth relay in island mode; never add a permanent link on mains PME, BS 7671 Section 551). Bonding links exposed metal parts to keep them at equal potential; on 12–48 V DC, fuses guard against fire, and you must check the manual before earthing battery negative because some cheap solar controllers switch the negative rail. Fixed 230 V AC wiring, earth rods, RCDs and neutral bonds fall under BS 7671 and require calibrated testing by a qualified electrician.",
+  "source": "The First Book / galasfoundry (First Book Originals #035, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Earthing and bonding off-grid” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "035-earthing-and-bonding-off-grid.srt",
+  "episode": "035",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "035-earthing-and-bonding-off-grid.notes.md",
+  "branch": "batteries",
+  "parent_episode": "031",
+  "id": "035-earthing-and-bonding-off-grid"
+}

@@ -1,0 +1,139 @@
+1
+00:00:00,500 --> 00:00:03,513
+Lithium iron phosphate, and its BMS.
+
+2
+00:00:04,313 --> 00:00:06,029
+Building on episode thirteen.
+
+3
+00:00:06,309 --> 00:00:10,743
+A twelve volt lithium iron phosphate pack
+is four cells in series.
+
+4
+00:00:11,023 --> 00:00:15,979
+Each cell has a safe window. About two and
+a half volts is empty.
+
+5
+00:00:16,259 --> 00:00:18,636
+Three point six five volts is full.
+
+6
+00:00:18,916 --> 00:00:20,895
+No two cells are quite identical.
+
+7
+00:00:21,175 --> 00:00:25,444
+In series, the weakest cell fills, and
+empties, first.
+
+8
+00:00:25,724 --> 00:00:28,692
+So your pack can be no bigger than its
+smallest cell.
+
+9
+00:00:29,892 --> 00:00:32,030
+The voltage curve is almost flat.
+
+10
+00:00:32,310 --> 00:00:36,277
+From twenty to eighty percent, a cell
+moves only tens of millivolts.
+
+11
+00:00:36,557 --> 00:00:39,304
+Near full, the curve turns up sharply.
+
+12
+00:00:39,584 --> 00:00:44,298
+Picture three cells at three point four
+five, and one at three point eight five.
+
+13
+00:00:44,578 --> 00:00:48,479
+That adds up to fourteen point two. A
+charger sees nothing wrong.
+
+14
+00:00:48,759 --> 00:00:54,097
+So the BMS watches every cell. It should
+also refuse a charge below freezing.
+
+15
+00:00:55,297 --> 00:00:59,020
+The BMS balances the cells. But slowly.
+
+16
+00:00:59,300 --> 00:01:03,527
+A cheap one bleeds the high cell into a
+resistor, at about sixty milliamps.
+
+17
+00:01:03,807 --> 00:01:09,117
+Say one cell has drifted by two amp-hours.
+That's over thirty hours of balancing.
+
+18
+00:01:09,397 --> 00:01:11,925
+It only balances while the pack sits near
+full.
+
+19
+00:01:12,205 --> 00:01:16,522
+So let it sit at full. One maker wants
+four to eight hours a month.
+
+20
+00:01:17,722 --> 00:01:23,094
+The BMS is the last line of defence. When
+it trips, it disconnects the battery.
+
+21
+00:01:23,374 --> 00:01:28,844
+On hydro, a turbine must never run without
+a dump load. It overspeeds,
+
+22
+00:01:28,844 --> 00:01:30,641
+and the voltage spikes.
+
+23
+00:01:30,921 --> 00:01:36,217
+Set the diversion controller below the BMS
+limits. Wire a relay to the dump load,
+
+24
+00:01:36,217 --> 00:01:38,243
+for when the battery drops out.
+
+25
+00:01:38,523 --> 00:01:43,183
+Before any wiring, shut the water off.
+Then isolate the power.
+
+26
+00:01:43,463 --> 00:01:45,251
+Fit a proper fuse at the battery.
+
+27
+00:01:45,531 --> 00:01:47,830
+Have a qualified electrician check the
+job.
+
+28
+00:01:49,630 --> 00:01:53,167
+Remember: watch every cell, give it time
+at full,
+
+29
+00:01:53,167 --> 00:01:56,705
+and never let the BMS be your hydro's off
+switch.
+
+30
+00:01:57,805 --> 00:02:02,013
+Next: series and parallel, and building
+bigger banks safely.

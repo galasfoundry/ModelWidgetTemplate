@@ -1,0 +1,29 @@
+{
+  "file": "originals/043-satellite-dish-off-grid.mp4",
+  "title": "Running a satellite dish off-grid",
+  "topic": "power",
+  "tags": [
+    "starlink",
+    "dc",
+    "poe",
+    "voltage-drop",
+    "batteries",
+    "off-grid",
+    "first-book-originals"
+  ],
+  "duration_s": 117.3,
+  "description": "An original animated explainer, C20 in the batteries and inverters branch, building directly on episode 039 (and tying in 002, 003, 011, 013, 022 and 025). Official Starlink AC averages put a Standard 4 (Gen 3) dish at 75–100 W (around 80 W, or 1.9 kWh/day) and a Starlink Mini at 20–40 W (around 30 W, or 0.72 kWh/day) with built-in Wi-Fi. Running a Standard dish through a 20 W-idle mains inverter adds roughly 0.5 kWh/day of idle waste plus conversion losses, pushing daily draw to around 2.6 kWh/day — over two 12 V 100 Ah LiFePO4 batteries every day. Built-in Snow Melt heats the dish and spikes winter consumption; leave it on Automatic or Off on a tight battery bank, never Pre-heat. Skip the double conversion by feeding direct current: Starlink Mini officially accepts 12–48 V DC (60 W) or 100 W (20 V / 5 A) USB-C PD, while a Standard Gen 3 needs a dedicated 56–57 V DC boost converter and a Starlink-rated gigabit PoE injector (never a standard 48 V network PoE switch). At 12 V, the Mini's 60 W peak draws 5 A: across 15 m of 1 mm² copper twin cable (30 m loop, ≈ 0.52 Ω), voltage drop is 2.6 V, dragging a 12.8 V battery down to 10.2 V and causing boot loops. Feeding at 24 V halves current to 2.5 A and drop to 1.3 V (cutting cable heat to a quarter). Switching a 30 W Mini off for 12 hours overnight halves daily draw from 720 Wh to 360 Wh. Fuse every DC feed at the battery busbar, form a drip loop, keep connectors and converters dry indoors, shut power off before wiring, and use a qualified electrician for mains or earthing (BS 7671).",
+  "source": "The First Book / galasfoundry (First Book Originals #043, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Running a satellite dish off-grid” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "043-satellite-dish-off-grid.srt",
+  "episode": "043",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "043-satellite-dish-off-grid.notes.md",
+  "branch": "batteries",
+  "id": "043-satellite-dish-off-grid",
+  "parent_episode": "039"
+}

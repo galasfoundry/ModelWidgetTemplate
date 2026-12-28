@@ -1,0 +1,33 @@
+{
+  "file": "originals/038-pico-hydro-hillside-plan.mp4",
+  "title": "Putting it together: a pico-hydro plan for a hillside",
+  "topic": "power",
+  "tags": [
+    "hydro",
+    "pico-hydro",
+    "micro-hydro",
+    "survey",
+    "permits",
+    "environment-agency",
+    "penstock",
+    "pelton",
+    "dump-load",
+    "off-grid",
+    "first-book-originals"
+  ],
+  "duration_s": 130.2,
+  "description": "An original animated explainer, D30 in the micro-hydro branch, building on episode 034 and tying together the whole hillside stream series (001, 007, 009, 012, 018, 021, 022, 024, 025, 027, 030, 034, 035). Before spending a penny, survey head and flow properly: skip phone GPS altitude (often ±5–15 m out) and use a water-filled hose on a calibrated pressure gauge (1 bar ≈ 10.2 m of head), plus bucket-and-stopwatch or salt-dilution flow checks in dry weather as well as winter rain, leaving the river's hands-off flow (EA default Q95). On our reference hillside stream (10 m gross, 9 m net head, 5 L/s at 50% wire-to-battery efficiency), continuous output is about 220 W, or 5.3 kWh/day. In England, paper comes before spades: 5 L/s is 432 m³/day, over 20 times the 20 m³/day abstraction threshold, so Environment Agency (or Natural Resources Wales) abstraction, impounding and flood risk permits, local planning and land rights must land first. Match the kit end to end (screened intake, settling box, ≥ 85 mm bore buried HDPE penstock, slow-closing valve, Pelton or Turgo above the flood line, 48 V DC or higher AC transmission, Class T fuse at the battery post, diversion controller and ≥ 150% dump load plus backup) and build backwards from the house: earthing, fuses, battery and dump load tested first, turbine and cable second, intake and penstock last so water never hits an unbraked wheel.",
+  "source": "The First Book / galasfoundry (First Book Originals #038, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Putting it together: a pico-hydro plan for a hillside” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "038-pico-hydro-hillside-plan.srt",
+  "episode": "038",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "038-pico-hydro-hillside-plan.notes.md",
+  "branch": "micro-hydro",
+  "parent_episode": "034",
+  "id": "038-pico-hydro-hillside-plan"
+}

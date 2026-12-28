@@ -1,0 +1,147 @@
+1
+00:00:00,500 --> 00:00:02,246
+Knowing your state of charge.
+
+2
+00:00:03,046 --> 00:00:04,712
+Building on episode forty three.
+
+3
+00:00:04,992 --> 00:00:07,559
+Lead acid is honest. After a long rest,
+
+4
+00:00:07,559 --> 00:00:11,903
+its voltage falls about an eighth of a
+volt for every ten percent.
+
+5
+00:00:12,183 --> 00:00:16,745
+Lithium iron phosphate is flat. Between
+thirty and seventy percent,
+
+6
+00:00:16,745 --> 00:00:20,082
+a twelve volt pack moves about a fifth of
+a volt.
+
+7
+00:00:20,362 --> 00:00:22,668
+That is five thousandths of a volt per
+percent.
+
+8
+00:00:22,948 --> 00:00:26,885
+A recent charge, or a load, moves the
+reading by more than that.
+
+9
+00:00:27,985 --> 00:00:31,365
+So count the charge instead. A shunt is a
+tiny,
+
+10
+00:00:31,365 --> 00:00:34,097
+precise resistor in the negative lead.
+
+11
+00:00:34,377 --> 00:00:40,573
+A five hundred amp shunt, at full current,
+drops fifty millivolts. At ten amps,
+
+12
+00:00:40,573 --> 00:00:42,064
+just one millivolt.
+
+13
+00:00:42,344 --> 00:00:44,506
+The monitor multiplies amps by time,
+
+14
+00:00:44,506 --> 00:00:47,508
+and keeps a running tally of amp-hours in
+and out.
+
+15
+00:00:48,608 --> 00:00:50,063
+Every counter drifts.
+
+16
+00:00:50,343 --> 00:00:54,405
+By default, the monitor treats anything
+under a tenth of an amp as zero.
+
+17
+00:00:54,685 --> 00:01:00,121
+A real eighty milliamp trickle, from a
+standby light or an alarm, goes unseen.
+
+18
+00:01:00,121 --> 00:01:02,491
+That is about two amp hours a day.
+
+19
+00:01:02,771 --> 00:01:06,724
+Over a week, about thirteen percent of a
+hundred amp hour battery.
+
+20
+00:01:07,004 --> 00:01:11,061
+The fix is a regular full charge. At
+thirteen point nine volts,
+
+21
+00:01:11,061 --> 00:01:15,118
+with the current tailing off, it resets to
+one hundred percent.
+
+22
+00:01:15,398 --> 00:01:19,879
+On solar alone in a dull winter, that may
+not happen for weeks.
+
+23
+00:01:19,879 --> 00:01:22,439
+A hydro battery can reset most days.
+
+24
+00:01:23,539 --> 00:01:27,394
+The shunt goes between battery negative
+and everything else.
+
+25
+00:01:27,394 --> 00:01:30,093
+Nothing else touches the battery negative.
+
+26
+00:01:30,373 --> 00:01:34,054
+Keep the fuse on the small voltage sense
+wire at the battery positive.
+
+27
+00:01:34,334 --> 00:01:37,537
+Shut power off and isolate the battery
+before wiring,
+
+28
+00:01:37,537 --> 00:01:39,471
+and use a qualified electrician.
+
+29
+00:01:41,271 --> 00:01:44,750
+Remember. Voltage for the ends, the shunt
+for the middle,
+
+30
+00:01:44,750 --> 00:01:46,948
+and a full charge to keep it honest.
+
+31
+00:01:47,228 --> 00:01:51,050
+Check the tally near full or empty, where
+the lithium curve steepens.
+
+32
+00:01:52,150 --> 00:01:55,539
+Next: keeping a battery warm in a cold
+shed.
