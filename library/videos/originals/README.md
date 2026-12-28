@@ -4,7 +4,7 @@ This folder holds short animated explainers made for The First Book
 (CC BY 4.0, credited to The First Book / galasfoundry).
 
 The `.mp4.json` sidecar and `.srt` subtitles for each episode are in git.
-The `.mp4` itself is not. Download library fetches episodes 001 to 044 from
+The `.mp4` itself is not. Download library fetches episodes 001 to 048 from
 the live GitHub Release `episodes-v1`. To place a file by hand, copy it here
 next to those sidecars:
 

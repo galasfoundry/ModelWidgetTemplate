@@ -1,0 +1,29 @@
+{
+  "file": "originals/047-knowing-your-state-of-charge.mp4",
+  "title": "Knowing your state of charge",
+  "topic": "power",
+  "tags": [
+    "batteries",
+    "lifepo4",
+    "shunt",
+    "battery-monitor",
+    "coulomb-counting",
+    "off-grid",
+    "first-book-originals"
+  ],
+  "duration_s": 117.2,
+  "description": "An original animated explainer, C23 in the batteries and inverters branch, building on episode 043 (and tying in 011, 013, 016, 022 and 042). Lead acid tells you its charge by resting voltage: Trojan's open-circuit table falls from 12.73 V at 100% to 12.10 V at 50%, about an eighth of a volt per ten percent. A 12.8 V lithium iron phosphate pack sits on a plateau, roughly 13.1 V at 30% to 13.3 V at 70%, about five millivolts per percent, which a recent charge or load swamps. So a battery monitor counts charge instead: a 500 A / 50 mV shunt (0.1 milliohm) drops 1 mV at 10 A, and the monitor integrates amps over time (coulomb counting). Counters drift: a Victron SmartShunt by default treats anything under 0.10 A as zero, so a real 80 mA standby load goes unseen, about 1.9 Ah a day or 13 Ah a week, 13% of a 100 Ah battery. A full charge resynchronises it (lithium charged voltage 13.9 V on 12 V, tail current 4%, 3 minutes). Solar-only banks in a dull winter may go weeks without one; a hydro bank can reset most days. Check the tally against resting voltage near full or empty, where the lithium curve steepens. The shunt sits between battery negative and everything else; fuse the sense wire, shut power off, isolate the battery, and use a qualified electrician.",
+  "source": "The First Book / galasfoundry (First Book Originals #047, original animation)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": "The First Book / galasfoundry",
+  "creator_url": "https://github.com/galasfoundry/ModelWidgetTemplate",
+  "attribution": "“Knowing your state of charge” by The First Book / galasfoundry, licensed CC BY 4.0",
+  "subtitles": "047-knowing-your-state-of-charge.srt",
+  "episode": "047",
+  "narration_voice": "Piper TTS, en_GB 'cori' (high); dataset public domain (LibriVox)",
+  "notes": "047-knowing-your-state-of-charge.notes.md",
+  "branch": "batteries",
+  "id": "047-knowing-your-state-of-charge",
+  "parent_episode": "043"
+}

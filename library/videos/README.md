@@ -78,7 +78,7 @@ fact-checked by Murder, and later episodes by Blackbird, before they went into
 the library.
 
 The sidecars and subtitles are in git. The video files are not.
-Episodes 001 to 044 are about 5 to 9 MB each at 720p (see `originals/README.md`).
+Episodes 001 to 048 are about 5 to 9 MB each at 720p (see `originals/README.md`).
 Download library fetches them from the `episodes-v1` release. To place a
 file by hand:
 

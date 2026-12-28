@@ -224,7 +224,7 @@ Animated explainers made for The First Book go in `library/videos/originals/`.
 They are CC BY 4.0, credited to The First Book / galasfoundry. Episodes 001
 to 003 were fact-checked by Murder; episode 004 by Blackbird. The
 `<video>.json` sidecar and `.srt` subtitles are committed; the `.mp4` is not.
-Episodes 001 to 044 (about 5 to 9 MB each at 720p) are on the `episodes-v1`
+Episodes 001 to 048 (about 5 to 9 MB each at 720p) are on the `episodes-v1`
 release. `/videos` lists them in branch lanes: fundamentals holds 001 to 006,
 008 and 010; micro-hydro hangs off 001; batteries hangs off 003; fire hangs
 off 004; water treatment hangs off 008 (lane id `water`). If the file is not on disk and the machine is online, the watch page plays it

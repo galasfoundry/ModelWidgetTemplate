@@ -14,7 +14,7 @@
     {
       "id": "micro-hydro",
       "title": "Micro-hydro",
-      "summary": "Pipe friction, the intake, turbines, dump loads, winter care, and a hillside plan.",
+      "summary": "Pipe friction, the intake, turbines, dump loads, winter care, a hillside plan, and a 24-hour budget.",
       "parent_episode": "001",
       "parent_label": "Branches from 001",
       "order": 1
@@ -22,7 +22,7 @@
     {
       "id": "batteries",
       "title": "Batteries and inverters",
-      "summary": "How a battery stores the watts, bank sizing, fuses and cables, charge controllers, inverters, and running a dish on DC. Episode 011 opens this lane. It also uses the energy budget from 002.",
+      "summary": "How a battery stores the watts, bank sizing, fuses and cables, charge controllers, inverters, running a dish on DC, and state of charge. Episode 011 opens this lane. It also uses the energy budget from 002.",
       "parent_episode": "003",
       "parent_label": "Branches from 003 (and 002)",
       "order": 2
@@ -30,7 +30,7 @@
     {
       "id": "fire",
       "title": "Fire",
-      "summary": "Stoves and flues, thermal mass, condensation, safe indoor heat, drying wood, and cooking. Episode 015 opens this lane and builds on 006.",
+      "summary": "Stoves and flues, thermal mass, condensation, safe indoor heat, drying wood, cooking, and chimney fires. Episode 015 opens this lane and builds on 006.",
       "parent_episode": "004",
       "parent_label": "Branches from 004",
       "order": 3
@@ -38,7 +38,7 @@
     {
       "id": "water",
       "title": "Water treatment",
-      "summary": "Settling, filtration, boiling and chlorine, a slow sand filter, and rainwater from roof to tank. Episode 033 opens this lane.",
+      "summary": "Settling, filtration, boiling, chlorine dose and contact time, a slow sand filter, and rainwater from roof to tank. Episode 033 opens this lane.",
       "parent_episode": "008",
       "parent_label": "Branches from 008",
       "order": 4

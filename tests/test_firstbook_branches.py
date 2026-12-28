@@ -214,22 +214,26 @@ SHIPPED_EPISODES = {
     "042": ("micro-hydro", "038"),
     "043": ("batteries", "039"),
     "044": ("fire", "040"),
+    "045": ("water", "041"),
+    "046": ("micro-hydro", "042"),
+    "047": ("batteries", "043"),
+    "048": ("fire", "044"),
 }
 
 LANE_EPISODES = {
     "fundamentals": ["001", "002", "003", "004", "005", "006", "008", "010"],
-    "micro-hydro": ["007", "009", "012", "014", "018", "021", "024", "027", "030", "034", "038", "042"],
-    "batteries": ["011", "013", "016", "019", "022", "025", "028", "031", "035", "039", "043"],
-    "fire": ["015", "017", "020", "023", "026", "029", "032", "036", "040", "044"],
-    "water": ["033", "037", "041"],
+    "micro-hydro": ["007", "009", "012", "014", "018", "021", "024", "027", "030", "034", "038", "042", "046"],
+    "batteries": ["011", "013", "016", "019", "022", "025", "028", "031", "035", "039", "043", "047"],
+    "fire": ["015", "017", "020", "023", "026", "029", "032", "036", "040", "044", "048"],
+    "water": ["033", "037", "041", "045"],
 }
 
 
-def test_shipped_manifest_lists_forty_four_episodes_with_hashes():
+def test_shipped_manifest_lists_forty_eight_episodes_with_hashes():
     path = PROJECT_ROOT / "config" / "library_manifest.json"
     parsed = remote_library.parse_manifest(json.loads(path.read_text(encoding="utf-8")))
     assert parsed["base_url"].rstrip("/") + "/" == EPISODES_URL
-    assert len(parsed["videos"]) == 44
+    assert len(parsed["videos"]) == 48
     episodes = []
     seen_urls = set()
     seen_files = set()
@@ -264,11 +268,17 @@ def test_shipped_manifest_lists_forty_four_episodes_with_hashes():
     assert by_ep["013"]["title"] == "Amp-hours, depth of discharge and cycle life"
     assert by_ep["028"]["title"] == "Charge controllers: PWM, MPPT and hydro diversion"
     assert by_ep["044"]["title"] == "Rocket stoves and cooking efficiency"
+    assert by_ep["045"]["title"] == "Chlorine disinfection, dose and contact time"
+    assert by_ep["046"]["title"] == "A 24-hour budget: stream, battery and dish"
+    assert by_ep["047"]["title"] == "Knowing your state of charge"
+    assert by_ep["048"]["title"] == "Chimney fires and creosote"
     assert by_ep["011"]["duration_s"] == 130.5
     assert by_ep["012"]["duration_s"] == 125.3
     assert by_ep["013"]["duration_s"] == 136.9
     assert by_ep["028"]["duration_s"] == 128.7
     assert by_ep["044"]["duration_s"] == 116.4
+    assert by_ep["045"]["duration_s"] == 123.5
+    assert by_ep["048"]["duration_s"] == 117.7
     tree = branches.nest_branches(episodes, branches.load_branch_defs(), keep_empty=True)
     assert [lane["id"] for lane in tree] == ["fundamentals"]
     fund = tree[0]
